@@ -1,5 +1,8 @@
 # Tasky
 
+> 🎓 **Academic project.** Tasky is developed by students as part of a university
+> course at ENSIA, during the 2026-2027 academic year.
+
 Tasky is a mobile app that connects anyone with a skill to local individuals,
 small businesses and associations who need help with short, one-time tasks.
 Tasks range from graphic design, video editing and translation to PowerPoint
@@ -34,7 +37,8 @@ The app is open to everyone, but it is built mainly for university students.
 
 ## Project status
 
-Specification and business plan phase. See `/docs` for the current documents.
+This is an academic project, currently in the specification phase. It may
+evolve beyond the course in the future.
 
 ## Team
 
