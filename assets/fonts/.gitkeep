@@ -1,5 +1,0 @@
-# Bundled offline font files (.ttf / .otf) for Tasky.
-# Keep fonts local so the app renders French (LTR) and Arabic (RTL) reliably
-# offline and stays within the 50 MB install-size budget.
-# Register font families in pubspec.yaml under `flutter: fonts:`.
-
