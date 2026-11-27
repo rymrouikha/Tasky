@@ -1,0 +1,68 @@
+# Tasky Git ignore rules (Flutter / Dart / Android / Windows)
+# Note: pubspec.lock IS intentionally tracked for reproducible team builds.
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.log
+*.swp
+*.swo
+*.tmp
+*.bak
+*.orig
+*~
+
+# Miscellaneous / legacy tool artifacts
+*.class
+*.pyc
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# Environment variables & local secrets (never commit credentials or API keys)
+.env
+.env.*
+!.env.example
+
+# IntelliJ / Android Studio (local IDE state)
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code: uncomment to ignore personal IDE settings if not shared with the team.
+#.vscode/
+
+# Flutter / Dart / Pub caches & generated outputs
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+*.lcov
+test/.test_optimizer.dart
+.widget_preview/
+
+# Generated localization files (rebuilt from lib/l10n/*.arb on `flutter pub get` / `flutter gen-l10n`)
+lib/l10n/app_localizations*.dart
+
+# Build & release binaries
+*.apk
+*.aab
+*.ipa
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release

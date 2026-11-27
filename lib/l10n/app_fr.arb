@@ -1,0 +1,12 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Tasky",
+  "@appTitle": {
+    "description": "Application display name shown in the OS switcher and root MaterialApp."
+  },
+  "appTagline": "L'aide locale, à une tâche près",
+  "@appTagline": {
+    "description": "Short tagline describing Tasky's local task marketplace."
+  }
+}
+

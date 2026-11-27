@@ -1,0 +1,3 @@
+# Repository interfaces and in-memory implementations for the MVP data layer.
+# Pure data layer: must not import Flutter UI or feature widgets.
+

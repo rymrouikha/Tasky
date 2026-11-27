@@ -1,0 +1,3 @@
+# Shared utility helpers and formatters (DZD currency amounts, localized dates, etc.).
+# Must remain feature-agnostic (no imports from lib/features/).
+

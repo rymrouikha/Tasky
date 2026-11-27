@@ -1,0 +1,3 @@
+# Application routing configuration (all GoRouter routes in one file).
+# Shared core layer: wires feature screens without coupling features together.
+

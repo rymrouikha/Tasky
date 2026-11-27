@@ -1,0 +1,58 @@
+name: tasky
+description: >-
+  Tasky — Local Algerian marketplace connecting university students and
+  skilled individuals with clients for short, one-time tasks.
+publish_to: 'none' # Private academic app; prevent accidental publish to pub.dev.
+
+# Format: major.minor.patch+buildNumber (used for Android versionName / versionCode).
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations: # French (LTR) and Arabic (RTL) Material/Widgets localizations.
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8 # Standard fallback icon set.
+  go_router: ^18.1.4      # Declarative navigation and centralized route definitions.
+  intl: ^0.20.3           # Localized dates, numbers, and DZD currency formatting.
+  provider: ^6.1.5+1      # Lightweight state management across feature modules.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0   # Recommended Flutter/Dart static analysis rules.
+
+flutter:
+  # Enables code generation from l10n.yaml and lib/l10n/*.arb into AppLocalizations.
+  generate: true
+
+  # Includes Material Design icons (keep assets compressed to stay < 50 MB).
+  uses-material-design: true
+
+  # Application images (logo, onboarding & empty-state illustrations).
+  assets:
+    - assets/images/
+
+  # Bundled offline fonts (assets/fonts/) for French (LTR) and Arabic (RTL).
+  # Uncomment and point to the actual .ttf files once added under assets/fonts/:
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Cairo-Bold.ttf
+  #         weight: 700

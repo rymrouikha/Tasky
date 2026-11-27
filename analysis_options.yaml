@@ -1,0 +1,27 @@
+# Static analysis and lint rules for Tasky (`flutter analyze`).
+# Built on top of package:flutter_lints/flutter.yaml.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - windows/**
+
+linter:
+  rules:
+    # Style & consistency
+    always_use_package_imports: true
+    directives_ordering: true
+    prefer_single_quotes: true
+    sort_constructors_first: true
+
+    # Performance & safety
+    avoid_print: true
+    avoid_redundant_argument_values: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    unnecessary_lambdas: true
+    use_super_parameters: true
