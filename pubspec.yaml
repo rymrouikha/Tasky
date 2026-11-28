@@ -17,10 +17,8 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8 # Standard fallback icon set.
-  go_router: ^18.1.4      # Declarative navigation and centralized route definitions.
   intl: ^0.20.3           # Localized dates, numbers, and DZD currency formatting.
-  provider: ^6.1.5+1      # Lightweight state management across feature modules.
-
+  flutter_bloc: ^9.1.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-
-import 'app_colors.dart';
-import 'app_text_styles.dart';
-import 'app_dimensions.dart';
+import 'package:tasky/core/theme/app_colors.dart';
+import 'package:tasky/core/theme/app_dimensions.dart';
+import 'package:tasky/core/theme/app_text_styles.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -14,9 +13,7 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         secondary: AppColors.accent,
-        surface: AppColors.surface,
         error: Colors.red,
-        onPrimary: AppColors.surface,
         onSecondary: AppColors.ink,
         onSurface: AppColors.ink,
       ),

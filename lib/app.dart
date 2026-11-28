@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tasky/l10n/app_localizations.dart';
 import 'package:tasky/core/theme/app_theme.dart';
+import 'package:tasky/l10n/app_localizations.dart';
 
 /// Root widget of the Tasky application.
 ///
@@ -29,7 +29,6 @@ class TaskyApp extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       // TODO(theme): Replace with TaskyTheme.light from core/theme/.
       theme: AppTheme.lightTheme,
-      // TODO(router): Switch to MaterialApp.router(routerConfig: ...) from core/router/.
       home: const _BootstrapScreen(),
     );
   }
