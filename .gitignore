@@ -38,7 +38,7 @@ migrate_working_dir/
 .idea/
 
 # VS Code: uncomment to ignore personal IDE settings if not shared with the team.
-#.vscode/
+.vscode/
 
 # Flutter / Dart / Pub caches & generated outputs
 **/doc/api/
