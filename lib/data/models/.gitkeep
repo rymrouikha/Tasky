@@ -1,3 +1,0 @@
-# Domain data models (Task, Application, AppUser, Review, Message, Notification...).
-# Pure data layer: must not import Flutter UI or feature widgets.
-

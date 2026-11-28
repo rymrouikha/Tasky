@@ -48,9 +48,7 @@ class AppTheme {
             vertical: 14,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.radiusM,
-            ),
+            borderRadius: BorderRadius.circular(AppDimensions.radiusM),
           ),
           elevation: 0,
         ),
@@ -60,36 +58,19 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.all(
-          AppDimensions.inputPadding,
-        ),
-        hintStyle: AppTextStyles.subtitle.copyWith(
-          color: Colors.grey,
-        ),
+        contentPadding: const EdgeInsets.all(AppDimensions.inputPadding),
+        hintStyle: AppTextStyles.subtitle.copyWith(color: Colors.grey),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radiusM,
-          ),
-          borderSide: const BorderSide(
-            color: Colors.grey,
-          ),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+          borderSide: const BorderSide(color: Colors.grey),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radiusM,
-          ),
-          borderSide: const BorderSide(
-            color: Colors.grey,
-          ),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+          borderSide: const BorderSide(color: Colors.grey),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radiusM,
-          ),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
 
@@ -99,12 +80,8 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            AppDimensions.radiusM,
-          ),
-          side: BorderSide(
-            color: AppColors.ink.withValues(alpha: 0.08),
-          ),
+          borderRadius: BorderRadius.circular(AppDimensions.radiusM),
+          side: BorderSide(color: AppColors.ink.withValues(alpha: 0.08)),
         ),
       ),
     );

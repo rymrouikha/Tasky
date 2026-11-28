@@ -1,0 +1,69 @@
+import 'package:tasky/data/repositories/in_memory/in_memory_application_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_auth_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_database.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_message_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_notification_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_review_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_safety_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_task_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_user_repository.dart';
+import 'package:tasky/data/repositories/repositories.dart';
+import 'package:tasky/data/seed/seed_data.dart';
+
+/// Holds every repository of the app in ONE object.
+///
+/// It is created once in `main.dart` and given to the widget tree with
+/// `Provider`. Any screen or state class then reads it with
+/// `context.read<AppRepositories>().tasks`.
+///
+/// This is the ONLY place that knows which implementation is used. To switch
+/// to a real backend later, write a second factory (for example
+/// `AppRepositories.supabase()`) and change one line in `main.dart`: no
+/// screen changes, because screens only know the interfaces.
+class AppRepositories {
+  /// Repositories backed by fake data kept in memory.
+  ///
+  /// [signedIn] starts the app already logged in as the seed user, which is
+  /// handy while building screens that are not the login flow.
+  /// [latency] is the artificial delay of every call (use [Duration.zero] in
+  /// tests). [clock] replaces "now", so tests can freeze time.
+  factory AppRepositories.inMemory({
+    bool signedIn = false,
+    Duration latency = const Duration(milliseconds: 350),
+    DateTime Function()? clock,
+  }) {
+    final db = InMemoryDatabase(latency: latency, clock: clock ?? DateTime.now);
+    SeedData.populate(db);
+    if (signedIn) db.currentUserId = SeedData.meId;
+
+    return AppRepositories(
+      auth: InMemoryAuthRepository(db),
+      users: InMemoryUserRepository(db),
+      tasks: InMemoryTaskRepository(db),
+      applications: InMemoryApplicationRepository(db),
+      reviews: InMemoryReviewRepository(db),
+      messages: InMemoryMessageRepository(db),
+      notifications: InMemoryNotificationRepository(db),
+      safety: InMemorySafetyRepository(db),
+    );
+  }
+  const AppRepositories({
+    required this.auth,
+    required this.users,
+    required this.tasks,
+    required this.applications,
+    required this.reviews,
+    required this.messages,
+    required this.notifications,
+    required this.safety,
+  });
+
+  final AuthRepository auth;
+  final UserRepository users;
+  final TaskRepository tasks;
+  final ApplicationRepository applications;
+  final ReviewRepository reviews;
+  final MessageRepository messages;
+  final NotificationRepository notifications;
+  final SafetyRepository safety;
+}

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/theme/app_theme.dart';
+import 'package:tasky/data/data.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// Root widget of the Tasky application.
@@ -21,15 +23,17 @@ class TaskyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      locale: locale,
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      // TODO(theme): Replace with TaskyTheme.light from core/theme/.
-      theme: AppTheme.lightTheme,
-      home: const _BootstrapScreen(),
+    return RepositoryProvider<AppRepositories>(
+      create: (_) => AppRepositories.inMemory(signedIn: true),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: AppTheme.lightTheme,
+        home: const _BootstrapScreen(),
+      ),
     );
   }
 }
