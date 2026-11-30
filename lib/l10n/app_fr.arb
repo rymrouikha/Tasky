@@ -78,5 +78,71 @@
   "commonTimeOverdue": "en retard",
   "commonErrorTitle": "Une erreur est survenue",
   "commonErrorMessage": "Vérifiez votre connexion puis réessayez.",
-  "commonRetry": "Réessayer"
+  "commonRetry": "Réessayer",
+  "authWelcomeSubtitle": "Trouvez de l'aide près de chez vous, ou proposez vos compétences.",
+  "@authWelcomeSubtitle": {
+    "description": "A1 welcome screen, under the Tasky name."
+  },
+  "authWelcomeChooseLanguage": "Choisissez votre langue",
+  "authLanguageArabic": "العربية",
+  "@authLanguageArabic": {
+    "description": "Language name in its own script; same in every locale."
+  },
+  "authLanguageFrench": "Français",
+  "authPhoneTitle": "Votre numéro de téléphone",
+  "authPhoneSubtitle": "Nous vous enverrons un code à 6 chiffres par SMS.",
+  "authPhoneLabel": "Numéro de téléphone",
+  "authPhoneHint": "5XX XX XX XX",
+  "authPhoneInvalid": "Entrez les 9 chiffres après +213.",
+  "authPhonePrivacyTitle": "Votre numéro reste privé",
+  "authPhonePrivacyMessage": "Il n'apparaît jamais sur votre profil. Il est partagé uniquement avec la personne avec qui vous travaillez, une fois la tâche attribuée.",
+  "authPhoneSendCode": "Recevoir le code",
+  "authCodeTitle": "Entrez le code",
+  "authCodeSubtitle": "Nous avons envoyé un code à 6 chiffres au {phone}.",
+  "@authCodeSubtitle": {
+    "description": "A3 subtitle; phone is already formatted, e.g. +213 555 12 34 56.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authCodeFieldLabel": "Code à 6 chiffres",
+  "authCodeWrong": "Code incorrect. Vérifiez-le et réessayez.",
+  "authCodeResend": "Renvoyer le code",
+  "authCodeResendIn": "Renvoyer le code dans {seconds} s",
+  "@authCodeResendIn": {
+    "description": "A3 resend link during the cooldown.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authCodeResent": "Un nouveau code a été envoyé.",
+  "authCodeChangeNumber": "Changer de numéro",
+  "authCodeSafetyMessage": "Tasky ne vous demandera jamais ce code. Ne le partagez avec personne.",
+  "authCodeVerify": "Vérifier",
+  "authDetailsTitle": "Vos informations",
+  "authDetailsSubtitle": "C'est ce que les autres verront sur votre profil.",
+  "authDetailsNameLabel": "Nom complet",
+  "authDetailsNameHint": "ex. Amina Belkacem",
+  "authDetailsNameTooShort": "Entrez votre nom (2 caractères minimum).",
+  "authDetailsCityLabel": "Ville",
+  "authDetailsCityHint": "Choisissez votre ville",
+  "authDetailsCityRequired": "Choisissez une ville.",
+  "authDetailsTerms": "J'accepte les conditions d'utilisation et la politique de confidentialité de Tasky.",
+  "authDetailsTermsRequired": "Acceptez les conditions pour continuer.",
+  "authDetailsCreate": "Créer mon compte",
+  "authModeTitle": "Comment allez-vous utiliser Tasky ?",
+  "authModeSubtitle": "Vous pourrez changer à tout moment depuis l'accueil.",
+  "authModeClientTitle": "J'ai besoin d'aide",
+  "authModeClientMessage": "Publiez une tâche et recevez des candidatures.",
+  "authModeProviderTitle": "Je propose mes compétences",
+  "authModeProviderMessage": "Trouvez des tâches près de chez vous et gagnez de l'argent.",
+  "authModeLater": "Je déciderai plus tard",
+  "authSkillsTitle": "Choisissez vos compétences",
+  "authSkillsSubtitle": "Nous vous montrerons d'abord les tâches de ces catégories. Vous pourrez les modifier depuis votre profil.",
+  "authSkillsContinue": "Continuer",
+  "authSkillsSkip": "Passer"
 }

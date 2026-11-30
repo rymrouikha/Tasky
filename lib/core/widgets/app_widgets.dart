@@ -10,6 +10,7 @@ export 'package:tasky/core/widgets/app_app_bar.dart';
 export 'package:tasky/core/widgets/app_avatar.dart';
 export 'package:tasky/core/widgets/app_bottom_action_bar.dart';
 export 'package:tasky/core/widgets/app_bottom_nav_bar.dart';
+export 'package:tasky/core/widgets/app_bottom_sheet.dart';
 export 'package:tasky/core/widgets/app_button.dart';
 export 'package:tasky/core/widgets/app_card.dart';
 export 'package:tasky/core/widgets/app_category_tile.dart';

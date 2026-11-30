@@ -270,6 +270,43 @@ AppErrorState(
 );
 ```
 
+## Bottom sheets and snackbars
+
+```dart
+// Radius 24 on top, drag handle, optional title; scrolls and follows the keyboard.
+final city = await AppBottomSheet.show<String>(
+  context,
+  title: l10n.authDetailsCityLabel,
+  builder: (sheetContext) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (final c in kLaunchCities)
+        AppSheetOption(
+          label: c,
+          icon: Icons.location_on_outlined,
+          selected: c == current,
+          onTap: () => Navigator.of(sheetContext).pop(c),
+        ),
+    ],
+  ),
+);
+
+AppSnackBar.show(context, l10n.authCodeResent);
+AppSnackBar.show(context, l10n.commonErrorMessage, isError: true);
+```
+
+## App settings (`SettingsCubit`)
+
+Provided at the app root (`lib/core/bloc/settings_cubit.dart`). The app's
+locale follows the saved language instantly (Arabic switches to RTL).
+
+```dart
+context.read<SettingsCubit>().setLanguage('ar');          // A1, P5
+context.read<SettingsCubit>().setMode(AppMode.provider);  // A5, H1/H2 switch
+context.read<SettingsCubit>().setRemindersEnabled(false); // P5
+final mode = context.watch<SettingsCubit>().state.mode;
+```
+
 ## Formatters and mappers (`lib/core/utils/`)
 
 ```dart
