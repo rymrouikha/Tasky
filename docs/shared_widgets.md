@@ -219,6 +219,81 @@ ProviderCard.applicant(
 );
 ```
 
+## Reviews and portfolio
+
+```dart
+AppReviewCard(
+  authorName: author.name,
+  authorAvatar: AppAvatar(initials: author.initials),
+  rating: review.rating,
+  subtitle: review.taskTitle,
+  dateLabel: AppFormat.of(context).timeAgo(review.createdAt),
+  comment: review.comment,                 // empty = line hidden
+  onAuthorTap: () => openProfile(author),
+);
+
+// 3 columns, 8 dp gap, sizes itself (fine inside a scrolling Column)
+AppPortfolioGrid(
+  items: [
+    for (final item in user.portfolio)
+      AppPortfolioTile(
+        title: item.title,
+        image: item.imageAsset == null ? null : AssetImage(item.imageAsset!),
+        onRemove: editing ? () => remove(item) : null,   // P3 only
+        removeLabel: l10n.profileEditPortfolioRemove,
+      ),
+  ],
+  onAdd: editing && user.portfolio.length < 6 ? addItem : null,  // P3 only
+  addLabel: l10n.profileEditPortfolioAdd,
+);
+```
+
+## Loading, empty and error states
+
+```dart
+const AppSkeletonList(count: 4);                       // generic list loading
+const AppSkeleton(width: 120, height: 14);             // build custom skeletons
+const AppSkeleton(height: 56, circle: true);
+
+AppEmptyState(
+  icon: Icons.search_off_rounded,
+  title: l10n.providersSearchEmptyTitle,
+  message: l10n.providersSearchEmptyMessage,           // optional
+  actionLabel: l10n.providersSearchReset, onAction: reset, // optional
+);
+
+AppErrorState(
+  title: l10n.commonErrorTitle,
+  message: l10n.commonErrorMessage,
+  retryLabel: l10n.commonRetry,
+  onRetry: cubit.load,
+);
+```
+
+## Formatters and mappers (`lib/core/utils/`)
+
+```dart
+import 'package:tasky/core/utils/utils.dart';
+
+final fmt = AppFormat.of(context);
+fmt.dzd(task.budget);              // "45 000 DZD" / "45 000 دج"
+fmt.rating(stats.providerRating.average); // "4,9" (check hasReviews first)
+fmt.number(count);                 // "1 250"
+fmt.date(task.deadline);           // "20/11/2026"
+fmt.shortDate(task.deadline);      // "20 nov."
+fmt.timeAgo(task.createdAt);       // "À l'instant", "il y a 5 min", "il y a 2 h", "hier", "il y a 3 jours", then the date
+fmt.daysLeft(task.daysLeft(now));  // "en retard", "aujourd'hui", "demain", "dans 4 jours"
+
+// Data enums -> widget enums, icons and translated labels
+AppStatusChip(status: task.status.toApp(), label: task.status.label(l10n));
+AppCategoryTile(icon: category.icon, label: category.label(l10n), onTap: pick);
+AppVerificationBadge(type: badge.toApp(), label: badge.label(l10n));
+```
+
+Arabic numbers use Western digits (`ar_DZ`), as is usual in Algeria. Shared
+strings live under the `common` prefix in the `.arb` files (`commonRetry`,
+`commonStatusOpen`, `commonCategoryDesign`, …): reuse them, don't duplicate.
+
 ## Design details not reproduced exactly
 
 - **Icons** use Flutter's built-in Material (Rounded/Outlined) icons. Figma

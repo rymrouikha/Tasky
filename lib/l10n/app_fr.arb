@@ -7,6 +7,76 @@
   "appTagline": "L'aide locale, à une tâche près",
   "@appTagline": {
     "description": "Short tagline describing Tasky's local task marketplace."
-  }
+  },
+  "commonCategoryDesign": "Design",
+  "@commonCategoryDesign": {
+    "description": "Task category label (shared by tiles, chips, cards)."
+  },
+  "commonCategoryPhotoVideo": "Photo & vidéo",
+  "commonCategoryTranslation": "Traduction",
+  "commonCategoryWriting": "Rédaction",
+  "commonCategoryPresentations": "Présentations",
+  "commonCategoryTechCode": "Tech & code",
+  "commonCategoryTutoring": "Tutorat",
+  "commonCategoryOther": "Autre",
+  "commonStatusOpen": "Ouverte",
+  "commonStatusAssigned": "Attribuée",
+  "@commonStatusAssigned": {
+    "description": "Task status label (status chip, tabs)."
+  },
+  "commonStatusCompleted": "Terminée",
+  "commonStatusCancelled": "Annulée",
+  "commonBadgeStudent": "Étudiant vérifié",
+  "@commonBadgeStudent": {
+    "description": "Verification badge label."
+  },
+  "commonBadgeId": "ID vérifié",
+  "commonAmountDzd": "{amount} DZD",
+  "@commonAmountDzd": {
+    "description": "Amount in Algerian dinars; amount is already formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTimeJustNow": "À l'instant",
+  "commonTimeMinutesAgo": "il y a {count} min",
+  "@commonTimeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTimeHoursAgo": "il y a {count} h",
+  "@commonTimeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTimeDaysAgo": "{count, plural, =1{hier} other{il y a {count} jours}}",
+  "@commonTimeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTimeToday": "aujourd'hui",
+  "commonTimeDaysLeft": "{count, plural, =1{demain} other{dans {count} jours}}",
+  "@commonTimeDaysLeft": {
+    "description": "Time left before a deadline.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonTimeOverdue": "en retard",
+  "commonErrorTitle": "Une erreur est survenue",
+  "commonErrorMessage": "Vérifiez votre connexion puis réessayez.",
+  "commonRetry": "Réessayer"
 }
-

@@ -1,6 +1,30 @@
 {
   "@@locale": "ar",
   "appTitle": "Tasky",
-  "appTagline": "مساعدة محلية، على بُعد مهمة واحدة"
+  "appTagline": "مساعدة محلية، على بُعد مهمة واحدة",
+  "commonCategoryDesign": "تصميم",
+  "commonCategoryPhotoVideo": "تصوير وفيديو",
+  "commonCategoryTranslation": "ترجمة",
+  "commonCategoryWriting": "كتابة",
+  "commonCategoryPresentations": "عروض تقديمية",
+  "commonCategoryTechCode": "تقنية وبرمجة",
+  "commonCategoryTutoring": "دروس خصوصية",
+  "commonCategoryOther": "أخرى",
+  "commonStatusOpen": "مفتوحة",
+  "commonStatusAssigned": "مُسندة",
+  "commonStatusCompleted": "مكتملة",
+  "commonStatusCancelled": "ملغاة",
+  "commonBadgeStudent": "طالب موثّق",
+  "commonBadgeId": "هوية موثّقة",
+  "commonAmountDzd": "{amount} دج",
+  "commonTimeJustNow": "الآن",
+  "commonTimeMinutesAgo": "منذ {count} د",
+  "commonTimeHoursAgo": "منذ {count} سا",
+  "commonTimeDaysAgo": "{count, plural, =1{أمس} =2{منذ يومين} few{منذ {count} أيام} other{منذ {count} يومًا}}",
+  "commonTimeToday": "اليوم",
+  "commonTimeDaysLeft": "{count, plural, =1{غدًا} =2{بعد يومين} few{بعد {count} أيام} other{بعد {count} يومًا}}",
+  "commonTimeOverdue": "متأخرة",
+  "commonErrorTitle": "حدث خطأ",
+  "commonErrorMessage": "تحقق من اتصالك ثم أعد المحاولة.",
+  "commonRetry": "إعادة المحاولة"
 }
-
