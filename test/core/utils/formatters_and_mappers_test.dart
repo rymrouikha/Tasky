@@ -16,7 +16,9 @@ void main() {
 
     test('amounts and ratings', () {
       expect(fmt.dzd(45000), matches(RegExp(r'^45\s000 DZD$')));
-      expect(fmt.rating(4.876), '4,9');
+      expect(fmt.rating(4.876), '4,88');
+      expect(fmt.rating(4.9), '4,9');
+      expect(fmt.longDate(DateTime(2024, 10, 12)), '12 octobre 2024');
       expect(fmt.rating(5), '5,0');
     });
 

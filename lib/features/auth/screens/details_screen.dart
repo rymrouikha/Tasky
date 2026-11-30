@@ -46,21 +46,13 @@ class _DetailsViewState extends State<_DetailsView> {
   Future<void> _pickCity(BuildContext context, String? current) async {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<DetailsCubit>();
-    final city = await AppBottomSheet.show<String>(
+    final city = await AppBottomSheet.pickOne<String>(
       context,
       title: l10n.authDetailsCityLabel,
-      builder: (sheetContext) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final c in kLaunchCities)
-            AppSheetOption(
-              label: c,
-              icon: Icons.location_on_outlined,
-              selected: c == current,
-              onTap: () => Navigator.of(sheetContext).pop(c),
-            ),
-        ],
-      ),
+      options: kLaunchCities,
+      labelOf: (c) => c,
+      selected: current,
+      icon: Icons.location_on_outlined,
     );
     if (city == null) return;
     _cityController.text = city;
