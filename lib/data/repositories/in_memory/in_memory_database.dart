@@ -162,6 +162,59 @@ class InMemoryDatabase {
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
 
+  // ---- Stats --------------------------------------------------------------
+
+  /// Rating, review count and completed tasks of one person. Recomputed on
+  /// every call from the reviews and tasks, so it cannot go stale.
+  UserStats statsOf(String userId) {
+    var asProvider = 0;
+    var asClient = 0;
+    for (final task in tasks) {
+      if (task.status != TaskStatus.completed) continue;
+      if (task.assignedProviderId == userId) asProvider++;
+      if (task.ownerId == userId && task.assignedProviderId != null) {
+        asClient++;
+      }
+    }
+    return UserStats(
+      providerRating: summaryOf(visibleReviews(userId, ReviewRole.asProvider)),
+      clientRating: summaryOf(visibleReviews(userId, ReviewRole.asClient)),
+      tasksCompletedAsProvider: asProvider,
+      tasksCompletedAsClient: asClient,
+    );
+  }
+
+  // ---- Verification -------------------------------------------------------
+
+  /// Stands in for the team's MANUAL review of a badge request. Real reviews
+  /// happen outside the app; tests and demo controls call this to move a badge
+  /// from "in review" to "verified" or "rejected".
+  void resolveVerification({
+    required String userId,
+    required BadgeType type,
+    required bool approved,
+    VerificationRejection rejection = VerificationRejection.other,
+  }) {
+    final user = userById(userId);
+    final rejections = {...user.rejections};
+    if (approved) {
+      rejections.remove(type);
+    } else {
+      rejections[type] = rejection;
+    }
+    saveUser(
+      user.copyWith(
+        verifications: {
+          ...user.verifications,
+          type: approved
+              ? VerificationStatus.verified
+              : VerificationStatus.rejected,
+        },
+        rejections: rejections,
+      ),
+    );
+  }
+
   ReviewSummary summaryOf(List<Review> visible) {
     if (visible.isEmpty) return ReviewSummary.empty;
     final total = visible.fold<int>(0, (sum, r) => sum + r.rating);

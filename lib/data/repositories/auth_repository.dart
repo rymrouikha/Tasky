@@ -25,4 +25,11 @@ abstract interface class AuthRepository {
   });
 
   Future<void> signOut();
+
+  /// "Delete account" (P5). Anonymises the profile (name, bio, photo, skills,
+  /// phone and badges are erased and `AppUser.isDeleted` becomes true), closes
+  /// the person's open tasks and pending applications, erases their
+  /// notifications and blocks, then signs them out. Tasks already assigned or
+  /// completed stay, so the other person's history and chat remain readable.
+  Future<void> deleteAccount(String userId);
 }

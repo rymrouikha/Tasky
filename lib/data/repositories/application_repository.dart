@@ -12,6 +12,14 @@ abstract interface class ApplicationRepository {
   /// How many applications a task has (for "3 applications" labels).
   Future<int> countForTask(String taskId);
 
+  /// [countForTask] for many tasks in ONE call, keyed by task id (My Tasks
+  /// rows, Home cards). Tasks without applications map to 0.
+  Future<Map<String, int>> countsForTasks(Iterable<String> taskIds);
+
+  /// Pending applications waiting on this client's OPEN tasks: the
+  /// "New applications" chip of H1 and the badge of the My Tasks tab.
+  Future<int> pendingCountForOwner(String ownerId);
+
   /// The applicant's own application to this task, or null if none.
   Future<TaskApplication?> myApplication({
     required String taskId,

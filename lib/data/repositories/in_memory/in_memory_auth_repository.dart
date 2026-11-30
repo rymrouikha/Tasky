@@ -77,4 +77,39 @@ class InMemoryAuthRepository implements AuthRepository {
     await _db.simulateLatency();
     _db.currentUserId = null;
   }
+
+  @override
+  Future<void> deleteAccount(String userId) async {
+    await _db.simulateLatency();
+    final user = _db.userById(userId);
+    if (user.isDeleted) {
+      throw RepositoryException.invalidState('Account already deleted.');
+    }
+
+    // Close everything that is still waiting for an answer, so nobody keeps
+    // waiting for a person who is gone: the person's own open tasks and the
+    // open direct requests addressed to them.
+    for (final task in _db.tasks.toList()) {
+      final isOpen = task.status == TaskStatus.open;
+      if (isOpen &&
+          (task.ownerId == userId || task.directRequestToId == userId)) {
+        _db.saveTask(task.copyWith(status: TaskStatus.cancelled));
+      }
+    }
+    _db.applications.removeWhere(
+      (a) => a.applicantId == userId && a.status == ApplicationStatus.pending,
+    );
+    _db.notifications.removeWhere((n) => n.userId == userId);
+    _db.blocks.remove(userId);
+    for (final blocked in _db.blocks.values) {
+      blocked.remove(userId);
+    }
+
+    // Anonymise instead of removing: assigned and completed tasks, reviews
+    // and chats of the OTHER people still point to this id.
+    _db.saveUser(
+      AppUser(id: user.id, phone: '', name: '', city: '', isDeleted: true),
+    );
+    if (_db.currentUserId == userId) _db.currentUserId = null;
+  }
 }

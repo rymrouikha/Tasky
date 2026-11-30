@@ -1,3 +1,4 @@
+import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_application_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_auth_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_database.dart';
@@ -5,6 +6,7 @@ import 'package:tasky/data/repositories/in_memory/in_memory_message_repository.d
 import 'package:tasky/data/repositories/in_memory/in_memory_notification_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_review_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_safety_repository.dart';
+import 'package:tasky/data/repositories/in_memory/in_memory_settings_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_task_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_user_repository.dart';
 import 'package:tasky/data/repositories/repositories.dart';
@@ -25,6 +27,8 @@ class AppRepositories {
   ///
   /// [signedIn] starts the app already logged in as the seed user, which is
   /// handy while building screens that are not the login flow.
+  /// With [signedIn] the device language is already chosen (French), so the
+  /// welcome screen is skipped too.
   /// [latency] is the artificial delay of every call (use [Duration.zero] in
   /// tests). [clock] replaces "now", so tests can freeze time.
   factory AppRepositories.inMemory({
@@ -45,6 +49,9 @@ class AppRepositories {
       messages: InMemoryMessageRepository(db),
       notifications: InMemoryNotificationRepository(db),
       safety: InMemorySafetyRepository(db),
+      settings: InMemorySettingsRepository(
+        initial: AppSettings(languageCode: signedIn ? 'fr' : null),
+      ),
     );
   }
   const AppRepositories({
@@ -56,6 +63,7 @@ class AppRepositories {
     required this.messages,
     required this.notifications,
     required this.safety,
+    required this.settings,
   });
 
   final AuthRepository auth;
@@ -66,4 +74,5 @@ class AppRepositories {
   final MessageRepository messages;
   final NotificationRepository notifications;
   final SafetyRepository safety;
+  final SettingsRepository settings;
 }

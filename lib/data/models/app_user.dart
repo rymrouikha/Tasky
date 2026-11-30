@@ -20,9 +20,13 @@ class PortfolioItem {
 /// [copyWith]. Immutability avoids a whole family of bugs where two screens
 /// share the same object and one silently modifies it.
 ///
-/// Ratings are NOT stored here. They are derived from reviews (see
-/// `ReviewRepository.summaryFor`), so they can never disagree with the
-/// reviews themselves.
+/// Ratings and task counts are NOT stored here. They are derived from reviews
+/// and tasks (see `UserRepository.statsFor`), so they can never disagree with
+/// the reviews themselves.
+///
+/// PRIVACY RULE: [phone] and [telegram] are contact details. Only the owner's
+/// own profile (P1/P3) may show them. Everywhere else use
+/// `UserRepository.contactLinksFor`, which refuses before assignment.
 class AppUser {
   const AppUser({
     required this.id,
@@ -36,11 +40,14 @@ class AppUser {
     this.customTags = const [],
     this.portfolio = const [],
     this.verifications = const {},
+    this.rejections = const {},
+    this.isDeleted = false,
   });
 
   final String id;
 
   /// Normalised national number: 9 digits, no "+213", no leading 0.
+  /// Empty for a deleted account.
   final String phone;
   final String name;
   final String city;
@@ -49,7 +56,8 @@ class AppUser {
   /// Null means "show the initials fallback" (see [initials]).
   final String? avatarAsset;
 
-  /// Optional Telegram username, shown in the contact links after assignment.
+  /// Optional Telegram username WITHOUT the "@". Shown in the contact links
+  /// after assignment.
   final String? telegram;
 
   /// Categories the user offers. Empty = not hireable yet.
@@ -63,8 +71,23 @@ class AppUser {
   /// Status of each badge. A missing key means [VerificationStatus.notVerified].
   final Map<BadgeType, VerificationStatus> verifications;
 
+  /// Why a badge was rejected. Only meaningful while that badge's status is
+  /// [VerificationStatus.rejected]; read it through [rejectionOf].
+  final Map<BadgeType, VerificationRejection> rejections;
+
+  /// True after "Delete account". The record stays (anonymised) so the other
+  /// people's task history and chats still make sense; the UI shows a
+  /// translated "Deleted account" instead of the empty [name].
+  final bool isDeleted;
+
   VerificationStatus verificationOf(BadgeType type) =>
       verifications[type] ?? VerificationStatus.notVerified;
+
+  /// The reason to show next to a rejected badge, or null.
+  VerificationRejection? rejectionOf(BadgeType type) =>
+      verificationOf(type) == VerificationStatus.rejected
+      ? rejections[type]
+      : null;
 
   /// Badges to display on cards, profiles and chat: verified ones only.
   Set<BadgeType> get badges => {
@@ -89,18 +112,22 @@ class AppUser {
 
   /// Returns a copy with the given fields replaced.
   ///
-  /// Limitation: a nullable field ([avatarAsset], [telegram]) cannot be reset
-  /// to null through this method. Nothing in version 1 needs that.
+  /// A nullable field cannot be reset to null by passing null (that means
+  /// "keep the current value"). Use [clearAvatar] / [clearTelegram] for that.
   AppUser copyWith({
     String? name,
     String? city,
     String? bio,
     String? avatarAsset,
+    bool clearAvatar = false,
     String? telegram,
+    bool clearTelegram = false,
     Set<TaskCategory>? skills,
     List<String>? customTags,
     List<PortfolioItem>? portfolio,
     Map<BadgeType, VerificationStatus>? verifications,
+    Map<BadgeType, VerificationRejection>? rejections,
+    bool? isDeleted,
   }) {
     return AppUser(
       id: id,
@@ -108,12 +135,14 @@ class AppUser {
       name: name ?? this.name,
       city: city ?? this.city,
       bio: bio ?? this.bio,
-      avatarAsset: avatarAsset ?? this.avatarAsset,
-      telegram: telegram ?? this.telegram,
+      avatarAsset: clearAvatar ? null : (avatarAsset ?? this.avatarAsset),
+      telegram: clearTelegram ? null : (telegram ?? this.telegram),
       skills: skills ?? this.skills,
       customTags: customTags ?? this.customTags,
       portfolio: portfolio ?? this.portfolio,
       verifications: verifications ?? this.verifications,
+      rejections: rejections ?? this.rejections,
+      isDeleted: isDeleted ?? this.isDeleted,
     );
   }
 

@@ -18,6 +18,15 @@ abstract interface class TaskRepository {
 
   Future<Task> getById(String id);
 
+  /// Everything the Task details screen (T1) needs in ONE call: the task, its
+  /// owner, the assigned provider, the application count, the viewer's own
+  /// application, whether the viewer already reviewed, and the
+  /// [TaskViewerState] that decides the bottom bar.
+  Future<TaskDetails> details({
+    required String taskId,
+    required String viewerId,
+  });
+
   /// Tasks posted by this user (client mode of My Tasks).
   Future<List<Task>> tasksOwnedBy(String userId);
 

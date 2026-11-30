@@ -12,6 +12,7 @@ class Review {
     required this.rating,
     required this.createdAt,
     this.comment = '',
+    this.taskTitle,
   });
 
   final String id;
@@ -29,6 +30,10 @@ class Review {
   final int rating;
   final String comment;
   final DateTime createdAt;
+
+  /// Snapshot of the task title when the review was written, so a review card
+  /// can say "Amina B. · Affiche pour le club" without loading the task.
+  final String? taskTitle;
 
   @override
   bool operator ==(Object other) => other is Review && other.id == id;

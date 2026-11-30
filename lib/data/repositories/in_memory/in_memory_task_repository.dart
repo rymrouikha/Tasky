@@ -33,6 +33,40 @@ class InMemoryTaskRepository implements TaskRepository {
   }
 
   @override
+  Future<TaskDetails> details({
+    required String taskId,
+    required String viewerId,
+  }) async {
+    await _db.simulateLatency();
+    final task = _db.taskById(taskId);
+
+    var applicationCount = 0;
+    TaskApplication? mine;
+    for (final application in _db.applications) {
+      if (application.taskId != taskId) continue;
+      applicationCount++;
+      if (application.applicantId == viewerId) mine = application;
+    }
+
+    final providerId = task.assignedProviderId;
+    return TaskDetails(
+      task: task,
+      owner: _db.userById(task.ownerId),
+      assignedProvider: providerId == null ? null : _db.userById(providerId),
+      applicationCount: applicationCount,
+      myApplication: mine,
+      hasReviewed: _db.reviews.any(
+        (r) => r.taskId == taskId && r.authorId == viewerId,
+      ),
+      viewerState: TaskDetails.resolveViewerState(
+        task: task,
+        viewerId: viewerId,
+        myApplication: mine,
+      ),
+    );
+  }
+
+  @override
   Future<List<Task>> tasksOwnedBy(String userId) async {
     await _db.simulateLatency();
     return _db.tasks.where((t) => t.ownerId == userId).toList()

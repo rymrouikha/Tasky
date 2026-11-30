@@ -205,20 +205,26 @@ void main() {
         role: ReviewRole.asProvider,
       )).length;
 
+      // Confirm a completed task with Amina that has no reviews yet.
+      await repos.tasks.confirmCompletion(
+        taskId: SeedData.taskFlyerId,
+        clientId: SeedData.meId,
+      );
+
       final initial = await visibleForAmina();
 
       // I (the client) review Amina: hidden, she has not reviewed me yet.
       await repos.reviews.submit(
-        taskId: SeedData.taskLogoId,
+        taskId: SeedData.taskFlyerId,
         authorId: SeedData.meId,
         rating: 5,
-        comment: 'Logo très réussi.',
+        comment: 'Flyers très réussis.',
       );
       expect(await visibleForAmina(), initial);
 
       // Amina reviews me: now both are revealed.
       await repos.reviews.submit(
-        taskId: SeedData.taskLogoId,
+        taskId: SeedData.taskFlyerId,
         authorId: SeedData.aminaId,
         rating: 4,
       );

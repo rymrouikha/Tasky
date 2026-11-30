@@ -30,6 +30,33 @@ class InMemoryApplicationRepository implements ApplicationRepository {
   }
 
   @override
+  Future<Map<String, int>> countsForTasks(Iterable<String> taskIds) async {
+    await _db.simulateLatency();
+    final counts = <String, int>{for (final id in taskIds) id: 0};
+    for (final application in _db.applications) {
+      final current = counts[application.taskId];
+      if (current != null) counts[application.taskId] = current + 1;
+    }
+    return counts;
+  }
+
+  @override
+  Future<int> pendingCountForOwner(String ownerId) async {
+    await _db.simulateLatency();
+    final openTaskIds = {
+      for (final task in _db.tasks)
+        if (task.ownerId == ownerId && task.status == TaskStatus.open) task.id,
+    };
+    return _db.applications
+        .where(
+          (a) =>
+              a.status == ApplicationStatus.pending &&
+              openTaskIds.contains(a.taskId),
+        )
+        .length;
+  }
+
+  @override
   Future<TaskApplication?> myApplication({
     required String taskId,
     required String applicantId,

@@ -17,10 +17,26 @@ import 'package:tasky/data/repositories/in_memory/in_memory_database.dart';
 ///
 ///   t_poster, t_translate, t_tutoring  open tasks of mine with applicants
 ///   t_slides                           assigned to Yacine M. (chat exists)
-///   t_logo                             completed, no review yet (T7)
+///   t_logo                             completed, Amina reviewed me (T7)
 ///   t_notice                           assigned to ME as a provider
 ///   t_direct                           a direct request waiting for me
 ///   t_photos, t_video, t_pc, t_cv      open tasks of others (browse, apply)
+///   t_menu, t_banner, t_contract       open tasks IN MY SKILLS (H2 shows them)
+///   t_menu                             one I already applied to ("Applied")
+///   t_flyer                            I am the client, provider marked it
+///                                      done ("Confirm completion")
+///   t_resume                           I am the provider, I marked it done
+///                                      ("Waiting for confirmation")
+///   t_taken                            I applied, someone else was chosen
+///                                      ("Not selected", "No longer available")
+///   t_cancelled                        a task I closed (T6 Cancelled tab)
+///
+/// Reputation: I have provider reviews (4.5, 2 reviews) and client reviews
+/// (5.0, 1 review). Amina's review of me on t_logo is HIDDEN until I review
+/// her, which demonstrates the two-way review rule.
+///
+/// Badges: my student badge is verified, my ID badge was rejected (so P4 can
+/// show "Verified" and "Rejected"); other states come from using the screen.
 final class SeedData {
   SeedData._();
 
@@ -43,6 +59,11 @@ final class SeedData {
   static const String taskNoticeId = 't_notice';
   static const String taskDirectId = 't_direct';
   static const String taskPhotosId = 't_photos';
+  static const String taskFlyerId = 't_flyer';
+  static const String taskResumeId = 't_resume';
+  static const String taskTakenId = 't_taken';
+  static const String taskMenuId = 't_menu';
+  static const String taskCancelledId = 't_cancelled';
   static const String appPosterAminaId = 'a_poster_amina';
   static const String appPosterYacineMId = 'a_poster_yacine_m';
 
@@ -64,7 +85,11 @@ final class SeedData {
             'Étudiant en informatique. Je propose du design et des '
             'traductions entre deux cours.',
         skills: {TaskCategory.design, TaskCategory.translation},
-        verifications: {BadgeType.student: VerificationStatus.verified},
+        verifications: {
+          BadgeType.student: VerificationStatus.verified,
+          BadgeType.id: VerificationStatus.rejected,
+        },
+        rejections: {BadgeType.id: VerificationRejection.unreadablePhoto},
       ),
       const AppUser(
         id: aminaId,
@@ -181,6 +206,7 @@ final class SeedData {
           rating: ratingForProvider,
           comment: commentForProvider,
           createdAt: ago(days: daysAgo - 1),
+          taskTitle: title,
         ),
         Review(
           id: 'r_${id}_c',
@@ -191,6 +217,7 @@ final class SeedData {
           rating: ratingForClient,
           comment: commentForClient,
           createdAt: ago(days: daysAgo - 1),
+          taskTitle: title,
         ),
       ]);
     }
@@ -261,6 +288,30 @@ final class SeedData {
       ratingForClient: 5,
       commentForProvider: 'Traduction fidèle et soignée.',
       commentForClient: 'Client clair et ponctuel.',
+    );
+    // Two tasks where *I* was the provider, so my own profile has provider
+    // reviews and "Completed" tasks in provider mode.
+    history(
+      ownerId: sarahId,
+      providerId: meId,
+      title: 'Traduction d\'une brochure',
+      category: TaskCategory.translation,
+      budget: 3000,
+      daysAgo: 18,
+      ratingForProvider: 5,
+      ratingForClient: 4,
+      commentForProvider: 'Traduction rapide et très bien faite.',
+    );
+    history(
+      ownerId: nadiaId,
+      providerId: meId,
+      title: 'Logo pour un atelier photo',
+      category: TaskCategory.design,
+      budget: 3500,
+      daysAgo: 22,
+      ratingForProvider: 4,
+      ratingForClient: 5,
+      commentForProvider: 'Logo propre, deux retouches demandées.',
     );
 
     // ---- Tasks I posted (client mode) --------------------------------------
@@ -339,6 +390,22 @@ final class SeedData {
         providerMarkedDone: true,
       ),
     ]);
+
+    // Amina already reviewed me on the logo task, but her review stays hidden
+    // until I review her too (or 14 days pass): see T7.
+    db.reviews.add(
+      Review(
+        id: 'r_logo_amina',
+        taskId: taskLogoId,
+        authorId: aminaId,
+        targetId: meId,
+        targetRole: ReviewRole.asClient,
+        rating: 5,
+        comment: 'Client clair, cahier des charges précis.',
+        createdAt: ago(hours: 20),
+        taskTitle: 'Logo pour une association',
+      ),
+    );
 
     db.applications.addAll([
       TaskApplication(
@@ -503,6 +570,158 @@ final class SeedData {
       ),
     );
 
+    // ---- Extra states for the lifecycle screens -----------------------------
+    db.tasks.addAll([
+      // I am the client and the provider says it is done: "Confirm completion".
+      Task(
+        id: taskFlyerId,
+        ownerId: meId,
+        title: 'Flyers pour une journée portes ouvertes',
+        description:
+            'Deux flyers A5 recto-verso, fichiers prêts à imprimer pour '
+            'la journée portes ouvertes du club.',
+        category: TaskCategory.design,
+        budget: 3500,
+        deadline: inDays(2),
+        mode: WorkMode.remote,
+        createdAt: ago(days: 5),
+        status: TaskStatus.assigned,
+        assignedProviderId: aminaId,
+        providerMarkedDone: true,
+      ),
+      // A task I closed before choosing anybody (T6 "Cancelled" tab).
+      Task(
+        id: taskCancelledId,
+        ownerId: meId,
+        title: 'Retoucher cinq portraits',
+        description:
+            'Retouche légère de cinq portraits pour un dossier de '
+            'candidature.',
+        category: TaskCategory.photoVideo,
+        budget: 2000,
+        deadline: inDays(1),
+        mode: WorkMode.remote,
+        createdAt: ago(days: 6),
+        status: TaskStatus.cancelled,
+      ),
+      // I am the provider and I marked it done: "Waiting for confirmation".
+      Task(
+        id: taskResumeId,
+        ownerId: linaId,
+        title: 'Traduire un résumé en anglais',
+        description:
+            'Résumé de deux pages à traduire du français vers '
+            'l\'anglais.',
+        category: TaskCategory.translation,
+        budget: 2500,
+        deadline: inDays(1),
+        mode: WorkMode.remote,
+        createdAt: ago(days: 5),
+        status: TaskStatus.assigned,
+        assignedProviderId: meId,
+        providerMarkedDone: true,
+      ),
+      // I applied but Sarah was chosen: "Not selected" / "No longer available".
+      Task(
+        id: taskTakenId,
+        ownerId: karimId,
+        title: 'Visuels pour les réseaux sociaux',
+        description:
+            'Cinq visuels carrés pour la page Instagram d\'un club '
+            'étudiant.',
+        category: TaskCategory.design,
+        budget: 3500,
+        deadline: inDays(5),
+        mode: WorkMode.remote,
+        createdAt: ago(days: 4),
+        status: TaskStatus.assigned,
+        assignedProviderId: sarahId,
+      ),
+      // Open tasks in MY skills (design, translation): the content of the
+      // "Tasks in your skills" list on H2. I already applied to the first.
+      Task(
+        id: taskMenuId,
+        ownerId: nadiaId,
+        title: 'Traduire un menu de restaurant',
+        description:
+            'Menu d\'une page à traduire du français vers l\'arabe, '
+            'mise en page conservée.',
+        category: TaskCategory.translation,
+        budget: 1800,
+        deadline: inDays(4),
+        mode: WorkMode.remote,
+        createdAt: ago(hours: 6),
+      ),
+      Task(
+        id: 't_banner',
+        ownerId: karimId,
+        title: 'Bannière pour un événement étudiant',
+        description:
+            'Bannière web 1200 x 400 pour annoncer une soirée '
+            'd\'intégration.',
+        category: TaskCategory.design,
+        budget: 2500,
+        deadline: inDays(6),
+        mode: WorkMode.remote,
+        createdAt: ago(hours: 5),
+      ),
+      Task(
+        id: 't_contract',
+        ownerId: linaId,
+        title: 'Traduire un contrat de location',
+        description:
+            'Contrat de trois pages à traduire de l\'arabe vers le '
+            'français.',
+        category: TaskCategory.translation,
+        budget: 3000,
+        deadline: inDays(8),
+        mode: WorkMode.remote,
+        createdAt: ago(days: 1),
+      ),
+    ]);
+
+    db.applications.addAll([
+      TaskApplication(
+        id: 'a_menu_me',
+        taskId: taskMenuId,
+        applicantId: meId,
+        message: 'Je traduis régulièrement entre le français et l\'arabe.',
+        createdAt: ago(hours: 4),
+      ),
+      TaskApplication(
+        id: 'a_taken_me',
+        taskId: taskTakenId,
+        applicantId: meId,
+        message: 'Étudiant en informatique, je fais aussi du design.',
+        createdAt: ago(days: 4),
+        status: ApplicationStatus.notSelected,
+      ),
+      TaskApplication(
+        id: 'a_taken_sarah',
+        taskId: taskTakenId,
+        applicantId: sarahId,
+        message: 'Je peux livrer les cinq visuels en deux jours.',
+        createdAt: ago(days: 3, hours: 22),
+        status: ApplicationStatus.accepted,
+      ),
+      TaskApplication(
+        id: 'a_resume_me',
+        taskId: taskResumeId,
+        applicantId: meId,
+        message: 'Je peux traduire ce résumé dans la journée.',
+        createdAt: ago(days: 5),
+        status: ApplicationStatus.accepted,
+      ),
+      TaskApplication(
+        id: 'a_flyer_amina',
+        taskId: taskFlyerId,
+        applicantId: aminaId,
+        message: 'Je réalise vos flyers avec un style adapté au club.',
+        createdAt: ago(days: 5),
+        status: ApplicationStatus.accepted,
+      ),
+    ]);
+
     // ---- Chat of the assigned task ------------------------------------------
     db.messages.addAll([
       Message(
@@ -564,6 +783,35 @@ final class SeedData {
         createdAt: ago(days: 1, hours: 2),
         taskId: taskSlidesId,
         taskTitle: 'Présentation pour le club',
+        isRead: true,
+      ),
+      AppNotification(
+        id: 'n_5',
+        userId: meId,
+        type: NotificationType.taskMarkedDone,
+        createdAt: ago(hours: 3),
+        taskId: taskFlyerId,
+        taskTitle: 'Flyers pour une journée portes ouvertes',
+        actorName: 'Amina Belkacem',
+      ),
+      AppNotification(
+        id: 'n_6',
+        userId: meId,
+        type: NotificationType.applicationAccepted,
+        createdAt: ago(days: 2),
+        taskId: taskResumeId,
+        taskTitle: 'Traduire un résumé en anglais',
+        actorName: 'Lina Bouzid',
+        isRead: true,
+      ),
+      AppNotification(
+        id: 'n_7',
+        userId: meId,
+        type: NotificationType.applicationNotSelected,
+        createdAt: ago(days: 3),
+        taskId: taskTakenId,
+        taskTitle: 'Visuels pour les réseaux sociaux',
+        actorName: 'Karim Hadj',
         isRead: true,
       ),
     ]);

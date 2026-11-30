@@ -11,7 +11,7 @@ class InMemoryMessageRepository implements MessageRepository {
   Future<List<ChatThread>> threads(String userId) async {
     await _db.simulateLatency();
 
-    // A thread exists for every task that was ever assigned to or by the user.
+    // A thread exists for every task that was assigned to or by the user.
     final tasks = _db.tasks.where(
       (t) =>
           t.assignedProviderId != null &&
@@ -24,6 +24,12 @@ class InMemoryMessageRepository implements MessageRepository {
           ? task.assignedProviderId!
           : task.ownerId;
       final messages = _messagesFor(task.id);
+      // A finished task whose chat is empty has nothing to read: hide it, so
+      // M1 only lists conversations that exist or can still start.
+      final isFinished =
+          task.status == TaskStatus.completed ||
+          task.status == TaskStatus.cancelled;
+      if (messages.isEmpty && isFinished) continue;
       final lastRead = _db.lastReadAt(task.id, userId);
       threads.add(
         ChatThread(

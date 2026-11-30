@@ -57,6 +57,7 @@ class InMemoryReviewRepository implements ReviewRepository {
       rating: rating,
       comment: cleanComment,
       createdAt: _db.clock(),
+      taskTitle: task.title,
     );
     _db.reviews.add(review);
     return review;
