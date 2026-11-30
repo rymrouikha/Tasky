@@ -12,15 +12,27 @@ import 'package:tasky/l10n/app_localizations.dart';
 
 /// A5 "How will you use Tasky": saves the starting Client | Provider mode.
 /// Provider continues to A6 (skills); client and "later" go home.
-class ModeScreen extends StatelessWidget {
+class ModeScreen extends StatefulWidget {
   const ModeScreen({super.key});
 
+  @override
+  State<ModeScreen> createState() => _ModeScreenState();
+}
+
+class _ModeScreenState extends State<ModeScreen> {
+  /// Ignores a second tap while the first one is being handled, so a
+  /// double tap cannot open A6 twice.
+  bool _busy = false;
+
   Future<void> _choose(BuildContext context, AppMode mode) async {
+    if (_busy) return;
+    _busy = true;
     await context.read<SettingsCubit>().setMode(mode);
     if (!context.mounted) return;
     if (mode == AppMode.provider) {
       await Navigator.of(context)
           .push(MaterialPageRoute<void>(builder: (_) => const SkillsScreen()));
+      _busy = false; // back from A6: the choice can be made again
     } else {
       finishOnboarding(context);
     }

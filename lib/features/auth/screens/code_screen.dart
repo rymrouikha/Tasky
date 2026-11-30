@@ -53,13 +53,10 @@ class _CodeViewState extends State<_CodeView> {
       case CodeStatus.signedIn:
         finishOnboarding(context);
       case CodeStatus.newUser:
-        final cubit = context.read<CodeCubit>();
+        final phone = context.read<CodeCubit>().phone;
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => DetailsScreen(phone: cubit.phone),
-          ),
+          MaterialPageRoute<void>(builder: (_) => DetailsScreen(phone: phone)),
         );
-        cubit.edited();
       case CodeStatus.wrongCode:
         _controller.clear();
       case CodeStatus.failed:

@@ -85,11 +85,15 @@ class _OtpInputState extends State<OtpInput> {
           Positioned.fill(
             child: Opacity(
               opacity: 0,
+              // Invisible, but screen readers must still find the field.
+              alwaysIncludeSemantics: true,
               child: TextField(
                 controller: widget.controller,
                 focusNode: _focusNode,
                 autofocus: true,
-                enabled: widget.enabled,
+                // readOnly instead of enabled: false, so the field keeps its
+                // focus (and the keyboard stays open) while a code is checked.
+                readOnly: !widget.enabled,
                 keyboardType: TextInputType.number,
                 autofillHints: const [AutofillHints.oneTimeCode],
                 inputFormatters: [

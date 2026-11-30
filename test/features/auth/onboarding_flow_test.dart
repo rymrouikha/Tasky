@@ -110,6 +110,10 @@ void main() {
     );
     expect(repos.auth.currentUser, isNull);
 
+    // The field keeps its focus, so the keyboard stays open for a retry.
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.focusNode!.hasFocus, isTrue);
+
     // Dispose A3 so its resend countdown timer is cancelled.
     await tester.pumpWidget(const SizedBox());
   });
@@ -134,6 +138,31 @@ void main() {
     expect(find.text('رقم هاتفك'), findsOneWidget);
     final context = tester.element(find.byType(PhoneScreen));
     expect(Directionality.of(context), TextDirection.rtl);
+  });
+
+  testWidgets('a double tap on A5 opens A6 only once', (tester) async {
+    await pumpApp(tester);
+    await signIn(tester, '0770112233', '123456');
+    await tester.enterText(find.byType(TextField).first, 'Lina');
+    await tester.tap(find.byType(TextField).at(1)); // city picker
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Oran'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Checkbox));
+    await tester.tap(find.text('Créer mon compte'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Je propose mes compétences'));
+    await tester.tap(find.text('Je propose mes compétences'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SkillsScreen), findsOneWidget);
+    // Back on A5 the choice works again.
+    Navigator.of(tester.element(find.byType(SkillsScreen))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Je propose mes compétences'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SkillsScreen), findsOneWidget);
   });
 
   testWidgets('client mode skips A6', (tester) async {
