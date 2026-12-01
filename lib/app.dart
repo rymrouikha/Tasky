@@ -5,6 +5,7 @@ import 'package:tasky/core/theme/app_theme.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/auth/screens/phone_screen.dart';
 import 'package:tasky/features/auth/screens/welcome_screen.dart';
+import 'package:tasky/features/home/screens/home_shell.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// Root widget of the Tasky application.
@@ -72,38 +73,6 @@ class AppStartScreen extends StatelessWidget {
           ? const PhoneScreen()
           : const WelcomeScreen();
     }
-    return const _HomePlaceholder();
-  }
-}
-
-/// Temporary home until the H1/H2 screens are wired.
-class _HomePlaceholder extends StatelessWidget {
-  const _HomePlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                l10n.appTitle,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.appTagline,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return const HomeShell();
   }
 }

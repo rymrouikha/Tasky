@@ -287,13 +287,13 @@ abstract class AppLocalizations {
   /// No description provided for @authPhoneTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Votre numéro de téléphone'**
+  /// **'Bienvenue sur Tasky'**
   String get authPhoneTitle;
 
   /// No description provided for @authPhoneSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Nous vous enverrons un code à 6 chiffres par SMS.'**
+  /// **'Connectez-vous ou créez un compte avec votre numéro de téléphone.'**
   String get authPhoneSubtitle;
 
   /// No description provided for @authPhoneLabel.
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @authPhoneHint.
   ///
   /// In fr, this message translates to:
-  /// **'5XX XX XX XX'**
+  /// **'5XX XXX XXX'**
   String get authPhoneHint;
 
   /// No description provided for @authPhoneInvalid.
@@ -314,40 +314,22 @@ abstract class AppLocalizations {
   /// **'Entrez les 9 chiffres après +213.'**
   String get authPhoneInvalid;
 
-  /// No description provided for @authPhonePrivacyTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Votre numéro reste privé'**
-  String get authPhonePrivacyTitle;
-
-  /// No description provided for @authPhonePrivacyMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Il n\'apparaît jamais sur votre profil. Il est partagé uniquement avec la personne avec qui vous travaillez, une fois la tâche attribuée.'**
-  String get authPhonePrivacyMessage;
-
-  /// No description provided for @authPhoneSendCode.
-  ///
-  /// In fr, this message translates to:
-  /// **'Recevoir le code'**
-  String get authPhoneSendCode;
-
   /// No description provided for @authCodeTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Entrez le code'**
+  /// **'Vérifiez votre numéro'**
   String get authCodeTitle;
 
-  /// A3 subtitle; phone is already formatted, e.g. +213 555 12 34 56.
+  /// A3; the phone number is shown in bold on the next line.
   ///
   /// In fr, this message translates to:
-  /// **'Nous avons envoyé un code à 6 chiffres au {phone}.'**
-  String authCodeSubtitle(String phone);
+  /// **'Saisissez le code à 6 chiffres envoyé au'**
+  String get authCodeSubtitle;
 
   /// No description provided for @authCodeFieldLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Code à 6 chiffres'**
+  /// **'Code SMS'**
   String get authCodeFieldLabel;
 
   /// No description provided for @authCodeWrong.
@@ -362,11 +344,11 @@ abstract class AppLocalizations {
   /// **'Renvoyer le code'**
   String get authCodeResend;
 
-  /// A3 resend link during the cooldown.
+  /// A3 countdown; time is mm:ss, e.g. 00:30.
   ///
   /// In fr, this message translates to:
-  /// **'Renvoyer le code dans {seconds} s'**
-  String authCodeResendIn(int seconds);
+  /// **'Renvoyer le code dans {time}'**
+  String authCodeResendIn(String time);
 
   /// No description provided for @authCodeResent.
   ///
@@ -383,25 +365,25 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeSafetyMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Tasky ne vous demandera jamais ce code. Ne le partagez avec personne.'**
+  /// **'Tasky ne vous demandera jamais ce code par téléphone.'**
   String get authCodeSafetyMessage;
 
   /// No description provided for @authCodeVerify.
   ///
   /// In fr, this message translates to:
-  /// **'Vérifier'**
+  /// **'Vérifier et continuer'**
   String get authCodeVerify;
 
   /// No description provided for @authDetailsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Vos informations'**
+  /// **'Un profil, et c\'est parti'**
   String get authDetailsTitle;
 
   /// No description provided for @authDetailsSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'C\'est ce que les autres verront sur votre profil.'**
+  /// **'Votre numéro est vérifié. Présentez-vous à la communauté Tasky.'**
   String get authDetailsSubtitle;
 
   /// No description provided for @authDetailsNameLabel.
@@ -439,12 +421,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisissez une ville.'**
   String get authDetailsCityRequired;
-
-  /// No description provided for @authDetailsTerms.
-  ///
-  /// In fr, this message translates to:
-  /// **'J\'accepte les conditions d\'utilisation et la politique de confidentialité de Tasky.'**
-  String get authDetailsTerms;
 
   /// No description provided for @authDetailsTermsRequired.
   ///
@@ -523,6 +499,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Passer'**
   String get authSkillsSkip;
+
+  /// No description provided for @authPhoneHelper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code de vérification vous sera envoyé par SMS.'**
+  String get authPhoneHelper;
+
+  /// No description provided for @authPhoneSafeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Simple et sécurisé'**
+  String get authPhoneSafeTitle;
+
+  /// No description provided for @authPhoneSafeMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mot de passe à retenir. Votre numéro reste privé.'**
+  String get authPhoneSafeMessage;
+
+  /// No description provided for @authPhoneNewQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau sur Tasky ?'**
+  String get authPhoneNewQuestion;
+
+  /// No description provided for @authPhoneCreateAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get authPhoneCreateAccount;
+
+  /// No description provided for @authPhoneContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get authPhoneContinue;
+
+  /// No description provided for @authCodeNetworkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez aussi que votre téléphone capte le réseau.'**
+  String get authCodeNetworkHint;
+
+  /// No description provided for @authCodeSafetyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez votre code secret'**
+  String get authCodeSafetyTitle;
+
+  /// No description provided for @authDetailsPhotoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo'**
+  String get authDetailsPhotoTitle;
+
+  /// No description provided for @authDetailsPhotoSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif · À compléter plus tard'**
+  String get authDetailsPhotoSubtitle;
+
+  /// A4 terms sentence = Before + TermsLink + Between + PrivacyLink + After; the two links are underlined.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte les '**
+  String get authDetailsTermsBefore;
+
+  /// No description provided for @authDetailsTermsLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d\'utilisation'**
+  String get authDetailsTermsLink;
+
+  /// No description provided for @authDetailsTermsBetween.
+  ///
+  /// In fr, this message translates to:
+  /// **' et la '**
+  String get authDetailsTermsBetween;
+
+  /// No description provided for @authDetailsPrivacyLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get authDetailsPrivacyLink;
+
+  /// No description provided for @authDetailsTermsAfter.
+  ///
+  /// In fr, this message translates to:
+  /// **'.'**
+  String get authDetailsTermsAfter;
+
+  /// No description provided for @authDetailsHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ?'**
+  String get authDetailsHaveAccount;
+
+  /// No description provided for @authDetailsSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authDetailsSignIn;
+
+  /// Shown when a button leads to something not built yet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible.'**
+  String get authComingSoon;
 
   /// Shown when a button leads to a screen that is not built yet.
   ///
@@ -1075,6 +1159,522 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisir une photo'**
   String get profileVerifyChoosePhoto;
+
+  /// H4 Find a provider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouver un prestataire'**
+  String get providerSearchTitle;
+
+  /// No description provided for @providerSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom ou compétence'**
+  String get providerSearchHint;
+
+  /// No description provided for @providerSearchCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get providerSearchCategory;
+
+  /// No description provided for @providerSearchCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get providerSearchCity;
+
+  /// No description provided for @providerSearchBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badge'**
+  String get providerSearchBadge;
+
+  /// No description provided for @providerSearchRating4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note 4+'**
+  String get providerSearchRating4;
+
+  /// No description provided for @providerSearchAllCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les catégories'**
+  String get providerSearchAllCategories;
+
+  /// No description provided for @providerSearchAllCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les villes'**
+  String get providerSearchAllCities;
+
+  /// No description provided for @providerSearchAnyBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les profils'**
+  String get providerSearchAnyBadge;
+
+  /// No description provided for @providerSearchResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats'**
+  String get providerSearchResults;
+
+  /// No description provided for @providerSearchNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau'**
+  String get providerSearchNew;
+
+  /// No description provided for @providerSearchTasksDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune tâche réalisée} =1{1 tâche réalisée} other{{count} tâches réalisées}}'**
+  String providerSearchTasksDone(int count);
+
+  /// No description provided for @providerSearchPage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page {page} sur {total}'**
+  String providerSearchPage(int page, int total);
+
+  /// No description provided for @providerSearchPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page précédente'**
+  String get providerSearchPrevious;
+
+  /// No description provided for @providerSearchNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page suivante'**
+  String get providerSearchNext;
+
+  /// No description provided for @providerSearchEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun prestataire trouvé'**
+  String get providerSearchEmptyTitle;
+
+  /// No description provided for @providerSearchEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un autre mot-clé ou retirez des filtres.'**
+  String get providerSearchEmptyMessage;
+
+  /// No description provided for @providerSearchReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser les filtres'**
+  String get providerSearchReset;
+
+  /// Bottom bar tabs (H1/H2 shell).
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get homeTabHome;
+
+  /// No description provided for @homeTabTasks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes Missions'**
+  String get homeTabTasks;
+
+  /// No description provided for @homeTabMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get homeTabMessages;
+
+  /// No description provided for @homeTabProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get homeTabProfile;
+
+  /// No description provided for @homeModeClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get homeModeClient;
+
+  /// No description provided for @homeModeProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prestataire'**
+  String get homeModeProvider;
+
+  /// No description provided for @homeNotificationsTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get homeNotificationsTooltip;
+
+  /// No description provided for @homeProfileTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get homeProfileTooltip;
+
+  /// No description provided for @homeClientBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vue Client'**
+  String get homeClientBadge;
+
+  /// No description provided for @homeClientTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que souhaitez-vous déléguer aujourd\'hui ?'**
+  String get homeClientTitle;
+
+  /// No description provided for @homeClientSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiez votre mission en 2 minutes et recevez des propositions d\'étudiants et prestataires qualifiés.'**
+  String get homeClientSubtitle;
+
+  /// No description provided for @homePostTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poster une mission'**
+  String get homePostTask;
+
+  /// No description provided for @homeStatActiveTasks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions actives'**
+  String get homeStatActiveTasks;
+
+  /// No description provided for @homeStatApplications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidatures'**
+  String get homeStatApplications;
+
+  /// No description provided for @homeStatNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelles'**
+  String get homeStatNew;
+
+  /// No description provided for @homeCategoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get homeCategoriesTitle;
+
+  /// No description provided for @homeCategoriesAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les spécialités'**
+  String get homeCategoriesAll;
+
+  /// No description provided for @homeProvidersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouver un prestataire'**
+  String get homeProvidersTitle;
+
+  /// No description provided for @homeProvidersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Talents certifiés et vérifiés en Algérie'**
+  String get homeProvidersSubtitle;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeViewProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir profil'**
+  String get homeViewProfile;
+
+  /// No description provided for @homeNoProviders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun prestataire pour le moment.'**
+  String get homeNoProviders;
+
+  /// No description provided for @homeActiveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions actives'**
+  String get homeActiveTitle;
+
+  /// No description provided for @homeSeeAllCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout ({count})'**
+  String homeSeeAllCount(int count);
+
+  /// No description provided for @homeNoActiveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission active'**
+  String get homeNoActiveTitle;
+
+  /// No description provided for @homeNoActiveMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiez une mission pour recevoir des propositions.'**
+  String get homeNoActiveMessage;
+
+  /// time comes from AppFormat.timeAgo, e.g. il y a 2 h.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiée {time}'**
+  String homePostedAgo(String time);
+
+  /// No description provided for @homeRemote.
+  ///
+  /// In fr, this message translates to:
+  /// **'À distance'**
+  String get homeRemote;
+
+  /// No description provided for @homeInPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur place'**
+  String get homeInPerson;
+
+  /// date = short date, left = AppFormat.daysLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} ({left})'**
+  String homeDeadline(String date, String left);
+
+  /// No description provided for @homeApplicationsReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune candidature} =1{1 candidature reçue} other{{count} candidatures reçues}}'**
+  String homeApplicationsReceived(int count);
+
+  /// No description provided for @homeTaskProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prestataire : {name}'**
+  String homeTaskProvider(String name);
+
+  /// No description provided for @homeOpenTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consulter'**
+  String get homeOpenTask;
+
+  /// No description provided for @homeFollowTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre'**
+  String get homeFollowTask;
+
+  /// No description provided for @homeProviderBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace Prestataire'**
+  String get homeProviderBadge;
+
+  /// No description provided for @homeProviderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouvez des missions adaptées à vos compétences'**
+  String get homeProviderTitle;
+
+  /// No description provided for @homeProviderSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrez des opportunités vérifiées de clients à travers toute l\'Algérie et postulez en quelques clics.'**
+  String get homeProviderSubtitle;
+
+  /// No description provided for @homeBrowseTasks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourir les missions'**
+  String get homeBrowseTasks;
+
+  /// No description provided for @homeSearchTasksHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher par titre, compétence, wilaya…'**
+  String get homeSearchTasksHint;
+
+  /// count is already formatted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes ({count})'**
+  String homeAllCount(String count);
+
+  /// No description provided for @homeDirectRequestLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande directe reçue'**
+  String get homeDirectRequestLabel;
+
+  /// No description provided for @homeDirectIgnore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer'**
+  String get homeDirectIgnore;
+
+  /// No description provided for @homeDirectView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir l\'offre'**
+  String get homeDirectView;
+
+  /// No description provided for @homeDirectDeclineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer cette demande ?'**
+  String get homeDirectDeclineTitle;
+
+  /// No description provided for @homeDirectDeclineMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} sera informé(e) que vous ne prenez pas cette mission.'**
+  String homeDirectDeclineMessage(String name);
+
+  /// No description provided for @homeDirectDeclineCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get homeDirectDeclineCancel;
+
+  /// No description provided for @homeDirectDeclined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande ignorée.'**
+  String get homeDirectDeclined;
+
+  /// No description provided for @homeCompleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complétez votre profil'**
+  String get homeCompleteTitle;
+
+  /// No description provided for @homeCompletePercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} %'**
+  String homeCompletePercent(int percent);
+
+  /// No description provided for @homeCompleteSkills.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez vos compétences pour recevoir des missions adaptées.'**
+  String get homeCompleteSkills;
+
+  /// No description provided for @homeCompleteBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez une bio pour vous présenter aux clients.'**
+  String get homeCompleteBio;
+
+  /// No description provided for @homeCompletePortfolio.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Ajoutez 1 exemple de réalisation pour augmenter vos chances d\'acceptation par les clients.} other{Ajoutez {count} exemples de réalisations pour augmenter vos chances d\'acceptation par les clients.}}'**
+  String homeCompletePortfolio(int count);
+
+  /// No description provided for @homeCompleteBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faites vérifier votre profil pour rassurer les clients.'**
+  String get homeCompleteBadge;
+
+  /// No description provided for @homeCompleteProfileButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compléter mon profil'**
+  String get homeCompleteProfileButton;
+
+  /// No description provided for @homeCompletePortfolioButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compléter le portfolio'**
+  String get homeCompletePortfolioButton;
+
+  /// No description provided for @homeCompleteVerifyButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire vérifier mon profil'**
+  String get homeCompleteVerifyButton;
+
+  /// No description provided for @homeTasksInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 mission en cours} other{{count} missions en cours}}'**
+  String homeTasksInProgress(int count);
+
+  /// No description provided for @homeApplicationsSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 candidature} other{{count} candidatures}}'**
+  String homeApplicationsSent(int count);
+
+  /// No description provided for @homeNextStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine étape : livrable le {date}'**
+  String homeNextStep(String date);
+
+  /// No description provided for @homeManage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer'**
+  String get homeManage;
+
+  /// No description provided for @homeRecommendedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions selon vos compétences'**
+  String get homeRecommendedTitle;
+
+  /// No description provided for @homeRecommendedSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Basé sur vos compétences : {skills}'**
+  String homeRecommendedSubtitle(String skills);
+
+  /// No description provided for @homeRecommendedLatest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les missions les plus récentes'**
+  String get homeRecommendedLatest;
+
+  /// No description provided for @homeDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance {date}'**
+  String homeDue(String date);
+
+  /// No description provided for @homeOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune offre} =1{1 offre} other{{count} offres}}'**
+  String homeOffers(int count);
+
+  /// No description provided for @homeBudgetLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget proposé'**
+  String get homeBudgetLabel;
+
+  /// No description provided for @homeNoTasksTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission pour le moment'**
+  String get homeNoTasksTitle;
+
+  /// No description provided for @homeNoTasksMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenez bientôt ou ajoutez des compétences à votre profil.'**
+  String get homeNoTasksMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -73,14 +73,15 @@ class AppInfoTile extends StatelessWidget {
       children: [
         Text(label, style: AppTextStyles.captionM),
         const SizedBox(height: 2),
-        Row(
-          mainAxisSize: MainAxisSize.min,
+        // Wrap: on a narrow tile the trailing pill goes under the value
+        // instead of overflowing.
+        Wrap(
+          spacing: 6,
+          runSpacing: 2,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Flexible(child: Text(value, style: valueStyle)),
-            if (valueTrailing != null) ...[
-              const SizedBox(width: 6),
-              valueTrailing!,
-            ],
+            Text(value, style: valueStyle),
+            ?valueTrailing,
           ],
         ),
         if (subtitle != null) ...[
