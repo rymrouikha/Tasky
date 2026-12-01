@@ -157,7 +157,8 @@ class AppTextButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label, style: base),
+            // Flexible: long labels wrap instead of overflowing.
+            Flexible(child: Text(label, style: base)),
             if (showChevron) ...[
               const SizedBox(width: 2),
               Icon(
