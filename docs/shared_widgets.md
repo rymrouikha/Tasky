@@ -234,18 +234,21 @@ ProviderCard.applicant(
 ## Reviews and portfolio
 
 ```dart
+// Figma P1/P2 review card: name + date, stars, bold task title, comment.
 AppReviewCard(
-  authorName: author.name,
-  authorAvatar: AppAvatar(initials: author.initials),
+  authorName: 'Elena R.',
   rating: review.rating,
   subtitle: review.taskTitle,
-  dateLabel: AppFormat.of(context).timeAgo(review.createdAt),
-  comment: review.comment,                 // empty = line hidden
+  dateLabel: AppFormat.of(context).longDate(review.createdAt), // "12 octobre 2024"
+  comment: l10n.profileReviewQuote(review.comment),            // empty = hidden
   onAuthorTap: () => openProfile(author),
+  // authorAvatar: AppAvatar(...)  optional, not drawn in Figma
 );
 
-// 3 columns, 8 dp gap, sizes itself (fine inside a scrolling Column)
+// Portfolio, 8 dp gap, sizes itself (fine inside a scrolling Column).
+// style: cards (P1, 2 columns), thumbnails (P2, 3 columns), grid (P3, default).
 AppPortfolioGrid(
+  style: AppPortfolioGridStyle.cards,
   items: [
     for (final item in user.portfolio)
       AppPortfolioTile(
@@ -303,6 +306,16 @@ final city = await AppBottomSheet.show<String>(
   ),
 );
 
+// Single choice in one call (city, language): returns the picked option or null.
+final picked = await AppBottomSheet.pickOne<String>(
+  context,
+  title: l10n.profileEditCityLabel,
+  options: kLaunchCities,
+  labelOf: (c) => c,
+  selected: current,
+  icon: Icons.location_on_outlined,
+);
+
 AppSnackBar.show(context, l10n.authCodeResent);
 AppSnackBar.show(context, l10n.commonErrorMessage, isError: true);
 ```
@@ -332,6 +345,7 @@ fmt.date(task.deadline);           // "20/11/2026"
 fmt.shortDate(task.deadline);      // "20 nov."
 fmt.timeAgo(task.createdAt);       // "À l'instant", "il y a 5 min", "il y a 2 h", "hier", "il y a 3 jours", then the date
 fmt.daysLeft(task.daysLeft(now));  // "en retard", "aujourd'hui", "demain", "dans 4 jours"
+formatPhoneForDisplay(user.phone); // "+213 555 12 34 56", stays LTR in Arabic
 
 // Data enums -> widget enums, icons and translated labels
 AppStatusChip(status: task.status.toApp(), label: task.status.label(l10n));

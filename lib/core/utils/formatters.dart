@@ -8,7 +8,7 @@ import 'package:tasky/l10n/app_localizations.dart';
 /// ```dart
 /// final fmt = AppFormat.of(context);
 /// fmt.dzd(45000);                 // "45 000 DZD"  /  "45 000 دج"
-/// fmt.rating(4.876);              // "4,9"         /  "4.9"
+/// fmt.rating(4.876);              // "4,88"        /  "4.88"
 /// fmt.date(task.deadline);        // "20/11/2026"
 /// fmt.shortDate(task.deadline);   // "20 nov."
 /// fmt.timeAgo(review.createdAt);  // "il y a 2 h"  /  "منذ 2 سا"
@@ -35,9 +35,10 @@ class AppFormat {
   String dzd(int amount) =>
       l10n.commonAmountDzd(NumberFormat.decimalPattern(_locale).format(amount));
 
-  /// One decimal, locale separator: "4,9". Use only when `hasReviews`.
+  /// Up to two decimals, locale separator: "4,95", "4,9", "5,0".
+  /// Use only when `hasReviews`.
   String rating(double value) =>
-      NumberFormat('0.0', _locale).format((value * 10).round() / 10);
+      NumberFormat('0.0#', _locale).format((value * 100).round() / 100);
 
   /// Grouped integer, e.g. counts: "1 250".
   String number(int value) =>
@@ -49,6 +50,9 @@ class AppFormat {
 
   /// "20 nov." / "20 نوفمبر".
   String shortDate(DateTime value) => DateFormat.MMMd(_locale).format(value);
+
+  /// "12 octobre 2024" / "12 أكتوبر 2024".
+  String longDate(DateTime value) => DateFormat.yMMMMd(_locale).format(value);
 
   /// "À l'instant", "il y a 5 min", "il y a 2 h", "hier", "il y a 3 jours",
   /// then the plain [date] after a week.
@@ -69,3 +73,21 @@ class AppFormat {
     return l10n.commonTimeDaysLeft(days);
   }
 }
+
+const _lri = '\u2066'; // left-to-right isolate
+const _pdi = '\u2069'; // pop directional isolate
+
+/// "555123456" -> "555 123 456" (also works on a partial number).
+String groupPhoneDigits(String digits) {
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && i % 3 == 0) buffer.write(' ');
+    buffer.write(digits[i]);
+  }
+  return buffer.toString();
+}
+
+/// Normalised phone (9 digits) as "+213 555 123 456" (Figma A3), kept
+/// left-to-right inside Arabic sentences.
+String formatPhoneForDisplay(String normalized) =>
+    '$_lri+213 ${groupPhoneDigits(normalized)}$_pdi';

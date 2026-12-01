@@ -4,6 +4,7 @@ import 'package:tasky/app.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
+import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 
 /// Big title and grey subtitle at the top of each onboarding step.
@@ -110,24 +111,6 @@ class PhoneNumberFormatter extends TextInputFormatter {
     );
   }
 }
-
-/// "555123456" -> "555 123 456" (also works on a partial number).
-String groupPhoneDigits(String digits) {
-  final buffer = StringBuffer();
-  for (var i = 0; i < digits.length; i++) {
-    if (i > 0 && i % 3 == 0) buffer.write(' ');
-    buffer.write(digits[i]);
-  }
-  return buffer.toString();
-}
-
-const _lri = '\u2066'; // left-to-right isolate
-const _pdi = '\u2069'; // pop directional isolate
-
-/// Normalised phone (9 digits) as "+213 555 123 456" (Figma A3), kept
-/// left-to-right inside Arabic sentences.
-String formatPhoneForDisplay(String normalized) =>
-    '$_lri+213 ${groupPhoneDigits(normalized)}$_pdi';
 
 /// Leaves the onboarding: clears the auth screens and lets
 /// [AppStartScreen] open home for the now signed-in user.
