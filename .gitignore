@@ -55,7 +55,7 @@ test/.test_optimizer.dart
 .widget_preview/
 
 # Generated localization files (rebuilt from lib/l10n/*.arb on `flutter pub get` / `flutter gen-l10n`)
-lib/l10n/app_localizations*.dart
+# lib/l10n/app_localizations*.dart
 
 # Build & release binaries
 *.apk
