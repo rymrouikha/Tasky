@@ -11,14 +11,15 @@ import 'package:tasky/features/home/screens/find_provider_screen.dart';
 import 'package:tasky/features/home/widgets/home_widgets.dart';
 import 'package:tasky/features/profile/screens/public_profile_screen.dart';
 import 'package:tasky/features/tasks/screens/post_task_screen.dart';
-import 'package:tasky/features/tasks/screens/task_details_screen.dart';
+import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// H1 "Accueil, client": post a task, see my active tasks and their
 /// applications, find a provider.
 ///
-/// The screen it opens that is not built yet (H5 notifications) show "Bientôt disponible."; wire them through
-/// the callbacks when they exist.
+/// The bell (H5) and the "Mes Missions" tab (T6) are passed in by
+/// [HomeShell]; when this screen is used alone (tests, dev gallery) they
+/// fall back to "Bientôt disponible.".
 class ClientHomeScreen extends StatelessWidget {
   const ClientHomeScreen({
     super.key,
@@ -89,7 +90,7 @@ class _ClientHomeView extends StatelessWidget {
     final cubit = context.read<ClientHomeCubit>();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TaskDetailsScreen(taskId: task.id),
+        builder: (_) => buildTaskDetailsScreen(task.id),
       ),
     );
     await cubit.load();

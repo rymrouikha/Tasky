@@ -9,6 +9,7 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
 import 'package:tasky/features/profile/screens/verification_screen.dart';
+import 'package:tasky/features/safety/screens/blocked_users_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// P5 "Paramètres" (no Figma frame: built from the screen split and the
@@ -18,8 +19,8 @@ import 'package:tasky/l10n/app_localizations.dart';
 /// follows at once. Sign out and delete account return to the start
 /// ([AppStartScreen] then shows the phone screen).
 ///
-/// [onOpenBlockedUsers] opens P6 (Maissa); while null it shows "Bientôt
-/// disponible".
+/// "Blocked users" opens P6 by default; [onOpenBlockedUsers] overrides it
+/// for tests or a different navigation.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, this.onOpenBlockedUsers});
 
@@ -165,7 +166,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: l10n.settingsBlockedUsers,
               onTap:
                   widget.onOpenBlockedUsers ??
-                  () => AppSnackBar.show(context, l10n.commonComingSoon),
+                  () => _open(const BlockedUsersScreen()),
             ),
             const SizedBox(height: AppDimensions.spacingXL),
             AppActionTile(

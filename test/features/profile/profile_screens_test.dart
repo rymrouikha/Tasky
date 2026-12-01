@@ -76,9 +76,7 @@ void main() {
   });
 
   group('P2 public profile', () {
-    testWidgets('report / block are coming soon, Engager opens T3', (
-      tester,
-    ) async {
+    testWidgets('report opens S1, Engager opens T3', (tester) async {
       await pumpScreen(
         tester,
         const PublicProfileScreen(userId: SeedData.aminaId),
@@ -89,7 +87,11 @@ void main() {
       expect(find.text('Bloquer'), findsOneWidget);
       await tester.tap(find.text('Signaler'));
       await tester.pumpAndSettle();
-      expect(find.text('Bientôt disponible.'), findsOneWidget);
+      expect(find.text('Signaler Amina Belkacem'), findsOneWidget);
+
+      // Close the sheet by tapping outside it.
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Engager'));
       await tester.pumpAndSettle();

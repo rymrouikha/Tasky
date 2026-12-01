@@ -3,11 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
+import 'package:tasky/features/applications/screens/applications_screen.dart';
 import 'package:tasky/features/home/screens/client_home_screen.dart';
 import 'package:tasky/features/home/screens/find_provider_screen.dart';
 import 'package:tasky/features/home/screens/home_shell.dart';
 import 'package:tasky/features/home/screens/provider_home_screen.dart';
+import 'package:tasky/features/messages/screens/messages_screen.dart';
+import 'package:tasky/features/notifications/screens/notifications_screen.dart';
 import 'package:tasky/features/profile/screens/my_profile_screen.dart';
+import 'package:tasky/features/tasks/screens/browse_tasks_screen.dart';
+import 'package:tasky/features/tasks/screens/my_tasks_screen.dart';
 
 /// Shell, H1 and H2 on the seed data, signed in as Yacine Benali.
 /// As a client he has 3 open and 2 assigned tasks; as a provider he has one
@@ -98,7 +103,7 @@ void main() {
     expect(find.byType(FindProviderScreen), findsOneWidget);
   });
 
-  testWidgets('tabs: Profil is P1, Mes Missions is coming soon', (
+  testWidgets('tabs: Profil is P1, Mes Missions is T6, Messages is M1', (
     tester,
   ) async {
     await pumpShell(tester);
@@ -109,6 +114,43 @@ void main() {
 
     await tester.tap(find.text('Mes Missions'));
     await tester.pumpAndSettle();
-    expect(find.text('Bientôt disponible.'), findsOneWidget);
+    expect(find.byType(MyTasksScreen), findsOneWidget);
+
+    await tester.tap(find.text('Messages'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MessagesScreen), findsOneWidget);
+  });
+
+  testWidgets('the bell opens H5 notifications', (tester) async {
+    await pumpShell(tester);
+
+    await tester.tap(find.byTooltip('Notifications'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NotificationsScreen), findsOneWidget);
+    expect(find.text('Notifications'), findsWidgets);
+  });
+
+  testWidgets('H2 browse opens H3', (tester) async {
+    await pumpShell(tester);
+
+    await tester.tap(find.text('Prestataire'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.textContaining('Parcourir les missions'));
+
+    expect(find.byType(BrowseTasksScreen), findsOneWidget);
+    expect(find.text('Parcourir les tâches'), findsWidgets);
+  });
+
+  testWidgets('H1 task details has its applications action wired', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+
+    await tapVisible(tester, find.text('Consulter').first);
+    expect(find.text('Détails de la mission'), findsOneWidget);
+
+    await tapVisible(tester, find.textContaining('Voir les candidatures'));
+    expect(find.byType(ApplicationsScreen), findsOneWidget);
   });
 }

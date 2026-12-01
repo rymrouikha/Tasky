@@ -142,6 +142,9 @@ class ProviderHomeCubit extends Cubit<ProviderHomeState> {
         _repos.applications.countsForTasks(recommended.map((t) => t.id)),
       ]);
 
+      // The screen can be disposed while the repositories are loading (tab or
+      // client/provider switch); emitting on a closed cubit throws.
+      if (isClosed) return;
       emit(
         ProviderHomeState(
           status: ProviderHomeStatus.loaded,
@@ -159,6 +162,7 @@ class ProviderHomeCubit extends Cubit<ProviderHomeState> {
         ),
       );
     } on RepositoryException {
+      if (isClosed) return;
       emit(
         ProviderHomeState(
           status: ProviderHomeStatus.failed,

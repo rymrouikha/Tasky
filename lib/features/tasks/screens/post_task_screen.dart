@@ -8,7 +8,7 @@ import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/tasks/bloc/post_task_cubit.dart';
-import 'package:tasky/features/tasks/screens/task_details_screen.dart';
+import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// T3 "Publier une tâche" in 3 steps (Description, Détails, Budget et délai).
@@ -152,7 +152,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
             if (!mounted) return;
             Navigator.of(this.context).pushReplacement(
               MaterialPageRoute<void>(
-                builder: (_) => TaskDetailsScreen(taskId: saved.id),
+                builder: (_) => buildTaskDetailsScreen(saved.id),
               ),
             );
           });

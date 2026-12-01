@@ -1433,4 +1433,486 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Tasky · الإصدار $version';
   }
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonCopy => 'نسخ';
+
+  @override
+  String get commonCopied => 'تم النسخ إلى الحافظة.';
+
+  @override
+  String get commonSeeMore => 'عرض المزيد';
+
+  @override
+  String get tasksBrowseTitle => 'تصفح المهام';
+
+  @override
+  String get tasksBrowseHint => 'ابحث عن مهمة…';
+
+  @override
+  String get tasksBrowseFilters => 'الفلاتر';
+
+  @override
+  String get tasksBrowseAllCategories => 'الكل';
+
+  @override
+  String get tasksBrowseResults => 'النتائج';
+
+  @override
+  String get tasksBrowseEmptyTitle => 'لم يتم العثور على مهام';
+
+  @override
+  String get tasksBrowseEmptyMessage => 'جرّب كلمة أخرى أو أزل بعض الفلاتر.';
+
+  @override
+  String get tasksBrowseShowMore => 'عرض المزيد من المهام';
+
+  @override
+  String get tasksBrowseFilterTitle => 'تصفية المهام';
+
+  @override
+  String get tasksBrowseCategories => 'الفئات';
+
+  @override
+  String get tasksBrowseBudget => 'الميزانية (دج)';
+
+  @override
+  String get tasksBrowseBudgetMin => 'الحد الأدنى';
+
+  @override
+  String get tasksBrowseBudgetMax => 'الحد الأقصى';
+
+  @override
+  String get tasksBrowseMode => 'طريقة العمل';
+
+  @override
+  String get tasksBrowseAllModes => 'الكل';
+
+  @override
+  String get tasksBrowseCity => 'المدينة';
+
+  @override
+  String get tasksBrowseDeadline => 'الموعد النهائي';
+
+  @override
+  String get tasksBrowseDeadlineAny => 'الكل';
+
+  @override
+  String get tasksBrowseDeadlineWeek => 'هذا الأسبوع';
+
+  @override
+  String get tasksBrowseDeadlineMonth => 'هذا الشهر';
+
+  @override
+  String get tasksBrowseReset => 'إعادة تعيين';
+
+  @override
+  String get tasksBrowseShowResults => 'عرض النتائج';
+
+  @override
+  String tasksBrowseResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة',
+      few: '$count مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+      zero: 'لا توجد مهام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksBrowsePostedBy(String name) {
+    return 'نشرها $name';
+  }
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsMarkAllRead => 'تعليم الكل كمقروء';
+
+  @override
+  String get notificationsToday => 'اليوم';
+
+  @override
+  String get notificationsEarlier => 'سابقًا';
+
+  @override
+  String get notificationsEmptyTitle => 'لا توجد إشعارات';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'ستظهر هنا الطلبات الجديدة والتذكيرات.';
+
+  @override
+  String get notificationsSomeone => 'شخص ما';
+
+  @override
+  String get notificationsUnknownTask => 'مهمة';
+
+  @override
+  String notificationsNewApplication(String actor, String task) {
+    return '$actor تقدّم لمهمة «$task».';
+  }
+
+  @override
+  String notificationsApplicationAccepted(String task) {
+    return 'تم قبول ترشيحك لمهمة «$task».';
+  }
+
+  @override
+  String notificationsApplicationNotSelected(String task) {
+    return 'لم يتم اختيار ترشيحك لمهمة «$task».';
+  }
+
+  @override
+  String notificationsDirectRequest(String actor, String task) {
+    return '$actor أرسل لك طلبًا مباشرًا لمهمة «$task».';
+  }
+
+  @override
+  String notificationsDirectRequestAccepted(String actor, String task) {
+    return '$actor قبل طلبك لمهمة «$task».';
+  }
+
+  @override
+  String notificationsTaskMarkedDone(String actor, String task) {
+    return '$actor أنهى مهمة «$task».';
+  }
+
+  @override
+  String notificationsTaskCancelled(String task) {
+    return 'تم إلغاء «$task».';
+  }
+
+  @override
+  String notificationsReviewReminder(String actor, String task) {
+    return 'لا تنس تقييم $actor لمهمة «$task».';
+  }
+
+  @override
+  String notificationsDeadlineReminder(String task) {
+    return '«$task» يقترب موعدها النهائي.';
+  }
+
+  @override
+  String notificationsUnansweredApplications(String task) {
+    return 'هناك ترشيحات تنتظر ردك على «$task».';
+  }
+
+  @override
+  String get applyTitle => 'التقديم على هذه المهمة';
+
+  @override
+  String get applyMessageLabel => 'رسالتك';
+
+  @override
+  String get applyMessageHint => 'اشرح باختصار كيف ستنفذ المهمة.';
+
+  @override
+  String get applyMessageHelper => 'بين 10 و300 حرف.';
+
+  @override
+  String get applySend => 'إرسال ترشيحي';
+
+  @override
+  String get applySent => 'تم إرسال الترشيح.';
+
+  @override
+  String get applicationsTitle => 'الترشيحات';
+
+  @override
+  String applicationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ترشيحًا',
+      few: '$count ترشيحات',
+      two: 'ترشيحان',
+      one: 'ترشيح واحد',
+      zero: 'لا توجد ترشيحات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get applicationsSortNewest => 'الأحدث';
+
+  @override
+  String get applicationsSortBest => 'الأفضل تقييمًا';
+
+  @override
+  String get applicationsEmptyTitle => 'لا توجد ترشيحات';
+
+  @override
+  String get applicationsEmptyMessage => 'ستظهر هنا الترشيحات لهذه المهمة.';
+
+  @override
+  String get applicationsAccept => 'قبول';
+
+  @override
+  String get applicationsAccepted => 'تم قبول الترشيح وأُسندت المهمة.';
+
+  @override
+  String get applicationsAssigned => 'المهمة مُسندة';
+
+  @override
+  String get applicationsAlreadyHandled => 'تمت معالجة هذا الترشيح بالفعل.';
+
+  @override
+  String acceptTitle(String name) {
+    return 'قبول $name؟';
+  }
+
+  @override
+  String acceptMessage(String name) {
+    return 'ستُسند المهمة إلى $name وسيُبلّغ باقي المترشحين.';
+  }
+
+  @override
+  String get acceptConfirm => 'قبول';
+
+  @override
+  String get myTasksSubtitle => 'تابع مهامك من النشر إلى التقييم.';
+
+  @override
+  String get myTasksTabOpen => 'مفتوحة';
+
+  @override
+  String get myTasksTabAssigned => 'مُسندة';
+
+  @override
+  String get myTasksTabCompleted => 'مكتملة';
+
+  @override
+  String get myTasksTabCancelled => 'ملغاة';
+
+  @override
+  String get myTasksEmptyOpenTitle => 'لا توجد مهام مفتوحة';
+
+  @override
+  String get myTasksEmptyOpenClient => 'انشر مهمة لتصلك ترشيحات.';
+
+  @override
+  String get myTasksEmptyOpenProvider => 'تصفح المهام وقدّم على ما يناسبك.';
+
+  @override
+  String get myTasksEmptyAssignedTitle => 'لا توجد مهام مُسندة';
+
+  @override
+  String get myTasksEmptyAssignedMessage => 'ستظهر هنا المهام الجارية.';
+
+  @override
+  String get myTasksEmptyCompletedTitle => 'لا توجد مهام مكتملة';
+
+  @override
+  String get myTasksEmptyCompletedMessage => 'ستظهر هنا مهامك المكتملة.';
+
+  @override
+  String get myTasksEmptyCancelledTitle => 'لا توجد مهام ملغاة';
+
+  @override
+  String get myTasksEmptyCancelledMessage => 'ستظهر هنا المهام الملغاة.';
+
+  @override
+  String myTasksApplicationsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ترشيحًا',
+      few: '$count ترشيحات',
+      two: 'ترشيحان',
+      one: 'ترشيح واحد',
+      zero: 'لا توجد ترشيحات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myTasksAssigned => 'المهمة مُسندة';
+
+  @override
+  String get myTasksApplied => 'تم إرسال الترشيح';
+
+  @override
+  String get myTasksDirectRequest => 'طلب مباشر';
+
+  @override
+  String get myTasksNotSelected => 'لم يتم اختيارك';
+
+  @override
+  String myTasksDeadline(String date) {
+    return 'الموعد النهائي في $date';
+  }
+
+  @override
+  String get messagesSubtitle => 'محادثاتك حسب المهمة.';
+
+  @override
+  String get messagesEmptyTitle => 'لا توجد محادثات';
+
+  @override
+  String get messagesEmptyMessage => 'تُفتح المحادثة عند إسناد المهمة.';
+
+  @override
+  String get messagesNoMessage => 'لا توجد رسائل بعد.';
+
+  @override
+  String messagesYou(String text) {
+    return 'أنت: $text';
+  }
+
+  @override
+  String get chatFallbackTitle => 'محادثة';
+
+  @override
+  String get chatViewTask => 'عرض المهمة';
+
+  @override
+  String get chatInputHint => 'اكتب رسالة…';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatClosed => 'هذه المحادثة مغلقة: المهمة مكتملة أو ملغاة.';
+
+  @override
+  String get chatEmpty => 'ابدأ المحادثة بتحية.';
+
+  @override
+  String get chatBlock => 'حظر';
+
+  @override
+  String get chatReport => 'إبلاغ';
+
+  @override
+  String get chatViewProfile => 'عرض الملف';
+
+  @override
+  String get chatContact => 'معلومات الاتصال';
+
+  @override
+  String get contactSheetTitle => 'معلومات الاتصال';
+
+  @override
+  String get contactPrivacy => 'تظهر هذه المعلومات لطرفي المهمة فقط.';
+
+  @override
+  String get contactCall => 'اتصال';
+
+  @override
+  String get contactWhatsapp => 'واتساب';
+
+  @override
+  String get contactTelegram => 'تيليغرام';
+
+  @override
+  String get contactCopyNumber => 'نسخ الرقم';
+
+  @override
+  String get contactCopyLink => 'نسخ الرابط';
+
+  @override
+  String get contactCopied => 'تم النسخ إلى الحافظة.';
+
+  @override
+  String get contactUnavailable => 'لا توجد معلومات اتصال متاحة.';
+
+  @override
+  String get reportTitle => 'إبلاغ';
+
+  @override
+  String reportTitleUser(String name) {
+    return 'الإبلاغ عن $name';
+  }
+
+  @override
+  String get reportReasonScam => 'احتيال أو نصب';
+
+  @override
+  String get reportReasonFakeProfile => 'ملف وهمي';
+
+  @override
+  String get reportReasonInappropriate => 'محتوى غير لائق';
+
+  @override
+  String get reportReasonHarassment => 'تحرش';
+
+  @override
+  String get reportReasonUnsafe => 'لقاء خطير';
+
+  @override
+  String get reportReasonOther => 'أخرى';
+
+  @override
+  String get reportNoteLabel => 'تفاصيل (اختياري)';
+
+  @override
+  String get reportNoteHint => 'صف المشكلة…';
+
+  @override
+  String get reportAlsoBlock => 'حظر هذا الشخص أيضًا';
+
+  @override
+  String get reportSend => 'إرسال الإبلاغ';
+
+  @override
+  String get reportSent => 'تم إرسال الإبلاغ. شكرًا.';
+
+  @override
+  String get reportChooseReason => 'اختر سببًا.';
+
+  @override
+  String get reportBlockedToo => 'تم حظر الشخص أيضًا.';
+
+  @override
+  String blockTitle(String name) {
+    return 'حظر $name؟';
+  }
+
+  @override
+  String get blockMessage => 'لن ترى مهامه أو ملفه، ولن يرى مهامك أو ملفك.';
+
+  @override
+  String get blockConfirm => 'حظر';
+
+  @override
+  String blockedMessage(String name) {
+    return 'تم حظر $name.';
+  }
+
+  @override
+  String get blockedUsersEmptyTitle => 'لا يوجد مستخدمون محظورون';
+
+  @override
+  String get blockedUsersEmptyMessage => 'سيظهر هنا من تحظرهم.';
+
+  @override
+  String get blockedUsersUnblock => 'إلغاء الحظر';
+
+  @override
+  String blockedUsersUnblocked(String name) {
+    return 'تم إلغاء حظر $name.';
+  }
+
+  @override
+  String blockedUsersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مستخدمًا',
+      few: '$count مستخدمين',
+      two: 'مستخدمان',
+      one: 'مستخدم واحد',
+      zero: 'لا يوجد مستخدمون',
+    );
+    return '$_temp0';
+  }
 }

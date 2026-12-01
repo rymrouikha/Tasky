@@ -5,6 +5,7 @@ import 'package:tasky/data/data.dart';
 import 'package:tasky/features/auth/screens/phone_screen.dart';
 import 'package:tasky/features/home/screens/home_shell.dart';
 import 'package:tasky/features/profile/screens/settings_screen.dart';
+import 'package:tasky/features/safety/screens/blocked_users_screen.dart';
 
 /// P5 on the seed data, signed in as Yacine Benali. No forced locale: the
 /// language comes from the settings (French), so the switch to Arabic shows.
@@ -66,12 +67,14 @@ void main() {
     expect(repos.settings.current.remindersEnabled, isFalse);
   });
 
-  testWidgets('blocked users is coming soon', (tester) async {
+  testWidgets('blocked users opens P6', (tester) async {
     await pumpApp(tester, const SettingsScreen());
 
     await tester.tap(find.text('Utilisateurs bloqués'));
-    await tester.pump();
-    expect(find.text('Bientôt disponible.'), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BlockedUsersScreen), findsOneWidget);
+    expect(find.text('Aucun utilisateur bloqué'), findsOneWidget);
   });
 
   testWidgets('sign out goes back to the phone screen', (tester) async {

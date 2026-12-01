@@ -5,8 +5,12 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/home/screens/client_home_screen.dart';
 import 'package:tasky/features/home/screens/provider_home_screen.dart';
+import 'package:tasky/features/messages/screens/messages_screen.dart';
+import 'package:tasky/features/notifications/screens/notifications_screen.dart';
 import 'package:tasky/features/profile/screens/my_profile_screen.dart';
 import 'package:tasky/features/profile/screens/settings_screen.dart';
+import 'package:tasky/features/tasks/screens/browse_tasks_screen.dart';
+import 'package:tasky/features/tasks/screens/my_tasks_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// The signed-in app: bottom bar with Accueil, Mes Missions, Messages and
@@ -14,9 +18,9 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///
 /// - Accueil shows H1 (client) or H2 (provider) depending on the mode saved
 ///   in [SettingsCubit]; the switch in the header changes it.
-/// - Mes Missions (T6) and Messages (M1) show "Bientôt disponible" until
-///   they are built: pass them in [myTasksTab] / [messagesTab].
-/// - Profil is P1; its gear opens P5.
+/// - Mes Missions (T6) and Messages (M1) are the real screens by default;
+///   [myTasksTab] / [messagesTab] only replace them in tests or dev galleries.
+/// - Profil is P1; its gear opens P5, whose "blocked users" row opens P6.
 ///
 /// A tab is built the first time it is opened and then kept alive, so its
 /// scroll position and data survive tab switches.
@@ -48,12 +52,26 @@ class _HomeShellState extends State<HomeShell> {
         .push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
   }
 
+  /// The bell on H1 / H2: H5.
+  void _openNotifications() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const NotificationsScreen()),
+    );
+  }
+
+  /// H2 "Parcourir les tâches": H3.
+  void _openBrowseTasks() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const BrowseTasksScreen()),
+    );
+  }
+
   void _open(HomeTab tab) => setState(() {
     _tab = tab;
     _opened.add(tab);
   });
 
-  Widget _build(HomeTab tab, AppLocalizations l10n) {
+  Widget _build(HomeTab tab) {
     if (!_opened.contains(tab)) return const SizedBox.shrink();
     return switch (tab) {
       HomeTab.home => BlocBuilder<SettingsCubit, AppSettings>(
@@ -63,22 +81,18 @@ class _HomeShellState extends State<HomeShell> {
                 key: const ValueKey(AppMode.client),
                 onOpenMyTasks: () => _open(HomeTab.myTasks),
                 onOpenProfile: () => _open(HomeTab.profile),
+                onOpenNotifications: _openNotifications,
               )
             : ProviderHomeScreen(
                 key: const ValueKey(AppMode.provider),
                 onOpenMyTasks: () => _open(HomeTab.myTasks),
                 onOpenProfile: () => _open(HomeTab.profile),
+                onBrowseTasks: _openBrowseTasks,
+                onOpenNotifications: _openNotifications,
               ),
       ),
-      HomeTab.myTasks =>
-        widget.myTasksTab ??
-            _ComingSoonTab(title: l10n.homeTabTasks, icon: Icons.assignment),
-      HomeTab.messages =>
-        widget.messagesTab ??
-            _ComingSoonTab(
-              title: l10n.homeTabMessages,
-              icon: Icons.chat_bubble_outline_rounded,
-            ),
+      HomeTab.myTasks => widget.myTasksTab ?? const MyTasksScreen(),
+      HomeTab.messages => widget.messagesTab ?? const MessagesScreen(),
       HomeTab.profile => MyProfileScreen(onOpenSettings: _openSettings),
     };
   }
@@ -89,7 +103,7 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: IndexedStack(
         index: _tab.index,
-        children: [for (final tab in HomeTab.values) _build(tab, l10n)],
+        children: [for (final tab in HomeTab.values) _build(tab)],
       ),
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: _tab.index,
@@ -117,29 +131,6 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Placeholder for a tab whose screen is not built yet.
-class _ComingSoonTab extends StatelessWidget {
-  const _ComingSoonTab({required this.title, required this.icon});
-
-  final String title;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        AppPageHeader(title: title),
-        Expanded(
-          child: AppEmptyState(
-            icon: icon,
-            title: AppLocalizations.of(context).commonComingSoon,
-          ),
-        ),
-      ],
     );
   }
 }

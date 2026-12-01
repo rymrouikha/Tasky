@@ -100,6 +100,9 @@ class ClientHomeCubit extends Cubit<ClientHomeState> {
             : _repos.users.statsForMany(providers.map((u) => u.id)),
       ]);
 
+      // The screen can be disposed while the repositories are loading (tab or
+      // client/provider switch); emitting on a closed cubit throws.
+      if (isClosed) return;
       emit(
         ClientHomeState(
           status: ClientHomeStatus.loaded,
@@ -116,6 +119,7 @@ class ClientHomeCubit extends Cubit<ClientHomeState> {
         ),
       );
     } on RepositoryException {
+      if (isClosed) return;
       emit(ClientHomeState(status: ClientHomeStatus.failed, data: state.data));
     }
   }

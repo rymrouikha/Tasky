@@ -2503,6 +2503,804 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tasky · version {version}'**
   String settingsVersion(String version);
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get commonCancel;
+
+  /// No description provided for @commonCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get commonCopy;
+
+  /// No description provided for @commonCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copié dans le presse-papiers.'**
+  String get commonCopied;
+
+  /// No description provided for @commonSeeMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher plus'**
+  String get commonSeeMore;
+
+  /// H3 browse tasks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourir les tâches'**
+  String get tasksBrowseTitle;
+
+  /// No description provided for @tasksBrowseHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une mission…'**
+  String get tasksBrowseHint;
+
+  /// No description provided for @tasksBrowseFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get tasksBrowseFilters;
+
+  /// No description provided for @tasksBrowseAllCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get tasksBrowseAllCategories;
+
+  /// No description provided for @tasksBrowseResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultats'**
+  String get tasksBrowseResults;
+
+  /// No description provided for @tasksBrowseEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission trouvée'**
+  String get tasksBrowseEmptyTitle;
+
+  /// No description provided for @tasksBrowseEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un autre mot-clé ou retirez des filtres.'**
+  String get tasksBrowseEmptyMessage;
+
+  /// No description provided for @tasksBrowseShowMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher plus de missions'**
+  String get tasksBrowseShowMore;
+
+  /// No description provided for @tasksBrowseFilterTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrer les missions'**
+  String get tasksBrowseFilterTitle;
+
+  /// No description provided for @tasksBrowseCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get tasksBrowseCategories;
+
+  /// No description provided for @tasksBrowseBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget (DZD)'**
+  String get tasksBrowseBudget;
+
+  /// No description provided for @tasksBrowseBudgetMin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minimum'**
+  String get tasksBrowseBudgetMin;
+
+  /// No description provided for @tasksBrowseBudgetMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maximum'**
+  String get tasksBrowseBudgetMax;
+
+  /// No description provided for @tasksBrowseMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de travail'**
+  String get tasksBrowseMode;
+
+  /// No description provided for @tasksBrowseAllModes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get tasksBrowseAllModes;
+
+  /// No description provided for @tasksBrowseCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get tasksBrowseCity;
+
+  /// No description provided for @tasksBrowseDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance'**
+  String get tasksBrowseDeadline;
+
+  /// No description provided for @tasksBrowseDeadlineAny.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get tasksBrowseDeadlineAny;
+
+  /// No description provided for @tasksBrowseDeadlineWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine'**
+  String get tasksBrowseDeadlineWeek;
+
+  /// No description provided for @tasksBrowseDeadlineMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois-ci'**
+  String get tasksBrowseDeadlineMonth;
+
+  /// No description provided for @tasksBrowseReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get tasksBrowseReset;
+
+  /// No description provided for @tasksBrowseShowResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher les résultats'**
+  String get tasksBrowseShowResults;
+
+  /// No description provided for @tasksBrowseResultCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune mission} =1{1 mission} other{{count} missions}}'**
+  String tasksBrowseResultCount(int count);
+
+  /// No description provided for @tasksBrowsePostedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiée par {name}'**
+  String tasksBrowsePostedBy(String name);
+
+  /// H5 notifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout marquer comme lu'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get notificationsToday;
+
+  /// No description provided for @notificationsEarlier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tôt'**
+  String get notificationsEarlier;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les nouvelles candidatures et les rappels apparaîtront ici.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @notificationsSomeone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelqu\'un'**
+  String get notificationsSomeone;
+
+  /// No description provided for @notificationsUnknownTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'une mission'**
+  String get notificationsUnknownTask;
+
+  /// No description provided for @notificationsNewApplication.
+  ///
+  /// In fr, this message translates to:
+  /// **'{actor} a postulé à « {task} ».'**
+  String notificationsNewApplication(String actor, String task);
+
+  /// No description provided for @notificationsApplicationAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre candidature pour « {task} » a été acceptée.'**
+  String notificationsApplicationAccepted(String task);
+
+  /// No description provided for @notificationsApplicationNotSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre candidature pour « {task} » n\'a pas été retenue.'**
+  String notificationsApplicationNotSelected(String task);
+
+  /// No description provided for @notificationsDirectRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'{actor} vous a envoyé une demande directe pour « {task} ».'**
+  String notificationsDirectRequest(String actor, String task);
+
+  /// No description provided for @notificationsDirectRequestAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{actor} a accepté votre demande pour « {task} ».'**
+  String notificationsDirectRequestAccepted(String actor, String task);
+
+  /// No description provided for @notificationsTaskMarkedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{actor} a marqué « {task} » comme terminée.'**
+  String notificationsTaskMarkedDone(String actor, String task);
+
+  /// No description provided for @notificationsTaskCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {task} » a été annulée.'**
+  String notificationsTaskCancelled(String task);
+
+  /// No description provided for @notificationsReviewReminder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pensez à noter {actor} pour « {task} ».'**
+  String notificationsReviewReminder(String actor, String task);
+
+  /// No description provided for @notificationsDeadlineReminder.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {task} » arrive à échéance.'**
+  String notificationsDeadlineReminder(String task);
+
+  /// No description provided for @notificationsUnansweredApplications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des candidatures attendent votre réponse pour « {task} ».'**
+  String notificationsUnansweredApplications(String task);
+
+  /// T2 apply bottom sheet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postuler à cette mission'**
+  String get applyTitle;
+
+  /// No description provided for @applyMessageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message'**
+  String get applyMessageLabel;
+
+  /// No description provided for @applyMessageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expliquez en quelques mots comment vous allez réaliser la mission.'**
+  String get applyMessageHint;
+
+  /// No description provided for @applyMessageHelper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 10 et 300 caractères.'**
+  String get applyMessageHelper;
+
+  /// No description provided for @applySend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer ma candidature'**
+  String get applySend;
+
+  /// No description provided for @applySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature envoyée.'**
+  String get applySent;
+
+  /// T4 applications received by the task owner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidatures'**
+  String get applicationsTitle;
+
+  /// No description provided for @applicationsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune candidature} =1{1 candidature} other{{count} candidatures}}'**
+  String applicationsCount(int count);
+
+  /// No description provided for @applicationsSortNewest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus récentes'**
+  String get applicationsSortNewest;
+
+  /// No description provided for @applicationsSortBest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mieux notées'**
+  String get applicationsSortBest;
+
+  /// No description provided for @applicationsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune candidature'**
+  String get applicationsEmptyTitle;
+
+  /// No description provided for @applicationsEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les candidatures à cette mission apparaîtront ici.'**
+  String get applicationsEmptyMessage;
+
+  /// No description provided for @applicationsAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get applicationsAccept;
+
+  /// No description provided for @applicationsAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature acceptée. La mission est attribuée.'**
+  String get applicationsAccepted;
+
+  /// No description provided for @applicationsAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission attribuée'**
+  String get applicationsAssigned;
+
+  /// No description provided for @applicationsAlreadyHandled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette candidature a déjà été traitée.'**
+  String get applicationsAlreadyHandled;
+
+  /// T5 accept application dialog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter {name} ?'**
+  String acceptTitle(String name);
+
+  /// No description provided for @acceptMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'La mission sera attribuée à {name} et les autres candidats seront informés.'**
+  String acceptMessage(String name);
+
+  /// No description provided for @acceptConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get acceptConfirm;
+
+  /// No description provided for @myTasksSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivez vos missions, de la publication à l\'avis.'**
+  String get myTasksSubtitle;
+
+  /// No description provided for @myTasksTabOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvertes'**
+  String get myTasksTabOpen;
+
+  /// No description provided for @myTasksTabAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Attribuées'**
+  String get myTasksTabAssigned;
+
+  /// No description provided for @myTasksTabCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminées'**
+  String get myTasksTabCompleted;
+
+  /// No description provided for @myTasksTabCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulées'**
+  String get myTasksTabCancelled;
+
+  /// No description provided for @myTasksEmptyOpenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission ouverte'**
+  String get myTasksEmptyOpenTitle;
+
+  /// No description provided for @myTasksEmptyOpenClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiez une mission pour recevoir des candidatures.'**
+  String get myTasksEmptyOpenClient;
+
+  /// No description provided for @myTasksEmptyOpenProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourez les missions et postulez à celles qui vous plaisent.'**
+  String get myTasksEmptyOpenProvider;
+
+  /// No description provided for @myTasksEmptyAssignedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission attribuée'**
+  String get myTasksEmptyAssignedTitle;
+
+  /// No description provided for @myTasksEmptyAssignedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les missions en cours apparaîtront ici.'**
+  String get myTasksEmptyAssignedMessage;
+
+  /// No description provided for @myTasksEmptyCompletedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission terminée'**
+  String get myTasksEmptyCompletedTitle;
+
+  /// No description provided for @myTasksEmptyCompletedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos missions terminées apparaîtront ici.'**
+  String get myTasksEmptyCompletedMessage;
+
+  /// No description provided for @myTasksEmptyCancelledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission annulée'**
+  String get myTasksEmptyCancelledTitle;
+
+  /// No description provided for @myTasksEmptyCancelledMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les missions annulées apparaîtront ici.'**
+  String get myTasksEmptyCancelledMessage;
+
+  /// No description provided for @myTasksApplicationsShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune candidature} =1{1 candidature} other{{count} candidatures}}'**
+  String myTasksApplicationsShort(int count);
+
+  /// No description provided for @myTasksAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission attribuée'**
+  String get myTasksAssigned;
+
+  /// No description provided for @myTasksApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature envoyée'**
+  String get myTasksApplied;
+
+  /// No description provided for @myTasksDirectRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande directe'**
+  String get myTasksDirectRequest;
+
+  /// No description provided for @myTasksNotSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non retenue'**
+  String get myTasksNotSelected;
+
+  /// No description provided for @myTasksDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance le {date}'**
+  String myTasksDeadline(String date);
+
+  /// No description provided for @messagesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos conversations par mission.'**
+  String get messagesSubtitle;
+
+  /// No description provided for @messagesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation'**
+  String get messagesEmptyTitle;
+
+  /// No description provided for @messagesEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une conversation s\'ouvre dès qu\'une mission est attribuée.'**
+  String get messagesEmptyMessage;
+
+  /// No description provided for @messagesNoMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message pour le moment.'**
+  String get messagesNoMessage;
+
+  /// No description provided for @messagesYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous : {text}'**
+  String messagesYou(String text);
+
+  /// No description provided for @chatFallbackTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation'**
+  String get chatFallbackTitle;
+
+  /// No description provided for @chatViewTask.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la mission'**
+  String get chatViewTask;
+
+  /// No description provided for @chatInputHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire un message…'**
+  String get chatInputHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get chatSend;
+
+  /// No description provided for @chatClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette conversation est fermée : la mission est terminée ou annulée.'**
+  String get chatClosed;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dites bonjour pour démarrer la conversation.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer'**
+  String get chatBlock;
+
+  /// No description provided for @chatReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get chatReport;
+
+  /// No description provided for @chatViewProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le profil'**
+  String get chatViewProfile;
+
+  /// No description provided for @chatContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coordonnées'**
+  String get chatContact;
+
+  /// No description provided for @contactSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coordonnées'**
+  String get contactSheetTitle;
+
+  /// No description provided for @contactPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces coordonnées sont visibles uniquement par les deux personnes de la mission.'**
+  String get contactPrivacy;
+
+  /// No description provided for @contactCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get contactCall;
+
+  /// No description provided for @contactWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp'**
+  String get contactWhatsapp;
+
+  /// No description provided for @contactTelegram.
+  ///
+  /// In fr, this message translates to:
+  /// **'Telegram'**
+  String get contactTelegram;
+
+  /// No description provided for @contactCopyNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le numéro'**
+  String get contactCopyNumber;
+
+  /// No description provided for @contactCopyLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get contactCopyLink;
+
+  /// No description provided for @contactCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copié dans le presse-papiers.'**
+  String get contactCopied;
+
+  /// No description provided for @contactUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune coordonnée n\'est disponible.'**
+  String get contactUnavailable;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get reportTitle;
+
+  /// No description provided for @reportTitleUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler {name}'**
+  String reportTitleUser(String name);
+
+  /// No description provided for @reportReasonScam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arnaque ou fraude'**
+  String get reportReasonScam;
+
+  /// No description provided for @reportReasonFakeProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faux profil'**
+  String get reportReasonFakeProfile;
+
+  /// No description provided for @reportReasonInappropriate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu inapproprié'**
+  String get reportReasonInappropriate;
+
+  /// No description provided for @reportReasonHarassment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Harcèlement'**
+  String get reportReasonHarassment;
+
+  /// No description provided for @reportReasonUnsafe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rencontre dangereuse'**
+  String get reportReasonUnsafe;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportNoteLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précisions (optionnel)'**
+  String get reportNoteLabel;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez le problème…'**
+  String get reportNoteHint;
+
+  /// No description provided for @reportAlsoBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer aussi cette personne'**
+  String get reportAlsoBlock;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le signalement'**
+  String get reportSend;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalement envoyé. Merci.'**
+  String get reportSent;
+
+  /// No description provided for @reportChooseReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une raison.'**
+  String get reportChooseReason;
+
+  /// No description provided for @reportBlockedToo.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne a aussi été bloquée.'**
+  String get reportBlockedToo;
+
+  /// No description provided for @blockTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer {name} ?'**
+  String blockTitle(String name);
+
+  /// No description provided for @blockMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne verrez plus ses missions ni son profil, et elle ne verra plus les vôtres.'**
+  String get blockMessage;
+
+  /// No description provided for @blockConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer'**
+  String get blockConfirm;
+
+  /// No description provided for @blockedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est bloqué.'**
+  String blockedMessage(String name);
+
+  /// No description provided for @blockedUsersEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun utilisateur bloqué'**
+  String get blockedUsersEmptyTitle;
+
+  /// No description provided for @blockedUsersEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les personnes que vous bloquez apparaîtront ici.'**
+  String get blockedUsersEmptyMessage;
+
+  /// No description provided for @blockedUsersUnblock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débloquer'**
+  String get blockedUsersUnblock;
+
+  /// No description provided for @blockedUsersUnblocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est débloqué.'**
+  String blockedUsersUnblocked(String name);
+
+  /// No description provided for @blockedUsersCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun utilisateur} =1{1 utilisateur} other{{count} utilisateurs}}'**
+  String blockedUsersCount(int count);
 }
 
 class _AppLocalizationsDelegate

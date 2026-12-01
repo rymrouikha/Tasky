@@ -1444,4 +1444,494 @@ class AppLocalizationsFr extends AppLocalizations {
   String settingsVersion(String version) {
     return 'Tasky · version $version';
   }
+
+  @override
+  String get commonCancel => 'Annuler';
+
+  @override
+  String get commonCopy => 'Copier';
+
+  @override
+  String get commonCopied => 'Copié dans le presse-papiers.';
+
+  @override
+  String get commonSeeMore => 'Afficher plus';
+
+  @override
+  String get tasksBrowseTitle => 'Parcourir les tâches';
+
+  @override
+  String get tasksBrowseHint => 'Rechercher une mission…';
+
+  @override
+  String get tasksBrowseFilters => 'Filtres';
+
+  @override
+  String get tasksBrowseAllCategories => 'Toutes';
+
+  @override
+  String get tasksBrowseResults => 'Résultats';
+
+  @override
+  String get tasksBrowseEmptyTitle => 'Aucune mission trouvée';
+
+  @override
+  String get tasksBrowseEmptyMessage =>
+      'Essayez un autre mot-clé ou retirez des filtres.';
+
+  @override
+  String get tasksBrowseShowMore => 'Afficher plus de missions';
+
+  @override
+  String get tasksBrowseFilterTitle => 'Filtrer les missions';
+
+  @override
+  String get tasksBrowseCategories => 'Catégories';
+
+  @override
+  String get tasksBrowseBudget => 'Budget (DZD)';
+
+  @override
+  String get tasksBrowseBudgetMin => 'Minimum';
+
+  @override
+  String get tasksBrowseBudgetMax => 'Maximum';
+
+  @override
+  String get tasksBrowseMode => 'Mode de travail';
+
+  @override
+  String get tasksBrowseAllModes => 'Tous';
+
+  @override
+  String get tasksBrowseCity => 'Ville';
+
+  @override
+  String get tasksBrowseDeadline => 'Échéance';
+
+  @override
+  String get tasksBrowseDeadlineAny => 'Toutes';
+
+  @override
+  String get tasksBrowseDeadlineWeek => 'Cette semaine';
+
+  @override
+  String get tasksBrowseDeadlineMonth => 'Ce mois-ci';
+
+  @override
+  String get tasksBrowseReset => 'Réinitialiser';
+
+  @override
+  String get tasksBrowseShowResults => 'Afficher les résultats';
+
+  @override
+  String tasksBrowseResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missions',
+      one: '1 mission',
+      zero: 'Aucune mission',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tasksBrowsePostedBy(String name) {
+    return 'Publiée par $name';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Tout marquer comme lu';
+
+  @override
+  String get notificationsToday => 'Aujourd\'hui';
+
+  @override
+  String get notificationsEarlier => 'Plus tôt';
+
+  @override
+  String get notificationsEmptyTitle => 'Aucune notification';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'Les nouvelles candidatures et les rappels apparaîtront ici.';
+
+  @override
+  String get notificationsSomeone => 'Quelqu\'un';
+
+  @override
+  String get notificationsUnknownTask => 'une mission';
+
+  @override
+  String notificationsNewApplication(String actor, String task) {
+    return '$actor a postulé à « $task ».';
+  }
+
+  @override
+  String notificationsApplicationAccepted(String task) {
+    return 'Votre candidature pour « $task » a été acceptée.';
+  }
+
+  @override
+  String notificationsApplicationNotSelected(String task) {
+    return 'Votre candidature pour « $task » n\'a pas été retenue.';
+  }
+
+  @override
+  String notificationsDirectRequest(String actor, String task) {
+    return '$actor vous a envoyé une demande directe pour « $task ».';
+  }
+
+  @override
+  String notificationsDirectRequestAccepted(String actor, String task) {
+    return '$actor a accepté votre demande pour « $task ».';
+  }
+
+  @override
+  String notificationsTaskMarkedDone(String actor, String task) {
+    return '$actor a marqué « $task » comme terminée.';
+  }
+
+  @override
+  String notificationsTaskCancelled(String task) {
+    return '« $task » a été annulée.';
+  }
+
+  @override
+  String notificationsReviewReminder(String actor, String task) {
+    return 'Pensez à noter $actor pour « $task ».';
+  }
+
+  @override
+  String notificationsDeadlineReminder(String task) {
+    return '« $task » arrive à échéance.';
+  }
+
+  @override
+  String notificationsUnansweredApplications(String task) {
+    return 'Des candidatures attendent votre réponse pour « $task ».';
+  }
+
+  @override
+  String get applyTitle => 'Postuler à cette mission';
+
+  @override
+  String get applyMessageLabel => 'Votre message';
+
+  @override
+  String get applyMessageHint =>
+      'Expliquez en quelques mots comment vous allez réaliser la mission.';
+
+  @override
+  String get applyMessageHelper => 'Entre 10 et 300 caractères.';
+
+  @override
+  String get applySend => 'Envoyer ma candidature';
+
+  @override
+  String get applySent => 'Candidature envoyée.';
+
+  @override
+  String get applicationsTitle => 'Candidatures';
+
+  @override
+  String applicationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidatures',
+      one: '1 candidature',
+      zero: 'Aucune candidature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get applicationsSortNewest => 'Plus récentes';
+
+  @override
+  String get applicationsSortBest => 'Mieux notées';
+
+  @override
+  String get applicationsEmptyTitle => 'Aucune candidature';
+
+  @override
+  String get applicationsEmptyMessage =>
+      'Les candidatures à cette mission apparaîtront ici.';
+
+  @override
+  String get applicationsAccept => 'Accepter';
+
+  @override
+  String get applicationsAccepted =>
+      'Candidature acceptée. La mission est attribuée.';
+
+  @override
+  String get applicationsAssigned => 'Mission attribuée';
+
+  @override
+  String get applicationsAlreadyHandled =>
+      'Cette candidature a déjà été traitée.';
+
+  @override
+  String acceptTitle(String name) {
+    return 'Accepter $name ?';
+  }
+
+  @override
+  String acceptMessage(String name) {
+    return 'La mission sera attribuée à $name et les autres candidats seront informés.';
+  }
+
+  @override
+  String get acceptConfirm => 'Accepter';
+
+  @override
+  String get myTasksSubtitle =>
+      'Suivez vos missions, de la publication à l\'avis.';
+
+  @override
+  String get myTasksTabOpen => 'Ouvertes';
+
+  @override
+  String get myTasksTabAssigned => 'Attribuées';
+
+  @override
+  String get myTasksTabCompleted => 'Terminées';
+
+  @override
+  String get myTasksTabCancelled => 'Annulées';
+
+  @override
+  String get myTasksEmptyOpenTitle => 'Aucune mission ouverte';
+
+  @override
+  String get myTasksEmptyOpenClient =>
+      'Publiez une mission pour recevoir des candidatures.';
+
+  @override
+  String get myTasksEmptyOpenProvider =>
+      'Parcourez les missions et postulez à celles qui vous plaisent.';
+
+  @override
+  String get myTasksEmptyAssignedTitle => 'Aucune mission attribuée';
+
+  @override
+  String get myTasksEmptyAssignedMessage =>
+      'Les missions en cours apparaîtront ici.';
+
+  @override
+  String get myTasksEmptyCompletedTitle => 'Aucune mission terminée';
+
+  @override
+  String get myTasksEmptyCompletedMessage =>
+      'Vos missions terminées apparaîtront ici.';
+
+  @override
+  String get myTasksEmptyCancelledTitle => 'Aucune mission annulée';
+
+  @override
+  String get myTasksEmptyCancelledMessage =>
+      'Les missions annulées apparaîtront ici.';
+
+  @override
+  String myTasksApplicationsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidatures',
+      one: '1 candidature',
+      zero: 'Aucune candidature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myTasksAssigned => 'Mission attribuée';
+
+  @override
+  String get myTasksApplied => 'Candidature envoyée';
+
+  @override
+  String get myTasksDirectRequest => 'Demande directe';
+
+  @override
+  String get myTasksNotSelected => 'Non retenue';
+
+  @override
+  String myTasksDeadline(String date) {
+    return 'Échéance le $date';
+  }
+
+  @override
+  String get messagesSubtitle => 'Vos conversations par mission.';
+
+  @override
+  String get messagesEmptyTitle => 'Aucune conversation';
+
+  @override
+  String get messagesEmptyMessage =>
+      'Une conversation s\'ouvre dès qu\'une mission est attribuée.';
+
+  @override
+  String get messagesNoMessage => 'Aucun message pour le moment.';
+
+  @override
+  String messagesYou(String text) {
+    return 'Vous : $text';
+  }
+
+  @override
+  String get chatFallbackTitle => 'Conversation';
+
+  @override
+  String get chatViewTask => 'Voir la mission';
+
+  @override
+  String get chatInputHint => 'Écrire un message…';
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String get chatClosed =>
+      'Cette conversation est fermée : la mission est terminée ou annulée.';
+
+  @override
+  String get chatEmpty => 'Dites bonjour pour démarrer la conversation.';
+
+  @override
+  String get chatBlock => 'Bloquer';
+
+  @override
+  String get chatReport => 'Signaler';
+
+  @override
+  String get chatViewProfile => 'Voir le profil';
+
+  @override
+  String get chatContact => 'Coordonnées';
+
+  @override
+  String get contactSheetTitle => 'Coordonnées';
+
+  @override
+  String get contactPrivacy =>
+      'Ces coordonnées sont visibles uniquement par les deux personnes de la mission.';
+
+  @override
+  String get contactCall => 'Appeler';
+
+  @override
+  String get contactWhatsapp => 'WhatsApp';
+
+  @override
+  String get contactTelegram => 'Telegram';
+
+  @override
+  String get contactCopyNumber => 'Copier le numéro';
+
+  @override
+  String get contactCopyLink => 'Copier le lien';
+
+  @override
+  String get contactCopied => 'Copié dans le presse-papiers.';
+
+  @override
+  String get contactUnavailable => 'Aucune coordonnée n\'est disponible.';
+
+  @override
+  String get reportTitle => 'Signaler';
+
+  @override
+  String reportTitleUser(String name) {
+    return 'Signaler $name';
+  }
+
+  @override
+  String get reportReasonScam => 'Arnaque ou fraude';
+
+  @override
+  String get reportReasonFakeProfile => 'Faux profil';
+
+  @override
+  String get reportReasonInappropriate => 'Contenu inapproprié';
+
+  @override
+  String get reportReasonHarassment => 'Harcèlement';
+
+  @override
+  String get reportReasonUnsafe => 'Rencontre dangereuse';
+
+  @override
+  String get reportReasonOther => 'Autre';
+
+  @override
+  String get reportNoteLabel => 'Précisions (optionnel)';
+
+  @override
+  String get reportNoteHint => 'Décrivez le problème…';
+
+  @override
+  String get reportAlsoBlock => 'Bloquer aussi cette personne';
+
+  @override
+  String get reportSend => 'Envoyer le signalement';
+
+  @override
+  String get reportSent => 'Signalement envoyé. Merci.';
+
+  @override
+  String get reportChooseReason => 'Choisissez une raison.';
+
+  @override
+  String get reportBlockedToo => 'La personne a aussi été bloquée.';
+
+  @override
+  String blockTitle(String name) {
+    return 'Bloquer $name ?';
+  }
+
+  @override
+  String get blockMessage =>
+      'Vous ne verrez plus ses missions ni son profil, et elle ne verra plus les vôtres.';
+
+  @override
+  String get blockConfirm => 'Bloquer';
+
+  @override
+  String blockedMessage(String name) {
+    return '$name est bloqué.';
+  }
+
+  @override
+  String get blockedUsersEmptyTitle => 'Aucun utilisateur bloqué';
+
+  @override
+  String get blockedUsersEmptyMessage =>
+      'Les personnes que vous bloquez apparaîtront ici.';
+
+  @override
+  String get blockedUsersUnblock => 'Débloquer';
+
+  @override
+  String blockedUsersUnblocked(String name) {
+    return '$name est débloqué.';
+  }
+
+  @override
+  String blockedUsersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count utilisateurs',
+      one: '1 utilisateur',
+      zero: 'Aucun utilisateur',
+    );
+    return '$_temp0';
+  }
 }

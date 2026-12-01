@@ -827,5 +827,327 @@
         "type": "String"
       }
     }
+  },
+  "commonCancel": "Annuler",
+  "commonCopy": "Copier",
+  "commonCopied": "Copié dans le presse-papiers.",
+  "commonSeeMore": "Afficher plus",
+  "tasksBrowseTitle": "Parcourir les tâches",
+  "@tasksBrowseTitle": {
+    "description": "H3 browse tasks."
+  },
+  "tasksBrowseHint": "Rechercher une mission…",
+  "tasksBrowseFilters": "Filtres",
+  "tasksBrowseAllCategories": "Toutes",
+  "tasksBrowseResults": "Résultats",
+  "tasksBrowseEmptyTitle": "Aucune mission trouvée",
+  "tasksBrowseEmptyMessage": "Essayez un autre mot-clé ou retirez des filtres.",
+  "tasksBrowseShowMore": "Afficher plus de missions",
+  "tasksBrowseFilterTitle": "Filtrer les missions",
+  "tasksBrowseCategories": "Catégories",
+  "tasksBrowseBudget": "Budget (DZD)",
+  "tasksBrowseBudgetMin": "Minimum",
+  "tasksBrowseBudgetMax": "Maximum",
+  "tasksBrowseMode": "Mode de travail",
+  "tasksBrowseAllModes": "Tous",
+  "tasksBrowseCity": "Ville",
+  "tasksBrowseDeadline": "Échéance",
+  "tasksBrowseDeadlineAny": "Toutes",
+  "tasksBrowseDeadlineWeek": "Cette semaine",
+  "tasksBrowseDeadlineMonth": "Ce mois-ci",
+  "tasksBrowseReset": "Réinitialiser",
+  "tasksBrowseShowResults": "Afficher les résultats",
+  "tasksBrowseResultCount": "{count, plural, =0{Aucune mission} =1{1 mission} other{{count} missions}}",
+  "@tasksBrowseResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksBrowsePostedBy": "Publiée par {name}",
+  "@tasksBrowsePostedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "H5 notifications."
+  },
+  "notificationsMarkAllRead": "Tout marquer comme lu",
+  "notificationsToday": "Aujourd'hui",
+  "notificationsEarlier": "Plus tôt",
+  "notificationsEmptyTitle": "Aucune notification",
+  "notificationsEmptyMessage": "Les nouvelles candidatures et les rappels apparaîtront ici.",
+  "notificationsSomeone": "Quelqu'un",
+  "notificationsUnknownTask": "une mission",
+  "notificationsNewApplication": "{actor} a postulé à « {task} ».",
+  "@notificationsNewApplication": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsApplicationAccepted": "Votre candidature pour « {task} » a été acceptée.",
+  "@notificationsApplicationAccepted": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsApplicationNotSelected": "Votre candidature pour « {task} » n'a pas été retenue.",
+  "@notificationsApplicationNotSelected": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDirectRequest": "{actor} vous a envoyé une demande directe pour « {task} ».",
+  "@notificationsDirectRequest": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDirectRequestAccepted": "{actor} a accepté votre demande pour « {task} ».",
+  "@notificationsDirectRequestAccepted": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTaskMarkedDone": "{actor} a marqué « {task} » comme terminée.",
+  "@notificationsTaskMarkedDone": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTaskCancelled": "« {task} » a été annulée.",
+  "@notificationsTaskCancelled": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReviewReminder": "Pensez à noter {actor} pour « {task} ».",
+  "@notificationsReviewReminder": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsDeadlineReminder": "« {task} » arrive à échéance.",
+  "@notificationsDeadlineReminder": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsUnansweredApplications": "Des candidatures attendent votre réponse pour « {task} ».",
+  "@notificationsUnansweredApplications": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "applyTitle": "Postuler à cette mission",
+  "@applyTitle": {
+    "description": "T2 apply bottom sheet."
+  },
+  "applyMessageLabel": "Votre message",
+  "applyMessageHint": "Expliquez en quelques mots comment vous allez réaliser la mission.",
+  "applyMessageHelper": "Entre 10 et 300 caractères.",
+  "applySend": "Envoyer ma candidature",
+  "applySent": "Candidature envoyée.",
+  "applicationsTitle": "Candidatures",
+  "@applicationsTitle": {
+    "description": "T4 applications received by the task owner."
+  },
+  "applicationsCount": "{count, plural, =0{Aucune candidature} =1{1 candidature} other{{count} candidatures}}",
+  "@applicationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsSortNewest": "Plus récentes",
+  "applicationsSortBest": "Mieux notées",
+  "applicationsEmptyTitle": "Aucune candidature",
+  "applicationsEmptyMessage": "Les candidatures à cette mission apparaîtront ici.",
+  "applicationsAccept": "Accepter",
+  "applicationsAccepted": "Candidature acceptée. La mission est attribuée.",
+  "applicationsAssigned": "Mission attribuée",
+  "applicationsAlreadyHandled": "Cette candidature a déjà été traitée.",
+  "acceptTitle": "Accepter {name} ?",
+  "@acceptTitle": {
+    "description": "T5 accept application dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptMessage": "La mission sera attribuée à {name} et les autres candidats seront informés.",
+  "@acceptMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptConfirm": "Accepter",
+  "myTasksSubtitle": "Suivez vos missions, de la publication à l'avis.",
+  "myTasksTabOpen": "Ouvertes",
+  "myTasksTabAssigned": "Attribuées",
+  "myTasksTabCompleted": "Terminées",
+  "myTasksTabCancelled": "Annulées",
+  "myTasksEmptyOpenTitle": "Aucune mission ouverte",
+  "myTasksEmptyOpenClient": "Publiez une mission pour recevoir des candidatures.",
+  "myTasksEmptyOpenProvider": "Parcourez les missions et postulez à celles qui vous plaisent.",
+  "myTasksEmptyAssignedTitle": "Aucune mission attribuée",
+  "myTasksEmptyAssignedMessage": "Les missions en cours apparaîtront ici.",
+  "myTasksEmptyCompletedTitle": "Aucune mission terminée",
+  "myTasksEmptyCompletedMessage": "Vos missions terminées apparaîtront ici.",
+  "myTasksEmptyCancelledTitle": "Aucune mission annulée",
+  "myTasksEmptyCancelledMessage": "Les missions annulées apparaîtront ici.",
+  "myTasksApplicationsShort": "{count, plural, =0{Aucune candidature} =1{1 candidature} other{{count} candidatures}}",
+  "@myTasksApplicationsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myTasksAssigned": "Mission attribuée",
+  "myTasksApplied": "Candidature envoyée",
+  "myTasksDirectRequest": "Demande directe",
+  "myTasksNotSelected": "Non retenue",
+  "myTasksDeadline": "Échéance le {date}",
+  "@myTasksDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "messagesSubtitle": "Vos conversations par mission.",
+  "messagesEmptyTitle": "Aucune conversation",
+  "messagesEmptyMessage": "Une conversation s'ouvre dès qu'une mission est attribuée.",
+  "messagesNoMessage": "Aucun message pour le moment.",
+  "messagesYou": "Vous : {text}",
+  "@messagesYou": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatFallbackTitle": "Conversation",
+  "chatViewTask": "Voir la mission",
+  "chatInputHint": "Écrire un message…",
+  "chatSend": "Envoyer",
+  "chatClosed": "Cette conversation est fermée : la mission est terminée ou annulée.",
+  "chatEmpty": "Dites bonjour pour démarrer la conversation.",
+  "chatBlock": "Bloquer",
+  "chatReport": "Signaler",
+  "chatViewProfile": "Voir le profil",
+  "chatContact": "Coordonnées",
+  "contactSheetTitle": "Coordonnées",
+  "contactPrivacy": "Ces coordonnées sont visibles uniquement par les deux personnes de la mission.",
+  "contactCall": "Appeler",
+  "contactWhatsapp": "WhatsApp",
+  "contactTelegram": "Telegram",
+  "contactCopyNumber": "Copier le numéro",
+  "contactCopyLink": "Copier le lien",
+  "contactCopied": "Copié dans le presse-papiers.",
+  "contactUnavailable": "Aucune coordonnée n'est disponible.",
+  "reportTitle": "Signaler",
+  "reportTitleUser": "Signaler {name}",
+  "@reportTitleUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonScam": "Arnaque ou fraude",
+  "reportReasonFakeProfile": "Faux profil",
+  "reportReasonInappropriate": "Contenu inapproprié",
+  "reportReasonHarassment": "Harcèlement",
+  "reportReasonUnsafe": "Rencontre dangereuse",
+  "reportReasonOther": "Autre",
+  "reportNoteLabel": "Précisions (optionnel)",
+  "reportNoteHint": "Décrivez le problème…",
+  "reportAlsoBlock": "Bloquer aussi cette personne",
+  "reportSend": "Envoyer le signalement",
+  "reportSent": "Signalement envoyé. Merci.",
+  "reportChooseReason": "Choisissez une raison.",
+  "reportBlockedToo": "La personne a aussi été bloquée.",
+  "blockTitle": "Bloquer {name} ?",
+  "@blockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockMessage": "Vous ne verrez plus ses missions ni son profil, et elle ne verra plus les vôtres.",
+  "blockConfirm": "Bloquer",
+  "blockedMessage": "{name} est bloqué.",
+  "@blockedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockedUsersEmptyTitle": "Aucun utilisateur bloqué",
+  "blockedUsersEmptyMessage": "Les personnes que vous bloquez apparaîtront ici.",
+  "blockedUsersUnblock": "Débloquer",
+  "blockedUsersUnblocked": "{name} est débloqué.",
+  "@blockedUsersUnblocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockedUsersCount": "{count, plural, =0{Aucun utilisateur} =1{1 utilisateur} other{{count} utilisateurs}}",
+  "@blockedUsersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

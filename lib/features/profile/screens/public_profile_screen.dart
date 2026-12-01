@@ -5,6 +5,8 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/profile/bloc/profile_cubit.dart';
 import 'package:tasky/features/profile/widgets/profile_body.dart';
+import 'package:tasky/features/safety/widgets/block_dialog.dart';
+import 'package:tasky/features/safety/widgets/report_sheet.dart';
 import 'package:tasky/features/tasks/screens/post_task_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
@@ -13,18 +15,15 @@ enum _MenuAction { report, block }
 
 /// P2 "Public profile": someone else's page, with Hire and Report / Block.
 ///
-/// The three actions open screens owned by teammates, so they are passed in:
+/// [onReport] and [onBlock] let the caller override S1 / S2. When they are
+/// omitted (the usual case) this screen opens the real sheets itself, so
+/// every entry point is wired:
 ///
 /// ```dart
-/// PublicProfileScreen(
-///   userId: id,
-///   onReport: (user) => showReportSheet(context, ...),                    // S1
-///   onBlock: (user) => showBlockDialog(context, ...),                     // S2
-/// )
+/// PublicProfileScreen(userId: id) // Report / Block already work
 /// ```
 ///
-/// Hire opens T3 as a direct request unless [onHire] is given. While
-/// [onReport] or [onBlock] is null, tapping it shows a "coming soon" message.
+/// Hire opens T3 as a direct request unless [onHire] is given.
 class PublicProfileScreen extends StatelessWidget {
   const PublicProfileScreen({
     super.key,
@@ -68,12 +67,27 @@ class _PublicProfileView extends StatelessWidget {
   final ValueChanged<AppUser>? onReport;
   final ValueChanged<AppUser>? onBlock;
 
-  void _run(BuildContext context, ValueChanged<AppUser>? action, AppUser user) {
+  void _report(BuildContext context, AppUser user) {
+    final action = onReport;
     if (action != null) {
       action(user);
-    } else {
-      AppSnackBar.show(context, AppLocalizations.of(context).commonComingSoon);
+      return;
     }
+    showReportSheet(
+      context,
+      targetType: ReportTarget.user,
+      targetId: user.id,
+      targetName: user.name,
+    );
+  }
+
+  void _block(BuildContext context, AppUser user) {
+    final action = onBlock;
+    if (action != null) {
+      action(user);
+      return;
+    }
+    showBlockDialog(context, user: user);
   }
 
   @override
@@ -95,11 +109,14 @@ class _PublicProfileView extends StatelessWidget {
                 PopupMenuButton<_MenuAction>(
                   tooltip: l10n.profileMoreTooltip,
                   icon: const Icon(Icons.more_vert_rounded),
-                  onSelected: (action) => _run(
-                    context,
-                    action == _MenuAction.report ? onReport : onBlock,
-                    user,
-                  ),
+                  onSelected: (action) {
+                    switch (action) {
+                      case _MenuAction.report:
+                        _report(context, user);
+                      case _MenuAction.block:
+                        _block(context, user);
+                    }
+                  },
                   itemBuilder: (_) => [
                     PopupMenuItem(
                       value: _MenuAction.report,

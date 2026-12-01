@@ -9,15 +9,15 @@ import 'package:tasky/features/home/widgets/home_widgets.dart';
 import 'package:tasky/features/home/widgets/provider_home_cards.dart';
 import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
 import 'package:tasky/features/profile/screens/verification_screen.dart';
-import 'package:tasky/features/tasks/screens/task_details_screen.dart';
+import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// H2 "Accueil, prestataire": tasks matching my skills, direct requests,
 /// my work in progress and what my profile still misses.
 ///
-/// The screens it opens that are not built yet (H3 browse tasks, H5
-/// notifications) show "Bientôt disponible."; wire them through
-/// the callbacks when they exist.
+/// H3 (browse), H5 (notifications) and T6 (my tasks) are passed in by
+/// [HomeShell]; when this screen is used alone (tests, dev gallery) the
+/// browse and bell actions fall back to "Bientôt disponible.".
 class ProviderHomeScreen extends StatelessWidget {
   const ProviderHomeScreen({
     super.key,
@@ -64,7 +64,7 @@ class _ProviderHomeView extends StatelessWidget {
     final cubit = context.read<ProviderHomeCubit>();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TaskDetailsScreen(taskId: task.id),
+        builder: (_) => buildTaskDetailsScreen(task.id),
       ),
     );
     await cubit.load();
