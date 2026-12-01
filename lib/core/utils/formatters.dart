@@ -77,13 +77,17 @@ class AppFormat {
 const _lri = '\u2066'; // left-to-right isolate
 const _pdi = '\u2069'; // pop directional isolate
 
-/// Normalised phone (9 digits) as "+213 555 12 34 56", kept left-to-right
-/// inside Arabic sentences.
-String formatPhoneForDisplay(String normalized) {
-  final d = normalized;
-  final grouped = d.length == 9
-      ? '${d.substring(0, 3)} ${d.substring(3, 5)} '
-            '${d.substring(5, 7)} ${d.substring(7)}'
-      : d;
-  return '$_lri+213 $grouped$_pdi';
+/// "555123456" -> "555 123 456" (also works on a partial number).
+String groupPhoneDigits(String digits) {
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && i % 3 == 0) buffer.write(' ');
+    buffer.write(digits[i]);
+  }
+  return buffer.toString();
 }
+
+/// Normalised phone (9 digits) as "+213 555 123 456" (Figma A3), kept
+/// left-to-right inside Arabic sentences.
+String formatPhoneForDisplay(String normalized) =>
+    '$_lri+213 ${groupPhoneDigits(normalized)}$_pdi';

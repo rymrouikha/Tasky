@@ -19,6 +19,7 @@ export 'package:tasky/core/widgets/app_confirm_dialog.dart';
 export 'package:tasky/core/widgets/app_count_badge.dart';
 export 'package:tasky/core/widgets/app_icon_button.dart';
 export 'package:tasky/core/widgets/app_info_tile.dart';
+export 'package:tasky/core/widgets/app_logo.dart';
 export 'package:tasky/core/widgets/app_portfolio_grid.dart';
 export 'package:tasky/core/widgets/app_rating.dart';
 export 'package:tasky/core/widgets/app_review_card.dart';

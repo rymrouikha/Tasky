@@ -19,6 +19,7 @@ dependencies:
   cupertino_icons: ^1.0.8 # Standard fallback icon set.
   intl: ^0.20.3           # Localized dates, numbers, and DZD currency formatting.
   flutter_bloc: ^9.1.2
+  flutter_svg: ^2.5.1    # Logos in assets/images/branding/ (see AppLogo).
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -34,6 +35,7 @@ flutter:
   # Application images (logo, onboarding & empty-state illustrations).
   assets:
     - assets/images/
+    - assets/images/branding/ # SVG logos, shown with AppLogo.
 
   # Bundled offline fonts (assets/fonts/). Readex Pro covers Latin (French)
   # and Arabic (RTL). There is no Light (300) file; w300 falls back to Regular.

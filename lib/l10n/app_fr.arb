@@ -89,49 +89,29 @@
     "description": "Language name in its own script; same in every locale."
   },
   "authLanguageFrench": "Français",
-  "authPhoneTitle": "Votre numéro de téléphone",
-  "authPhoneSubtitle": "Nous vous enverrons un code à 6 chiffres par SMS.",
+  "authPhoneTitle": "Bienvenue sur Tasky",
+  "authPhoneSubtitle": "Connectez-vous ou créez un compte avec votre numéro de téléphone.",
   "authPhoneLabel": "Numéro de téléphone",
-  "authPhoneHint": "5XX XX XX XX",
+  "authPhoneHint": "5XX XXX XXX",
   "authPhoneInvalid": "Entrez les 9 chiffres après +213.",
-  "authPhonePrivacyTitle": "Votre numéro reste privé",
-  "authPhonePrivacyMessage": "Il n'apparaît jamais sur votre profil. Il est partagé uniquement avec la personne avec qui vous travaillez, une fois la tâche attribuée.",
-  "authPhoneSendCode": "Recevoir le code",
-  "authCodeTitle": "Entrez le code",
-  "authCodeSubtitle": "Nous avons envoyé un code à 6 chiffres au {phone}.",
-  "@authCodeSubtitle": {
-    "description": "A3 subtitle; phone is already formatted, e.g. +213 555 12 34 56.",
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
-  "authCodeFieldLabel": "Code à 6 chiffres",
+  "authCodeTitle": "Vérifiez votre numéro",
+  "authCodeSubtitle": "Saisissez le code à 6 chiffres envoyé au",
+  "authCodeFieldLabel": "Code SMS",
   "authCodeWrong": "Code incorrect. Vérifiez-le et réessayez.",
   "authCodeResend": "Renvoyer le code",
-  "authCodeResendIn": "Renvoyer le code dans {seconds} s",
-  "@authCodeResendIn": {
-    "description": "A3 resend link during the cooldown.",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
+  "authCodeResendIn": "Renvoyer le code dans {time}",
   "authCodeResent": "Un nouveau code a été envoyé.",
   "authCodeChangeNumber": "Changer de numéro",
-  "authCodeSafetyMessage": "Tasky ne vous demandera jamais ce code. Ne le partagez avec personne.",
-  "authCodeVerify": "Vérifier",
-  "authDetailsTitle": "Vos informations",
-  "authDetailsSubtitle": "C'est ce que les autres verront sur votre profil.",
+  "authCodeSafetyMessage": "Tasky ne vous demandera jamais ce code par téléphone.",
+  "authCodeVerify": "Vérifier et continuer",
+  "authDetailsTitle": "Un profil, et c'est parti",
+  "authDetailsSubtitle": "Votre numéro est vérifié. Présentez-vous à la communauté Tasky.",
   "authDetailsNameLabel": "Nom complet",
   "authDetailsNameHint": "ex. Amina Belkacem",
   "authDetailsNameTooShort": "Entrez votre nom (2 caractères minimum).",
   "authDetailsCityLabel": "Ville",
   "authDetailsCityHint": "Choisissez votre ville",
   "authDetailsCityRequired": "Choisissez une ville.",
-  "authDetailsTerms": "J'accepte les conditions d'utilisation et la politique de confidentialité de Tasky.",
   "authDetailsTermsRequired": "Acceptez les conditions pour continuer.",
   "authDetailsCreate": "Créer mon compte",
   "authModeTitle": "Comment allez-vous utiliser Tasky ?",
@@ -145,6 +125,41 @@
   "authSkillsSubtitle": "Nous vous montrerons d'abord les tâches de ces catégories. Vous pourrez les modifier depuis votre profil.",
   "authSkillsContinue": "Continuer",
   "authSkillsSkip": "Passer",
+  "authPhoneHelper": "Un code de vérification vous sera envoyé par SMS.",
+  "authPhoneSafeTitle": "Simple et sécurisé",
+  "authPhoneSafeMessage": "Aucun mot de passe à retenir. Votre numéro reste privé.",
+  "authPhoneNewQuestion": "Nouveau sur Tasky ?",
+  "authPhoneCreateAccount": "Créer un compte",
+  "authPhoneContinue": "Continuer",
+  "@authCodeSubtitle": {
+    "description": "A3; the phone number is shown in bold on the next line."
+  },
+  "@authCodeResendIn": {
+    "description": "A3 countdown; time is mm:ss, e.g. 00:30.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authCodeNetworkHint": "Vérifiez aussi que votre téléphone capte le réseau.",
+  "authCodeSafetyTitle": "Gardez votre code secret",
+  "authDetailsPhotoTitle": "Ajouter une photo",
+  "authDetailsPhotoSubtitle": "Facultatif · À compléter plus tard",
+  "authDetailsTermsBefore": "J'accepte les ",
+  "@authDetailsTermsBefore": {
+    "description": "A4 terms sentence = Before + TermsLink + Between + PrivacyLink + After; the two links are underlined."
+  },
+  "authDetailsTermsLink": "Conditions d'utilisation",
+  "authDetailsTermsBetween": " et la ",
+  "authDetailsPrivacyLink": "Politique de confidentialité",
+  "authDetailsTermsAfter": ".",
+  "authDetailsHaveAccount": "Déjà un compte ?",
+  "authDetailsSignIn": "Se connecter",
+  "authComingSoon": "Bientôt disponible.",
+  "@authComingSoon": {
+    "description": "Shown when a button leads to something not built yet."
+  },
   "commonComingSoon": "Bientôt disponible.",
   "@commonComingSoon": {
     "description": "Shown when a button leads to a screen that is not built yet."

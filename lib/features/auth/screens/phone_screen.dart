@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
@@ -10,10 +8,13 @@ import 'package:tasky/features/auth/screens/code_screen.dart';
 import 'package:tasky/features/auth/widgets/auth_widgets.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
-/// A2 "Phone number": the national part after a fixed +213, then a code is
-/// sent and A3 opens.
+/// A2 "Bienvenue sur Tasky": sign in or create an account with a phone
+/// number (the same flow: A3 decides whether the number is new).
 class PhoneScreen extends StatelessWidget {
   const PhoneScreen({super.key});
+
+  /// Route name, so A4 "Se connecter" can come back here.
+  static const routeName = 'auth/phone';
 
   @override
   Widget build(BuildContext context) {
@@ -33,18 +34,18 @@ class _PhoneView extends StatefulWidget {
 
 class _PhoneViewState extends State<_PhoneView> {
   final _controller = TextEditingController();
+  final _focusNode = FocusNode();
 
   @override
   void dispose() {
     _controller.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
-  /// 9 digits, or 10 when typed with the leading 0.
-  bool get _looksComplete {
-    final digits = _controller.text.replaceAll(RegExp(r'\D'), '');
-    return digits.length == 9 || (digits.length == 10 && digits[0] == '0');
-  }
+  /// The formatter keeps at most 9 digits, so 9 means complete.
+  bool get _looksComplete =>
+      _controller.text.replaceAll(RegExp(r'\D'), '').length == 9;
 
   void _submit() => context.read<PhoneCubit>().submit(_controller.text);
 
@@ -77,49 +78,63 @@ class _PhoneViewState extends State<_PhoneView> {
       listener: _onState,
       builder: (context, state) {
         return Scaffold(
-          appBar: AppBar(backgroundColor: AppColors.background),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppDimensions.screenPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AuthHeader(
-                  title: l10n.authPhoneTitle,
-                  subtitle: l10n.authPhoneSubtitle,
-                ),
-                const SizedBox(height: AppDimensions.spacingXL),
-                AppTextField(
-                  label: l10n.authPhoneLabel,
-                  hint: l10n.authPhoneHint,
-                  controller: _controller,
-                  prefixText: '+213',
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.done,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
-                    LengthLimitingTextInputFormatter(13),
-                  ],
-                  errorText: state.status == PhoneStatus.invalidNumber
-                      ? l10n.authPhoneInvalid
-                      : null,
-                  onChanged: (_) {
-                    context.read<PhoneCubit>().edited();
-                    setState(() {});
-                  },
-                  onSubmitted: (_) => _submit(),
-                ),
-                const SizedBox(height: AppDimensions.spacingL),
-                AppSafetyBanner(
-                  icon: Icons.lock_outline_rounded,
-                  title: l10n.authPhonePrivacyTitle,
-                  message: l10n.authPhonePrivacyMessage,
+          body: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppDimensions.screenPadding),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AuthHeader(
+                          title: l10n.authPhoneTitle,
+                          subtitle: l10n.authPhoneSubtitle,
+                        ),
+                        const SizedBox(height: 72),
+                        AuthFieldLabel(l10n.authPhoneLabel),
+                        AppTextField(
+                          hint: l10n.authPhoneHint,
+                          helperText: l10n.authPhoneHelper,
+                          controller: _controller,
+                          focusNode: _focusNode,
+                          prefixText: '+213',
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.done,
+                          inputFormatters: const [PhoneNumberFormatter()],
+                          errorText: state.status == PhoneStatus.invalidNumber
+                              ? l10n.authPhoneInvalid
+                              : null,
+                          onChanged: (_) {
+                            context.read<PhoneCubit>().edited();
+                            setState(() {});
+                          },
+                          onSubmitted: (_) => _submit(),
+                        ),
+                        const SizedBox(height: AppDimensions.spacingXL),
+                        AppSafetyBanner(
+                          title: l10n.authPhoneSafeTitle,
+                          message: l10n.authPhoneSafeMessage,
+                        ),
+                        const Spacer(),
+                        const SizedBox(height: AppDimensions.spacingXL),
+                        // Same flow for a new number: the field is the way in.
+                        AuthFooterLink(
+                          question: l10n.authPhoneNewQuestion,
+                          linkLabel: l10n.authPhoneCreateAccount,
+                          onTap: _focusNode.requestFocus,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
           bottomNavigationBar: AppBottomActionBar(
             child: AppButton(
-              label: l10n.authPhoneSendCode,
+              label: l10n.authPhoneContinue,
               onPressed: _looksComplete && !state.isSending ? _submit : null,
             ),
           ),
