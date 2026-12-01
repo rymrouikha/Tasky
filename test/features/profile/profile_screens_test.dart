@@ -6,6 +6,7 @@ import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
 import 'package:tasky/features/profile/screens/my_profile_screen.dart';
 import 'package:tasky/features/profile/screens/public_profile_screen.dart';
 import 'package:tasky/features/profile/screens/verification_screen.dart';
+import 'package:tasky/features/tasks/screens/post_task_screen.dart';
 
 /// P1 to P4 on the seed data, signed in as "Yacine Benali" (SeedData.meId):
 /// student badge verified, ID badge rejected (unreadable photo), two reviews
@@ -75,20 +76,25 @@ void main() {
   });
 
   group('P2 public profile', () {
-    testWidgets('actions not wired yet say "coming soon"', (tester) async {
+    testWidgets('report / block are coming soon, Engager opens T3', (
+      tester,
+    ) async {
       await pumpScreen(
         tester,
         const PublicProfileScreen(userId: SeedData.aminaId),
       );
 
-      await tester.tap(find.text('Engager'));
-      await tester.pump();
-      expect(find.text('Bientôt disponible.'), findsOneWidget);
-
       await tester.tap(find.byIcon(Icons.more_vert_rounded));
       await tester.pumpAndSettle();
-      expect(find.text('Signaler'), findsOneWidget);
       expect(find.text('Bloquer'), findsOneWidget);
+      await tester.tap(find.text('Signaler'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bientôt disponible.'), findsOneWidget);
+
+      await tester.tap(find.text('Engager'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PostTaskScreen), findsOneWidget);
+      expect(find.text('Prestataire sélectionné'), findsOneWidget);
     });
 
     testWidgets('wired actions receive the user', (tester) async {

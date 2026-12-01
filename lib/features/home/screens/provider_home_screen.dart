@@ -9,13 +9,14 @@ import 'package:tasky/features/home/widgets/home_widgets.dart';
 import 'package:tasky/features/home/widgets/provider_home_cards.dart';
 import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
 import 'package:tasky/features/profile/screens/verification_screen.dart';
+import 'package:tasky/features/tasks/screens/task_details_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// H2 "Accueil, prestataire": tasks matching my skills, direct requests,
 /// my work in progress and what my profile still misses.
 ///
-/// The screens it opens that are not built yet (H3 browse tasks, T1 task
-/// details, H5 notifications) show "Bientôt disponible."; wire them through
+/// The screens it opens that are not built yet (H3 browse tasks, H5
+/// notifications) show "Bientôt disponible."; wire them through
 /// the callbacks when they exist.
 class ProviderHomeScreen extends StatelessWidget {
   const ProviderHomeScreen({
@@ -53,13 +54,20 @@ class _ProviderHomeView extends StatelessWidget {
 
   final ProviderHomeScreen screen;
 
-  void _openTask(BuildContext context, Task task) {
+  /// T1 by default; reloads when coming back (the task may have changed).
+  Future<void> _openTask(BuildContext context, Task task) async {
     final open = screen.onOpenTask;
-    if (open == null) {
-      showComingSoon(context);
-    } else {
+    if (open != null) {
       open(task);
+      return;
     }
+    final cubit = context.read<ProviderHomeCubit>();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TaskDetailsScreen(taskId: task.id),
+      ),
+    );
+    await cubit.load();
   }
 
   void _browse(BuildContext context) {

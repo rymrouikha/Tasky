@@ -10,13 +10,14 @@ import 'package:tasky/features/home/bloc/client_home_cubit.dart';
 import 'package:tasky/features/home/screens/find_provider_screen.dart';
 import 'package:tasky/features/home/widgets/home_widgets.dart';
 import 'package:tasky/features/profile/screens/public_profile_screen.dart';
+import 'package:tasky/features/tasks/screens/post_task_screen.dart';
+import 'package:tasky/features/tasks/screens/task_details_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// H1 "Accueil, client": post a task, see my active tasks and their
 /// applications, find a provider.
 ///
-/// The screens it opens that are not built yet (T3 post a task, T1 task
-/// details, H5 notifications) show "Bientôt disponible."; wire them through
+/// The screen it opens that is not built yet (H5 notifications) show "Bientôt disponible."; wire them through
 /// the callbacks when they exist.
 class ClientHomeScreen extends StatelessWidget {
   const ClientHomeScreen({
@@ -70,13 +71,28 @@ class _ClientHomeView extends StatelessWidget {
     );
   }
 
-  void _openTask(BuildContext context, Task task) {
+  /// T3 by default; reloads when coming back.
+  Future<void> _postTask(BuildContext context) async {
+    final cubit = context.read<ClientHomeCubit>();
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const PostTaskScreen()));
+    await cubit.load();
+  }
+
+  /// T1 by default; reloads when coming back (the task may have changed).
+  Future<void> _openTask(BuildContext context, Task task) async {
     final open = screen.onOpenTask;
-    if (open == null) {
-      showComingSoon(context);
-    } else {
+    if (open != null) {
       open(task);
+      return;
     }
+    final cubit = context.read<ClientHomeCubit>();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TaskDetailsScreen(taskId: task.id),
+      ),
+    );
+    await cubit.load();
   }
 
   @override
@@ -122,8 +138,7 @@ class _ClientHomeView extends StatelessWidget {
                           actionLabel: l10n.homePostTask,
                           actionIcon: Icons.add_rounded,
                           onAction:
-                              screen.onPostTask ??
-                              () => showComingSoon(context),
+                              screen.onPostTask ?? () => _postTask(context),
                         ),
                         const SizedBox(height: AppDimensions.spacingM),
                         _StatTiles(data: data, onTap: screen.onOpenMyTasks),

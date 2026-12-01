@@ -963,4 +963,429 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get homeNoTasksMessage =>
       'Revenez bientôt ou ajoutez des compétences à votre profil.';
+
+  @override
+  String get taskDetailsTitle => 'Détails de la mission';
+
+  @override
+  String taskDetailsReference(String reference) {
+    return 'Réf. #$reference';
+  }
+
+  @override
+  String get taskDetailsBudget => 'Budget';
+
+  @override
+  String get taskDetailsDeadline => 'Échéance';
+
+  @override
+  String get taskDetailsPlace => 'Lieu';
+
+  @override
+  String get taskDetailsDescription => 'Description';
+
+  @override
+  String get taskDetailsReadMore => 'Lire la suite';
+
+  @override
+  String get taskDetailsReadLess => 'Réduire';
+
+  @override
+  String get taskDetailsClient => 'Client';
+
+  @override
+  String get taskDetailsAssignedProvider => 'Prestataire assigné';
+
+  @override
+  String taskDetailsTasksPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missions publiées',
+      one: '1 mission publiée',
+      zero: 'Aucune mission publiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskDetailsTasksDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tâches réalisées',
+      one: '1 tâche réalisée',
+      zero: 'Aucune tâche réalisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskDetailsStatusWaiting => 'À confirmer';
+
+  @override
+  String get taskDetailsSafetyTitle => 'Conseil de sécurité';
+
+  @override
+  String get taskDetailsSafetyMessage =>
+      'Rencontrez-vous dans un lieu public et prévenez un proche avant de vous déplacer.';
+
+  @override
+  String get taskDetailsCancelReasonTitle => 'Mission annulée';
+
+  @override
+  String taskDetailsViewApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir les candidatures ($count)',
+      zero: 'Voir les candidatures',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskDetailsOpenChat => 'Ouvrir le chat';
+
+  @override
+  String get taskDetailsContact => 'Coordonnées';
+
+  @override
+  String get taskDetailsConfirmDone => 'Confirmer la fin';
+
+  @override
+  String taskDetailsRate(String name) {
+    return 'Noter $name';
+  }
+
+  @override
+  String get taskDetailsReviewed => 'Avis envoyé';
+
+  @override
+  String get taskDetailsHireAgain => 'Engager à nouveau';
+
+  @override
+  String get taskDetailsApply => 'Postuler';
+
+  @override
+  String get taskDetailsApplied => 'Candidature envoyée';
+
+  @override
+  String get taskDetailsAccept => 'Accepter';
+
+  @override
+  String get taskDetailsDecline => 'Refuser';
+
+  @override
+  String get taskDetailsMarkDone => 'Marquer comme terminée';
+
+  @override
+  String get taskDetailsAwaitingConfirmation => 'En attente de confirmation';
+
+  @override
+  String get taskDetailsUnavailable => 'Mission plus disponible';
+
+  @override
+  String get taskDetailsEdit => 'Modifier';
+
+  @override
+  String get taskDetailsClose => 'Fermer la mission';
+
+  @override
+  String get taskDetailsCancel => 'Annuler la mission';
+
+  @override
+  String get taskDetailsReport => 'Signaler';
+
+  @override
+  String get taskDetailsBack => 'Retour';
+
+  @override
+  String get taskDetailsMarkDoneTitle => 'Marquer comme terminée ?';
+
+  @override
+  String get taskDetailsMarkDoneMessage =>
+      'Le client devra confirmer la fin de la mission.';
+
+  @override
+  String get taskDetailsConfirmDoneTitle => 'Confirmer la fin ?';
+
+  @override
+  String taskDetailsConfirmDoneMessage(String name) {
+    return 'Vous confirmez que $name a terminé la mission. Vous pourrez ensuite noter votre échange.';
+  }
+
+  @override
+  String get taskDetailsCloseTitle => 'Fermer la mission ?';
+
+  @override
+  String get taskDetailsCloseMessage =>
+      'Elle ne sera plus visible et les candidats seront informés.';
+
+  @override
+  String get taskDetailsCancelTitle => 'Annuler la mission';
+
+  @override
+  String get taskDetailsCancelMessage =>
+      'L\'autre personne sera informée. Expliquez brièvement pourquoi.';
+
+  @override
+  String get taskDetailsCancelReasonLabel => 'Raison';
+
+  @override
+  String get taskDetailsCancelReasonHint =>
+      'ex. Je ne suis plus disponible à cette date.';
+
+  @override
+  String get taskDetailsDeclineTitle => 'Refuser cette demande ?';
+
+  @override
+  String get taskDetailsDeclineMessage =>
+      'Le client sera informé que vous ne prenez pas cette mission.';
+
+  @override
+  String get taskDetailsMarkedDone => 'Mission marquée comme terminée.';
+
+  @override
+  String get taskDetailsConfirmed => 'Mission terminée. Merci !';
+
+  @override
+  String get taskDetailsCancelled => 'Mission annulée.';
+
+  @override
+  String get taskDetailsClosed => 'Mission fermée.';
+
+  @override
+  String get taskDetailsAccepted =>
+      'Demande acceptée. La mission vous est attribuée.';
+
+  @override
+  String get taskDetailsDeclined => 'Demande refusée.';
+
+  @override
+  String get postTaskTitle => 'Publier une tâche';
+
+  @override
+  String get postTaskEditTitle => 'Modifier la tâche';
+
+  @override
+  String postTaskStepOf(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String postTaskDirectSubtitle(String step) {
+    return 'Demande directe · $step';
+  }
+
+  @override
+  String get postTaskStepDescription => 'Description';
+
+  @override
+  String get postTaskStepDetails => 'Détails';
+
+  @override
+  String get postTaskStepBudget => 'Budget et délai';
+
+  @override
+  String get postTaskSelectedProvider => 'Prestataire sélectionné';
+
+  @override
+  String get postTaskDirectHint =>
+      'Votre demande sera envoyée uniquement à ce prestataire.';
+
+  @override
+  String get postTaskStep1Title => 'De quoi avez-vous besoin ?';
+
+  @override
+  String get postTaskStep1Subtitle =>
+      'Choisissez une catégorie et donnez un titre à votre tâche.';
+
+  @override
+  String get postTaskCategory => 'Catégorie';
+
+  @override
+  String get postTaskCategoryRequired => 'Choisissez une catégorie.';
+
+  @override
+  String get postTaskTaskTitle => 'Titre de la tâche';
+
+  @override
+  String get postTaskTaskTitleHint => 'ex. Cours de maths à Alger';
+
+  @override
+  String get postTaskTaskTitleHelper => 'Un titre court et précis.';
+
+  @override
+  String get postTaskTaskTitleRequired => 'Donnez un titre à votre tâche.';
+
+  @override
+  String get postTaskStep2Title => 'Ajoutez les détails';
+
+  @override
+  String get postTaskDescription => 'Description';
+
+  @override
+  String get postTaskDescriptionHint =>
+      'Décrivez ce que vous attendez et ce qui doit être livré.';
+
+  @override
+  String get postTaskDescriptionRequired => 'Décrivez votre tâche.';
+
+  @override
+  String get postTaskMode => 'Mode de réalisation';
+
+  @override
+  String get postTaskCity => 'Ville';
+
+  @override
+  String get postTaskCityHint => 'Choisissez la ville';
+
+  @override
+  String get postTaskCityRequired =>
+      'Choisissez une ville pour une tâche sur place.';
+
+  @override
+  String get postTaskStep3Title => 'Budget et délai';
+
+  @override
+  String get postTaskBudget => 'Votre budget';
+
+  @override
+  String get postTaskBudgetHint => 'ex. 2000';
+
+  @override
+  String get postTaskBudgetRequired => 'Indiquez un budget.';
+
+  @override
+  String get postTaskDeadline => 'Date limite';
+
+  @override
+  String get postTaskDeadlineHint => 'Choisissez une date';
+
+  @override
+  String postTaskDeadlineHelper(String left) {
+    return '$left · À partir d\'aujourd\'hui';
+  }
+
+  @override
+  String get postTaskDeadlineRequired =>
+      'Choisissez une date à partir d\'aujourd\'hui.';
+
+  @override
+  String get postTaskSummary => 'Récapitulatif';
+
+  @override
+  String get postTaskEditStep => 'Modifier';
+
+  @override
+  String get postTaskContinue => 'Continuer';
+
+  @override
+  String get postTaskPublish => 'Publier la tâche';
+
+  @override
+  String get postTaskSendRequest => 'Envoyer la demande';
+
+  @override
+  String get postTaskSave => 'Enregistrer';
+
+  @override
+  String get postTaskPublished => 'Tâche publiée.';
+
+  @override
+  String get postTaskSent => 'Demande envoyée.';
+
+  @override
+  String get postTaskSaved => 'Tâche modifiée.';
+
+  @override
+  String get postTaskDiscardTitle => 'Abandonner le brouillon ?';
+
+  @override
+  String get postTaskDiscardMessage => 'Ce que vous avez saisi sera perdu.';
+
+  @override
+  String get postTaskDiscardConfirm => 'Abandonner';
+
+  @override
+  String get postTaskDiscardCancel => 'Continuer';
+
+  @override
+  String get rateTitle => 'Noter et donner un avis';
+
+  @override
+  String get rateSubtitle => 'Tâche terminée';
+
+  @override
+  String rateQuestion(String name) {
+    return 'Comment était la tâche avec $name ?';
+  }
+
+  @override
+  String get rateChoose => 'Choisissez une note de 1 à 5';
+
+  @override
+  String rateChosen(int stars, String word) {
+    return '$stars / 5 · $word';
+  }
+
+  @override
+  String rateStarLabel(int stars) {
+    return '$stars sur 5';
+  }
+
+  @override
+  String get rateLabel1 => 'Mauvais';
+
+  @override
+  String get rateLabel2 => 'Moyen';
+
+  @override
+  String get rateLabel3 => 'Bien';
+
+  @override
+  String get rateLabel4 => 'Très bien';
+
+  @override
+  String get rateLabel5 => 'Excellent';
+
+  @override
+  String get rateCommentLabel => 'Votre avis (facultatif)';
+
+  @override
+  String get rateCommentHint => 'Partagez votre expérience…';
+
+  @override
+  String get rateVisibilityRule =>
+      'Votre avis apparaît une fois que vous avez tous les deux donné une note.';
+
+  @override
+  String get rateSend => 'Envoyer mon avis';
+
+  @override
+  String get rateLater => 'Plus tard';
+
+  @override
+  String get rateThanks => 'Merci pour votre avis !';
+
+  @override
+  String rateSaved(int stars, String name) {
+    return 'Votre note de $stars / 5 pour $name a bien été enregistrée.';
+  }
+
+  @override
+  String get rateAlreadySent => 'Vous avez déjà noté cette tâche.';
+
+  @override
+  String rateVisibleLater(String name) {
+    return 'Votre avis apparaîtra quand $name aura aussi donné sa note.';
+  }
+
+  @override
+  String get rateNowVisible =>
+      'Vous avez tous les deux donné une note : vos avis sont maintenant visibles.';
+
+  @override
+  String get rateSeeMyTasks => 'Voir mes tâches';
 }

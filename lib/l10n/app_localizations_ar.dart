@@ -957,4 +957,425 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeNoTasksMessage => 'عد قريبًا أو أضف مهارات إلى ملفك الشخصي.';
+
+  @override
+  String get taskDetailsTitle => 'تفاصيل المهمة';
+
+  @override
+  String taskDetailsReference(String reference) {
+    return 'المرجع #$reference';
+  }
+
+  @override
+  String get taskDetailsBudget => 'الميزانية';
+
+  @override
+  String get taskDetailsDeadline => 'الموعد النهائي';
+
+  @override
+  String get taskDetailsPlace => 'المكان';
+
+  @override
+  String get taskDetailsDescription => 'الوصف';
+
+  @override
+  String get taskDetailsReadMore => 'قراءة المزيد';
+
+  @override
+  String get taskDetailsReadLess => 'عرض أقل';
+
+  @override
+  String get taskDetailsClient => 'العميل';
+
+  @override
+  String get taskDetailsAssignedProvider => 'مقدّم الخدمة المُسند';
+
+  @override
+  String taskDetailsTasksPosted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة منشورة',
+      few: '$count مهام منشورة',
+      two: 'مهمتان منشورتان',
+      one: 'مهمة واحدة منشورة',
+      zero: 'لا توجد مهام منشورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String taskDetailsTasksDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة منجزة',
+      few: '$count مهام منجزة',
+      two: 'مهمتان منجزتان',
+      one: 'مهمة واحدة منجزة',
+      zero: 'لا توجد مهام منجزة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskDetailsStatusWaiting => 'بانتظار التأكيد';
+
+  @override
+  String get taskDetailsSafetyTitle => 'نصيحة أمان';
+
+  @override
+  String get taskDetailsSafetyMessage =>
+      'التقيا في مكان عام وأخبر أحد المقربين قبل التنقل.';
+
+  @override
+  String get taskDetailsCancelReasonTitle => 'تم إلغاء المهمة';
+
+  @override
+  String taskDetailsViewApplications(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض الطلبات ($count)',
+      zero: 'عرض الطلبات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get taskDetailsOpenChat => 'فتح المحادثة';
+
+  @override
+  String get taskDetailsContact => 'معلومات الاتصال';
+
+  @override
+  String get taskDetailsConfirmDone => 'تأكيد الإنجاز';
+
+  @override
+  String taskDetailsRate(String name) {
+    return 'تقييم $name';
+  }
+
+  @override
+  String get taskDetailsReviewed => 'تم إرسال التقييم';
+
+  @override
+  String get taskDetailsHireAgain => 'التوظيف مجددًا';
+
+  @override
+  String get taskDetailsApply => 'التقديم';
+
+  @override
+  String get taskDetailsApplied => 'تم إرسال الطلب';
+
+  @override
+  String get taskDetailsAccept => 'قبول';
+
+  @override
+  String get taskDetailsDecline => 'رفض';
+
+  @override
+  String get taskDetailsMarkDone => 'تحديد كمنجزة';
+
+  @override
+  String get taskDetailsAwaitingConfirmation => 'بانتظار التأكيد';
+
+  @override
+  String get taskDetailsUnavailable => 'المهمة لم تعد متاحة';
+
+  @override
+  String get taskDetailsEdit => 'تعديل';
+
+  @override
+  String get taskDetailsClose => 'إغلاق المهمة';
+
+  @override
+  String get taskDetailsCancel => 'إلغاء المهمة';
+
+  @override
+  String get taskDetailsReport => 'إبلاغ';
+
+  @override
+  String get taskDetailsBack => 'رجوع';
+
+  @override
+  String get taskDetailsMarkDoneTitle => 'تحديد المهمة كمنجزة؟';
+
+  @override
+  String get taskDetailsMarkDoneMessage =>
+      'سيتعين على العميل تأكيد إنجاز المهمة.';
+
+  @override
+  String get taskDetailsConfirmDoneTitle => 'تأكيد الإنجاز؟';
+
+  @override
+  String taskDetailsConfirmDoneMessage(String name) {
+    return 'تؤكد أن $name أنجز المهمة. يمكنك بعدها تقييم التعامل.';
+  }
+
+  @override
+  String get taskDetailsCloseTitle => 'إغلاق المهمة؟';
+
+  @override
+  String get taskDetailsCloseMessage =>
+      'لن تظهر بعد الآن وسيتم إعلام المتقدمين.';
+
+  @override
+  String get taskDetailsCancelTitle => 'إلغاء المهمة';
+
+  @override
+  String get taskDetailsCancelMessage =>
+      'سيتم إعلام الطرف الآخر. اشرح السبب باختصار.';
+
+  @override
+  String get taskDetailsCancelReasonLabel => 'السبب';
+
+  @override
+  String get taskDetailsCancelReasonHint =>
+      'مثال: لم أعد متاحًا في هذا التاريخ.';
+
+  @override
+  String get taskDetailsDeclineTitle => 'رفض هذا الطلب؟';
+
+  @override
+  String get taskDetailsDeclineMessage =>
+      'سيتم إعلام العميل بأنك لن تتولى هذه المهمة.';
+
+  @override
+  String get taskDetailsMarkedDone => 'تم تحديد المهمة كمنجزة.';
+
+  @override
+  String get taskDetailsConfirmed => 'تم إنجاز المهمة. شكرًا!';
+
+  @override
+  String get taskDetailsCancelled => 'تم إلغاء المهمة.';
+
+  @override
+  String get taskDetailsClosed => 'تم إغلاق المهمة.';
+
+  @override
+  String get taskDetailsAccepted => 'تم قبول الطلب، وأُسندت إليك المهمة.';
+
+  @override
+  String get taskDetailsDeclined => 'تم رفض الطلب.';
+
+  @override
+  String get postTaskTitle => 'نشر مهمة';
+
+  @override
+  String get postTaskEditTitle => 'تعديل المهمة';
+
+  @override
+  String postTaskStepOf(int step, int total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String postTaskDirectSubtitle(String step) {
+    return 'طلب مباشر · $step';
+  }
+
+  @override
+  String get postTaskStepDescription => 'الوصف';
+
+  @override
+  String get postTaskStepDetails => 'التفاصيل';
+
+  @override
+  String get postTaskStepBudget => 'الميزانية والمدة';
+
+  @override
+  String get postTaskSelectedProvider => 'مقدّم الخدمة المختار';
+
+  @override
+  String get postTaskDirectHint => 'سيُرسل طلبك إلى مقدّم الخدمة هذا فقط.';
+
+  @override
+  String get postTaskStep1Title => 'ما الذي تحتاجه؟';
+
+  @override
+  String get postTaskStep1Subtitle => 'اختر فئة وأعطِ مهمتك عنوانًا.';
+
+  @override
+  String get postTaskCategory => 'الفئة';
+
+  @override
+  String get postTaskCategoryRequired => 'اختر فئة.';
+
+  @override
+  String get postTaskTaskTitle => 'عنوان المهمة';
+
+  @override
+  String get postTaskTaskTitleHint => 'مثال: دروس رياضيات في الجزائر العاصمة';
+
+  @override
+  String get postTaskTaskTitleHelper => 'عنوان قصير ودقيق.';
+
+  @override
+  String get postTaskTaskTitleRequired => 'أعطِ مهمتك عنوانًا.';
+
+  @override
+  String get postTaskStep2Title => 'أضف التفاصيل';
+
+  @override
+  String get postTaskDescription => 'الوصف';
+
+  @override
+  String get postTaskDescriptionHint => 'صف ما تنتظره وما يجب تسليمه.';
+
+  @override
+  String get postTaskDescriptionRequired => 'صف مهمتك.';
+
+  @override
+  String get postTaskMode => 'طريقة الإنجاز';
+
+  @override
+  String get postTaskCity => 'المدينة';
+
+  @override
+  String get postTaskCityHint => 'اختر المدينة';
+
+  @override
+  String get postTaskCityRequired => 'اختر مدينة للمهمة الحضورية.';
+
+  @override
+  String get postTaskStep3Title => 'الميزانية والمدة';
+
+  @override
+  String get postTaskBudget => 'ميزانيتك';
+
+  @override
+  String get postTaskBudgetHint => 'مثال: 2000';
+
+  @override
+  String get postTaskBudgetRequired => 'حدّد الميزانية.';
+
+  @override
+  String get postTaskDeadline => 'الموعد النهائي';
+
+  @override
+  String get postTaskDeadlineHint => 'اختر تاريخًا';
+
+  @override
+  String postTaskDeadlineHelper(String left) {
+    return '$left · ابتداءً من اليوم';
+  }
+
+  @override
+  String get postTaskDeadlineRequired => 'اختر تاريخًا ابتداءً من اليوم.';
+
+  @override
+  String get postTaskSummary => 'الملخص';
+
+  @override
+  String get postTaskEditStep => 'تعديل';
+
+  @override
+  String get postTaskContinue => 'متابعة';
+
+  @override
+  String get postTaskPublish => 'نشر المهمة';
+
+  @override
+  String get postTaskSendRequest => 'إرسال الطلب';
+
+  @override
+  String get postTaskSave => 'حفظ';
+
+  @override
+  String get postTaskPublished => 'تم نشر المهمة.';
+
+  @override
+  String get postTaskSent => 'تم إرسال الطلب.';
+
+  @override
+  String get postTaskSaved => 'تم تعديل المهمة.';
+
+  @override
+  String get postTaskDiscardTitle => 'التخلي عن المسودة؟';
+
+  @override
+  String get postTaskDiscardMessage => 'ستفقد ما أدخلته.';
+
+  @override
+  String get postTaskDiscardConfirm => 'تخلٍّ';
+
+  @override
+  String get postTaskDiscardCancel => 'متابعة';
+
+  @override
+  String get rateTitle => 'التقييم وإبداء الرأي';
+
+  @override
+  String get rateSubtitle => 'مهمة منجزة';
+
+  @override
+  String rateQuestion(String name) {
+    return 'كيف كانت المهمة مع $name؟';
+  }
+
+  @override
+  String get rateChoose => 'اختر تقييمًا من 1 إلى 5';
+
+  @override
+  String rateChosen(int stars, String word) {
+    return '$stars / 5 · $word';
+  }
+
+  @override
+  String rateStarLabel(int stars) {
+    return '$stars من 5';
+  }
+
+  @override
+  String get rateLabel1 => 'سيئ';
+
+  @override
+  String get rateLabel2 => 'متوسط';
+
+  @override
+  String get rateLabel3 => 'جيد';
+
+  @override
+  String get rateLabel4 => 'جيد جدًا';
+
+  @override
+  String get rateLabel5 => 'ممتاز';
+
+  @override
+  String get rateCommentLabel => 'رأيك (اختياري)';
+
+  @override
+  String get rateCommentHint => 'شارك تجربتك…';
+
+  @override
+  String get rateVisibilityRule => 'يظهر رأيك بعد أن يقيّم كلاكما الآخر.';
+
+  @override
+  String get rateSend => 'إرسال رأيي';
+
+  @override
+  String get rateLater => 'لاحقًا';
+
+  @override
+  String get rateThanks => 'شكرًا على رأيك!';
+
+  @override
+  String rateSaved(int stars, String name) {
+    return 'تم تسجيل تقييمك $stars / 5 لـ $name.';
+  }
+
+  @override
+  String get rateAlreadySent => 'لقد قيّمت هذه المهمة من قبل.';
+
+  @override
+  String rateVisibleLater(String name) {
+    return 'سيظهر رأيك عندما يقيّم $name أيضًا.';
+  }
+
+  @override
+  String get rateNowVisible => 'قيّم كلاكما الآخر: آراؤكما ظاهرة الآن.';
+
+  @override
+  String get rateSeeMyTasks => 'عرض مهامي';
 }

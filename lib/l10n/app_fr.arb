@@ -558,5 +558,247 @@
   },
   "homeBudgetLabel": "Budget proposé",
   "homeNoTasksTitle": "Aucune mission pour le moment",
-  "homeNoTasksMessage": "Revenez bientôt ou ajoutez des compétences à votre profil."
+  "homeNoTasksMessage": "Revenez bientôt ou ajoutez des compétences à votre profil.",
+  "taskDetailsTitle": "Détails de la mission",
+  "@taskDetailsTitle": {
+    "description": "T1 task details."
+  },
+  "taskDetailsReference": "Réf. #{reference}",
+  "@taskDetailsReference": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDetailsBudget": "Budget",
+  "taskDetailsDeadline": "Échéance",
+  "taskDetailsPlace": "Lieu",
+  "taskDetailsDescription": "Description",
+  "taskDetailsReadMore": "Lire la suite",
+  "taskDetailsReadLess": "Réduire",
+  "taskDetailsClient": "Client",
+  "taskDetailsAssignedProvider": "Prestataire assigné",
+  "taskDetailsTasksPosted": "{count, plural, =0{Aucune mission publiée} =1{1 mission publiée} other{{count} missions publiées}}",
+  "@taskDetailsTasksPosted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskDetailsTasksDone": "{count, plural, =0{Aucune tâche réalisée} =1{1 tâche réalisée} other{{count} tâches réalisées}}",
+  "@taskDetailsTasksDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskDetailsStatusWaiting": "À confirmer",
+  "taskDetailsSafetyTitle": "Conseil de sécurité",
+  "taskDetailsSafetyMessage": "Rencontrez-vous dans un lieu public et prévenez un proche avant de vous déplacer.",
+  "taskDetailsCancelReasonTitle": "Mission annulée",
+  "taskDetailsViewApplications": "{count, plural, =0{Voir les candidatures} other{Voir les candidatures ({count})}}",
+  "@taskDetailsViewApplications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskDetailsOpenChat": "Ouvrir le chat",
+  "taskDetailsContact": "Coordonnées",
+  "taskDetailsConfirmDone": "Confirmer la fin",
+  "taskDetailsRate": "Noter {name}",
+  "@taskDetailsRate": {
+    "description": "name = first name of the other person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDetailsReviewed": "Avis envoyé",
+  "taskDetailsHireAgain": "Engager à nouveau",
+  "taskDetailsApply": "Postuler",
+  "taskDetailsApplied": "Candidature envoyée",
+  "taskDetailsAccept": "Accepter",
+  "taskDetailsDecline": "Refuser",
+  "taskDetailsMarkDone": "Marquer comme terminée",
+  "taskDetailsAwaitingConfirmation": "En attente de confirmation",
+  "taskDetailsUnavailable": "Mission plus disponible",
+  "taskDetailsEdit": "Modifier",
+  "taskDetailsClose": "Fermer la mission",
+  "taskDetailsCancel": "Annuler la mission",
+  "taskDetailsReport": "Signaler",
+  "taskDetailsBack": "Retour",
+  "taskDetailsMarkDoneTitle": "Marquer comme terminée ?",
+  "taskDetailsMarkDoneMessage": "Le client devra confirmer la fin de la mission.",
+  "taskDetailsConfirmDoneTitle": "Confirmer la fin ?",
+  "taskDetailsConfirmDoneMessage": "Vous confirmez que {name} a terminé la mission. Vous pourrez ensuite noter votre échange.",
+  "@taskDetailsConfirmDoneMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDetailsCloseTitle": "Fermer la mission ?",
+  "taskDetailsCloseMessage": "Elle ne sera plus visible et les candidats seront informés.",
+  "taskDetailsCancelTitle": "Annuler la mission",
+  "taskDetailsCancelMessage": "L'autre personne sera informée. Expliquez brièvement pourquoi.",
+  "taskDetailsCancelReasonLabel": "Raison",
+  "taskDetailsCancelReasonHint": "ex. Je ne suis plus disponible à cette date.",
+  "taskDetailsDeclineTitle": "Refuser cette demande ?",
+  "taskDetailsDeclineMessage": "Le client sera informé que vous ne prenez pas cette mission.",
+  "taskDetailsMarkedDone": "Mission marquée comme terminée.",
+  "taskDetailsConfirmed": "Mission terminée. Merci !",
+  "taskDetailsCancelled": "Mission annulée.",
+  "taskDetailsClosed": "Mission fermée.",
+  "taskDetailsAccepted": "Demande acceptée. La mission vous est attribuée.",
+  "taskDetailsDeclined": "Demande refusée.",
+  "postTaskTitle": "Publier une tâche",
+  "@postTaskTitle": {
+    "description": "T3 post a task."
+  },
+  "postTaskEditTitle": "Modifier la tâche",
+  "postTaskStepOf": "Étape {step} sur {total}",
+  "@postTaskStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "postTaskDirectSubtitle": "Demande directe · {step}",
+  "@postTaskDirectSubtitle": {
+    "description": "step = postTaskStepOf text.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "postTaskStepDescription": "Description",
+  "postTaskStepDetails": "Détails",
+  "postTaskStepBudget": "Budget et délai",
+  "postTaskSelectedProvider": "Prestataire sélectionné",
+  "postTaskDirectHint": "Votre demande sera envoyée uniquement à ce prestataire.",
+  "postTaskStep1Title": "De quoi avez-vous besoin ?",
+  "postTaskStep1Subtitle": "Choisissez une catégorie et donnez un titre à votre tâche.",
+  "postTaskCategory": "Catégorie",
+  "postTaskCategoryRequired": "Choisissez une catégorie.",
+  "postTaskTaskTitle": "Titre de la tâche",
+  "postTaskTaskTitleHint": "ex. Cours de maths à Alger",
+  "postTaskTaskTitleHelper": "Un titre court et précis.",
+  "postTaskTaskTitleRequired": "Donnez un titre à votre tâche.",
+  "postTaskStep2Title": "Ajoutez les détails",
+  "postTaskDescription": "Description",
+  "postTaskDescriptionHint": "Décrivez ce que vous attendez et ce qui doit être livré.",
+  "postTaskDescriptionRequired": "Décrivez votre tâche.",
+  "postTaskMode": "Mode de réalisation",
+  "postTaskCity": "Ville",
+  "postTaskCityHint": "Choisissez la ville",
+  "postTaskCityRequired": "Choisissez une ville pour une tâche sur place.",
+  "postTaskStep3Title": "Budget et délai",
+  "postTaskBudget": "Votre budget",
+  "postTaskBudgetHint": "ex. 2000",
+  "postTaskBudgetRequired": "Indiquez un budget.",
+  "postTaskDeadline": "Date limite",
+  "postTaskDeadlineHint": "Choisissez une date",
+  "postTaskDeadlineHelper": "{left} · À partir d'aujourd'hui",
+  "@postTaskDeadlineHelper": {
+    "description": "left = AppFormat.daysLeft, e.g. dans 4 jours.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "postTaskDeadlineRequired": "Choisissez une date à partir d'aujourd'hui.",
+  "postTaskSummary": "Récapitulatif",
+  "postTaskEditStep": "Modifier",
+  "postTaskContinue": "Continuer",
+  "postTaskPublish": "Publier la tâche",
+  "postTaskSendRequest": "Envoyer la demande",
+  "postTaskSave": "Enregistrer",
+  "postTaskPublished": "Tâche publiée.",
+  "postTaskSent": "Demande envoyée.",
+  "postTaskSaved": "Tâche modifiée.",
+  "postTaskDiscardTitle": "Abandonner le brouillon ?",
+  "postTaskDiscardMessage": "Ce que vous avez saisi sera perdu.",
+  "postTaskDiscardConfirm": "Abandonner",
+  "postTaskDiscardCancel": "Continuer",
+  "rateTitle": "Noter et donner un avis",
+  "@rateTitle": {
+    "description": "T7 rate and review."
+  },
+  "rateSubtitle": "Tâche terminée",
+  "rateQuestion": "Comment était la tâche avec {name} ?",
+  "@rateQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateChoose": "Choisissez une note de 1 à 5",
+  "rateChosen": "{stars} / 5 · {word}",
+  "@rateChosen": {
+    "description": "word = rateLabel1..5.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "rateStarLabel": "{stars} sur 5",
+  "@rateStarLabel": {
+    "description": "Screen-reader label of one star.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "rateLabel1": "Mauvais",
+  "rateLabel2": "Moyen",
+  "rateLabel3": "Bien",
+  "rateLabel4": "Très bien",
+  "rateLabel5": "Excellent",
+  "rateCommentLabel": "Votre avis (facultatif)",
+  "rateCommentHint": "Partagez votre expérience…",
+  "rateVisibilityRule": "Votre avis apparaît une fois que vous avez tous les deux donné une note.",
+  "rateSend": "Envoyer mon avis",
+  "rateLater": "Plus tard",
+  "rateThanks": "Merci pour votre avis !",
+  "rateSaved": "Votre note de {stars} / 5 pour {name} a bien été enregistrée.",
+  "@rateSaved": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateAlreadySent": "Vous avez déjà noté cette tâche.",
+  "rateVisibleLater": "Votre avis apparaîtra quand {name} aura aussi donné sa note.",
+  "@rateVisibleLater": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateNowVisible": "Vous avez tous les deux donné une note : vos avis sont maintenant visibles.",
+  "rateSeeMyTasks": "Voir mes tâches"
 }
