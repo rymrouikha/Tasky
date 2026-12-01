@@ -34,7 +34,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), phone);
     await tester.pump();
-    await tester.tap(find.text('Recevoir le code'));
+    await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.byType(CodeScreen), findsOneWidget);
 
@@ -125,7 +125,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), '5551234');
     await tester.pump();
-    await tester.tap(find.text('Recevoir le code'));
+    await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.byType(CodeScreen), findsNothing);
   });
@@ -135,7 +135,7 @@ void main() {
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
 
-    expect(find.text('رقم هاتفك'), findsOneWidget);
+    expect(find.text('مرحبًا بك في Tasky'), findsOneWidget);
     final context = tester.element(find.byType(PhoneScreen));
     expect(Directionality.of(context), TextDirection.rtl);
   });
@@ -153,7 +153,11 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Je propose mes compétences'));
-    await tester.tap(find.text('Je propose mes compétences'));
+    // The second tap may land while A6 is already opening.
+    await tester.tap(
+      find.text('Je propose mes compétences'),
+      warnIfMissed: false,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(SkillsScreen), findsOneWidget);
@@ -163,6 +167,44 @@ void main() {
     await tester.tap(find.text('Je propose mes compétences'));
     await tester.pumpAndSettle();
     expect(find.byType(SkillsScreen), findsOneWidget);
+  });
+
+  testWidgets('A2 groups the number and A3 shows it with a countdown', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Français'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), '0770112233');
+    await tester.pump();
+    // Leading 0 dropped (the +213 prefix is shown), grouped 3-3-3.
+    expect(find.text('770 112 233'), findsOneWidget);
+
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('+213 770 112 233'), findsOneWidget);
+    expect(find.text('Renvoyer le code dans 00:30'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 30));
+    expect(find.text('Renvoyer le code'), findsOneWidget);
+
+    // Dispose A3 so its resend countdown timer is cancelled.
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('"Se connecter" on A4 goes back to A2', (tester) async {
+    await pumpApp(tester);
+    await signIn(tester, '0770112233', '123456');
+    expect(find.byType(DetailsScreen), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Se connecter'));
+    await tester.tap(find.text('Se connecter'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PhoneScreen), findsOneWidget);
+    expect(find.byType(CodeScreen), findsNothing);
+    expect(find.byType(DetailsScreen), findsNothing);
   });
 
   testWidgets('client mode skips A6', (tester) async {

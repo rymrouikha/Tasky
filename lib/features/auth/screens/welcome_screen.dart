@@ -26,8 +26,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     await context.read<SettingsCubit>().setLanguage(languageCode);
     if (!mounted) return;
     setState(() => _busy = false);
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const PhoneScreen()));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: PhoneScreen.routeName),
+        builder: (_) => const PhoneScreen(),
+      ),
+    );
   }
 
   @override

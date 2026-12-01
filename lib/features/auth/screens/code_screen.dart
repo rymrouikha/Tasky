@@ -11,8 +11,8 @@ import 'package:tasky/features/auth/widgets/auth_widgets.dart';
 import 'package:tasky/features/auth/widgets/otp_input.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
-/// A3 "One-time code". An existing account goes straight home; a new number
-/// continues to A4.
+/// A3 "Vérifiez votre numéro". An existing account goes straight home; a
+/// new number continues to A4.
 class CodeScreen extends StatelessWidget {
   const CodeScreen({super.key, required this.phone});
 
@@ -46,6 +46,13 @@ class _CodeViewState extends State<_CodeView> {
   }
 
   void _verify() => context.read<CodeCubit>().verify(_controller.text);
+
+  /// 30 -> "00:30".
+  static String _mmss(int seconds) {
+    final m = (seconds ~/ 60).toString().padLeft(2, '0');
+    final s = (seconds % 60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
 
   void _onState(BuildContext context, CodeState state) {
     final l10n = AppLocalizations.of(context);
@@ -89,63 +96,86 @@ class _CodeViewState extends State<_CodeView> {
         builder: (context, state) {
           final wrong = state.status == CodeStatus.wrongCode;
           return Scaffold(
-            appBar: AppBar(backgroundColor: AppColors.background),
-            body: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppDimensions.screenPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AuthHeader(
-                    title: l10n.authCodeTitle,
-                    subtitle: l10n.authCodeSubtitle(
-                      formatPhoneForDisplay(phone),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppDimensions.screenPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AuthHeader(
+                      title: l10n.authCodeTitle,
+                      subtitle: l10n.authCodeSubtitle,
                     ),
-                  ),
-                  const SizedBox(height: AppDimensions.spacingXL),
-                  OtpInput(
-                    controller: _controller,
-                    hasError: wrong,
-                    enabled: !state.isVerifying,
-                    semanticLabel: l10n.authCodeFieldLabel,
-                    onChanged: (_) {
-                      context.read<CodeCubit>().edited();
-                      setState(() {});
-                    },
-                    onCompleted: (_) => _verify(),
-                  ),
-                  if (wrong) ...[
                     const SizedBox(height: AppDimensions.spacingS),
                     Text(
-                      l10n.authCodeWrong,
-                      style: AppTextStyles.captionM.copyWith(
-                        color: AppColors.primary700,
+                      formatPhoneForDisplay(phone),
+                      style: AppTextStyles.body.copyWith(
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ],
-                  const SizedBox(height: AppDimensions.spacingL),
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    spacing: AppDimensions.spacingM,
-                    runSpacing: AppDimensions.spacingS,
-                    children: [
-                      AppTextButton(
-                        label: state.resendIn > 0
-                            ? l10n.authCodeResendIn(state.resendIn)
-                            : l10n.authCodeResend,
-                        onPressed: state.canResend
-                            ? context.read<CodeCubit>().resend
-                            : null,
-                      ),
-                      AppTextButton(
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: AppTextButton(
                         label: l10n.authCodeChangeNumber,
-                        color: AppColors.ink600,
+                        underline: true,
+                        color: AppColors.ink,
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),
+                    ),
+                    const SizedBox(height: 56),
+                    AuthFieldLabel(l10n.authCodeFieldLabel),
+                    OtpInput(
+                      controller: _controller,
+                      hasError: wrong,
+                      enabled: !state.isVerifying,
+                      semanticLabel: l10n.authCodeFieldLabel,
+                      onChanged: (_) {
+                        context.read<CodeCubit>().edited();
+                        setState(() {});
+                      },
+                      onCompleted: (_) => _verify(),
+                    ),
+                    if (wrong) ...[
+                      const SizedBox(height: AppDimensions.spacingS),
+                      Text(
+                        l10n.authCodeWrong,
+                        style: AppTextStyles.captionM.copyWith(
+                          color: AppColors.primary700,
+                        ),
+                      ),
                     ],
-                  ),
-                  const SizedBox(height: AppDimensions.spacingL),
-                  AppSafetyBanner(message: l10n.authCodeSafetyMessage),
-                ],
+                    const SizedBox(height: 56),
+                    if (state.resendIn > 0)
+                      Text(
+                        l10n.authCodeResendIn(_mmss(state.resendIn)),
+                        style: AppTextStyles.bodyM.copyWith(
+                          color: AppColors.ink600,
+                        ),
+                      )
+                    else
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: AppTextButton(
+                          label: l10n.authCodeResend,
+                          onPressed: state.canResend
+                              ? context.read<CodeCubit>().resend
+                              : null,
+                        ),
+                      ),
+                    const SizedBox(height: AppDimensions.spacingXS),
+                    Text(
+                      l10n.authCodeNetworkHint,
+                      style: AppTextStyles.captionM.copyWith(
+                        color: AppColors.ink600,
+                      ),
+                    ),
+                    const SizedBox(height: AppDimensions.spacingM),
+                    AppSafetyBanner(
+                      title: l10n.authCodeSafetyTitle,
+                      message: l10n.authCodeSafetyMessage,
+                    ),
+                  ],
+                ),
               ),
             ),
             bottomNavigationBar: AppBottomActionBar(
