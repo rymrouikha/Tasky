@@ -5,6 +5,7 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/profile/bloc/profile_cubit.dart';
 import 'package:tasky/features/profile/widgets/profile_body.dart';
+import 'package:tasky/features/tasks/screens/post_task_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// What the ⋮ menu of P2 offers.
@@ -17,13 +18,13 @@ enum _MenuAction { report, block }
 /// ```dart
 /// PublicProfileScreen(
 ///   userId: id,
-///   onHire: (user) => Navigator.push(..., PostTaskScreen(hire: user)),  // T3
 ///   onReport: (user) => showReportSheet(context, ...),                    // S1
 ///   onBlock: (user) => showBlockDialog(context, ...),                     // S2
 /// )
 /// ```
 ///
-/// While one is null, tapping it shows a "coming soon" message.
+/// Hire opens T3 as a direct request unless [onHire] is given. While
+/// [onReport] or [onBlock] is null, tapping it shows a "coming soon" message.
 class PublicProfileScreen extends StatelessWidget {
   const PublicProfileScreen({
     super.key,
@@ -133,7 +134,13 @@ class _PublicProfileView extends StatelessWidget {
               ? AppBottomActionBar(
                   child: AppButton(
                     label: l10n.profileHire,
-                    onPressed: () => _run(context, onHire, user),
+                    onPressed: () => onHire == null
+                        ? Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => PostTaskScreen(hire: user),
+                            ),
+                          )
+                        : onHire!(user),
                   ),
                 )
               : null,

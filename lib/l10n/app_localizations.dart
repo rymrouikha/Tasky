@@ -1675,6 +1675,732 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Revenez bientôt ou ajoutez des compétences à votre profil.'**
   String get homeNoTasksMessage;
+
+  /// T1 task details.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de la mission'**
+  String get taskDetailsTitle;
+
+  /// No description provided for @taskDetailsReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réf. #{reference}'**
+  String taskDetailsReference(String reference);
+
+  /// No description provided for @taskDetailsBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get taskDetailsBudget;
+
+  /// No description provided for @taskDetailsDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance'**
+  String get taskDetailsDeadline;
+
+  /// No description provided for @taskDetailsPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu'**
+  String get taskDetailsPlace;
+
+  /// No description provided for @taskDetailsDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get taskDetailsDescription;
+
+  /// No description provided for @taskDetailsReadMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la suite'**
+  String get taskDetailsReadMore;
+
+  /// No description provided for @taskDetailsReadLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduire'**
+  String get taskDetailsReadLess;
+
+  /// No description provided for @taskDetailsClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get taskDetailsClient;
+
+  /// No description provided for @taskDetailsAssignedProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prestataire assigné'**
+  String get taskDetailsAssignedProvider;
+
+  /// No description provided for @taskDetailsTasksPosted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune mission publiée} =1{1 mission publiée} other{{count} missions publiées}}'**
+  String taskDetailsTasksPosted(int count);
+
+  /// No description provided for @taskDetailsTasksDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune tâche réalisée} =1{1 tâche réalisée} other{{count} tâches réalisées}}'**
+  String taskDetailsTasksDone(int count);
+
+  /// No description provided for @taskDetailsStatusWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'À confirmer'**
+  String get taskDetailsStatusWaiting;
+
+  /// No description provided for @taskDetailsSafetyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseil de sécurité'**
+  String get taskDetailsSafetyTitle;
+
+  /// No description provided for @taskDetailsSafetyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rencontrez-vous dans un lieu public et prévenez un proche avant de vous déplacer.'**
+  String get taskDetailsSafetyMessage;
+
+  /// No description provided for @taskDetailsCancelReasonTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission annulée'**
+  String get taskDetailsCancelReasonTitle;
+
+  /// No description provided for @taskDetailsViewApplications.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Voir les candidatures} other{Voir les candidatures ({count})}}'**
+  String taskDetailsViewApplications(int count);
+
+  /// No description provided for @taskDetailsOpenChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le chat'**
+  String get taskDetailsOpenChat;
+
+  /// No description provided for @taskDetailsContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coordonnées'**
+  String get taskDetailsContact;
+
+  /// No description provided for @taskDetailsConfirmDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer la fin'**
+  String get taskDetailsConfirmDone;
+
+  /// name = first name of the other person.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter {name}'**
+  String taskDetailsRate(String name);
+
+  /// No description provided for @taskDetailsReviewed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis envoyé'**
+  String get taskDetailsReviewed;
+
+  /// No description provided for @taskDetailsHireAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engager à nouveau'**
+  String get taskDetailsHireAgain;
+
+  /// No description provided for @taskDetailsApply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postuler'**
+  String get taskDetailsApply;
+
+  /// No description provided for @taskDetailsApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature envoyée'**
+  String get taskDetailsApplied;
+
+  /// No description provided for @taskDetailsAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get taskDetailsAccept;
+
+  /// No description provided for @taskDetailsDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get taskDetailsDecline;
+
+  /// No description provided for @taskDetailsMarkDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme terminée'**
+  String get taskDetailsMarkDone;
+
+  /// No description provided for @taskDetailsAwaitingConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de confirmation'**
+  String get taskDetailsAwaitingConfirmation;
+
+  /// No description provided for @taskDetailsUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission plus disponible'**
+  String get taskDetailsUnavailable;
+
+  /// No description provided for @taskDetailsEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get taskDetailsEdit;
+
+  /// No description provided for @taskDetailsClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la mission'**
+  String get taskDetailsClose;
+
+  /// No description provided for @taskDetailsCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la mission'**
+  String get taskDetailsCancel;
+
+  /// No description provided for @taskDetailsReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get taskDetailsReport;
+
+  /// No description provided for @taskDetailsBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get taskDetailsBack;
+
+  /// No description provided for @taskDetailsMarkDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme terminée ?'**
+  String get taskDetailsMarkDoneTitle;
+
+  /// No description provided for @taskDetailsMarkDoneMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client devra confirmer la fin de la mission.'**
+  String get taskDetailsMarkDoneMessage;
+
+  /// No description provided for @taskDetailsConfirmDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer la fin ?'**
+  String get taskDetailsConfirmDoneTitle;
+
+  /// No description provided for @taskDetailsConfirmDoneMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous confirmez que {name} a terminé la mission. Vous pourrez ensuite noter votre échange.'**
+  String taskDetailsConfirmDoneMessage(String name);
+
+  /// No description provided for @taskDetailsCloseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la mission ?'**
+  String get taskDetailsCloseTitle;
+
+  /// No description provided for @taskDetailsCloseMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle ne sera plus visible et les candidats seront informés.'**
+  String get taskDetailsCloseMessage;
+
+  /// No description provided for @taskDetailsCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la mission'**
+  String get taskDetailsCancelTitle;
+
+  /// No description provided for @taskDetailsCancelMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'autre personne sera informée. Expliquez brièvement pourquoi.'**
+  String get taskDetailsCancelMessage;
+
+  /// No description provided for @taskDetailsCancelReasonLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raison'**
+  String get taskDetailsCancelReasonLabel;
+
+  /// No description provided for @taskDetailsCancelReasonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'ex. Je ne suis plus disponible à cette date.'**
+  String get taskDetailsCancelReasonHint;
+
+  /// No description provided for @taskDetailsDeclineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser cette demande ?'**
+  String get taskDetailsDeclineTitle;
+
+  /// No description provided for @taskDetailsDeclineMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client sera informé que vous ne prenez pas cette mission.'**
+  String get taskDetailsDeclineMessage;
+
+  /// No description provided for @taskDetailsMarkedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission marquée comme terminée.'**
+  String get taskDetailsMarkedDone;
+
+  /// No description provided for @taskDetailsConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission terminée. Merci !'**
+  String get taskDetailsConfirmed;
+
+  /// No description provided for @taskDetailsCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission annulée.'**
+  String get taskDetailsCancelled;
+
+  /// No description provided for @taskDetailsClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mission fermée.'**
+  String get taskDetailsClosed;
+
+  /// No description provided for @taskDetailsAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande acceptée. La mission vous est attribuée.'**
+  String get taskDetailsAccepted;
+
+  /// No description provided for @taskDetailsDeclined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande refusée.'**
+  String get taskDetailsDeclined;
+
+  /// T3 post a task.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier une tâche'**
+  String get postTaskTitle;
+
+  /// No description provided for @postTaskEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la tâche'**
+  String get postTaskEditTitle;
+
+  /// No description provided for @postTaskStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {step} sur {total}'**
+  String postTaskStepOf(int step, int total);
+
+  /// step = postTaskStepOf text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande directe · {step}'**
+  String postTaskDirectSubtitle(String step);
+
+  /// No description provided for @postTaskStepDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get postTaskStepDescription;
+
+  /// No description provided for @postTaskStepDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails'**
+  String get postTaskStepDetails;
+
+  /// No description provided for @postTaskStepBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget et délai'**
+  String get postTaskStepBudget;
+
+  /// No description provided for @postTaskSelectedProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prestataire sélectionné'**
+  String get postTaskSelectedProvider;
+
+  /// No description provided for @postTaskDirectHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre demande sera envoyée uniquement à ce prestataire.'**
+  String get postTaskDirectHint;
+
+  /// No description provided for @postTaskStep1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'De quoi avez-vous besoin ?'**
+  String get postTaskStep1Title;
+
+  /// No description provided for @postTaskStep1Subtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une catégorie et donnez un titre à votre tâche.'**
+  String get postTaskStep1Subtitle;
+
+  /// No description provided for @postTaskCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get postTaskCategory;
+
+  /// No description provided for @postTaskCategoryRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une catégorie.'**
+  String get postTaskCategoryRequired;
+
+  /// No description provided for @postTaskTaskTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre de la tâche'**
+  String get postTaskTaskTitle;
+
+  /// No description provided for @postTaskTaskTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'ex. Cours de maths à Alger'**
+  String get postTaskTaskTitleHint;
+
+  /// No description provided for @postTaskTaskTitleHelper.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un titre court et précis.'**
+  String get postTaskTaskTitleHelper;
+
+  /// No description provided for @postTaskTaskTitleRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un titre à votre tâche.'**
+  String get postTaskTaskTitleRequired;
+
+  /// No description provided for @postTaskStep2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez les détails'**
+  String get postTaskStep2Title;
+
+  /// No description provided for @postTaskDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get postTaskDescription;
+
+  /// No description provided for @postTaskDescriptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez ce que vous attendez et ce qui doit être livré.'**
+  String get postTaskDescriptionHint;
+
+  /// No description provided for @postTaskDescriptionRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre tâche.'**
+  String get postTaskDescriptionRequired;
+
+  /// No description provided for @postTaskMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de réalisation'**
+  String get postTaskMode;
+
+  /// No description provided for @postTaskCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get postTaskCity;
+
+  /// No description provided for @postTaskCityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la ville'**
+  String get postTaskCityHint;
+
+  /// No description provided for @postTaskCityRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une ville pour une tâche sur place.'**
+  String get postTaskCityRequired;
+
+  /// No description provided for @postTaskStep3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget et délai'**
+  String get postTaskStep3Title;
+
+  /// No description provided for @postTaskBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre budget'**
+  String get postTaskBudget;
+
+  /// No description provided for @postTaskBudgetHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'ex. 2000'**
+  String get postTaskBudgetHint;
+
+  /// No description provided for @postTaskBudgetRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez un budget.'**
+  String get postTaskBudgetRequired;
+
+  /// No description provided for @postTaskDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date limite'**
+  String get postTaskDeadline;
+
+  /// No description provided for @postTaskDeadlineHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une date'**
+  String get postTaskDeadlineHint;
+
+  /// left = AppFormat.daysLeft, e.g. dans 4 jours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{left} · À partir d\'aujourd\'hui'**
+  String postTaskDeadlineHelper(String left);
+
+  /// No description provided for @postTaskDeadlineRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une date à partir d\'aujourd\'hui.'**
+  String get postTaskDeadlineRequired;
+
+  /// No description provided for @postTaskSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif'**
+  String get postTaskSummary;
+
+  /// No description provided for @postTaskEditStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get postTaskEditStep;
+
+  /// No description provided for @postTaskContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get postTaskContinue;
+
+  /// No description provided for @postTaskPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier la tâche'**
+  String get postTaskPublish;
+
+  /// No description provided for @postTaskSendRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la demande'**
+  String get postTaskSendRequest;
+
+  /// No description provided for @postTaskSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get postTaskSave;
+
+  /// No description provided for @postTaskPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche publiée.'**
+  String get postTaskPublished;
+
+  /// No description provided for @postTaskSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée.'**
+  String get postTaskSent;
+
+  /// No description provided for @postTaskSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche modifiée.'**
+  String get postTaskSaved;
+
+  /// No description provided for @postTaskDiscardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner le brouillon ?'**
+  String get postTaskDiscardTitle;
+
+  /// No description provided for @postTaskDiscardMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous avez saisi sera perdu.'**
+  String get postTaskDiscardMessage;
+
+  /// No description provided for @postTaskDiscardConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get postTaskDiscardConfirm;
+
+  /// No description provided for @postTaskDiscardCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get postTaskDiscardCancel;
+
+  /// T7 rate and review.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter et donner un avis'**
+  String get rateTitle;
+
+  /// No description provided for @rateSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tâche terminée'**
+  String get rateSubtitle;
+
+  /// No description provided for @rateQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment était la tâche avec {name} ?'**
+  String rateQuestion(String name);
+
+  /// No description provided for @rateChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une note de 1 à 5'**
+  String get rateChoose;
+
+  /// word = rateLabel1..5.
+  ///
+  /// In fr, this message translates to:
+  /// **'{stars} / 5 · {word}'**
+  String rateChosen(int stars, String word);
+
+  /// Screen-reader label of one star.
+  ///
+  /// In fr, this message translates to:
+  /// **'{stars} sur 5'**
+  String rateStarLabel(int stars);
+
+  /// No description provided for @rateLabel1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mauvais'**
+  String get rateLabel1;
+
+  /// No description provided for @rateLabel2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get rateLabel2;
+
+  /// No description provided for @rateLabel3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bien'**
+  String get rateLabel3;
+
+  /// No description provided for @rateLabel4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très bien'**
+  String get rateLabel4;
+
+  /// No description provided for @rateLabel5.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excellent'**
+  String get rateLabel5;
+
+  /// No description provided for @rateCommentLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre avis (facultatif)'**
+  String get rateCommentLabel;
+
+  /// No description provided for @rateCommentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagez votre expérience…'**
+  String get rateCommentHint;
+
+  /// No description provided for @rateVisibilityRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre avis apparaît une fois que vous avez tous les deux donné une note.'**
+  String get rateVisibilityRule;
+
+  /// No description provided for @rateSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer mon avis'**
+  String get rateSend;
+
+  /// No description provided for @rateLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get rateLater;
+
+  /// No description provided for @rateThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci pour votre avis !'**
+  String get rateThanks;
+
+  /// No description provided for @rateSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre note de {stars} / 5 pour {name} a bien été enregistrée.'**
+  String rateSaved(int stars, String name);
+
+  /// No description provided for @rateAlreadySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà noté cette tâche.'**
+  String get rateAlreadySent;
+
+  /// No description provided for @rateVisibleLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre avis apparaîtra quand {name} aura aussi donné sa note.'**
+  String rateVisibleLater(String name);
+
+  /// No description provided for @rateNowVisible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez tous les deux donné une note : vos avis sont maintenant visibles.'**
+  String get rateNowVisible;
+
+  /// No description provided for @rateSeeMyTasks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes tâches'**
+  String get rateSeeMyTasks;
 }
 
 class _AppLocalizationsDelegate
