@@ -251,9 +251,14 @@ class ProviderCard extends StatelessWidget {
                   color: AppColors.ink600,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  tasksDone!,
-                  style: AppTextStyles.bodyM.copyWith(color: AppColors.ink600),
+                // Flexible: long labels (Arabic, large fonts) wrap.
+                Flexible(
+                  child: Text(
+                    tasksDone!,
+                    style: AppTextStyles.bodyM.copyWith(
+                      color: AppColors.ink600,
+                    ),
+                  ),
                 ),
               ],
             ),
