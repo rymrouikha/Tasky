@@ -12,6 +12,18 @@ screens can pull strings from `AppLocalizations`. Layouts use directional
 padding and flip correctly in Arabic (RTL). Colours, text styles and sizes come
 from `lib/core/theme/`.
 
+## Logo
+
+The SVG logos live in `assets/images/branding/` and are drawn with `flutter_svg`.
+Give a height; the width follows the logo. Pick the variant by background:
+
+```dart
+const AppLogo(height: 48);                                       // light backgrounds (A1, home header)
+const AppLogo(variant: AppLogoVariant.white, height: 120);       // orange background (splash)
+const AppLogo(variant: AppLogoVariant.wordmarkWhite, height: 32);// "tasky" only, white
+const AppLogo(variant: AppLogoVariant.icon, height: 40);         // square app icon
+```
+
 ## Buttons
 
 ```dart

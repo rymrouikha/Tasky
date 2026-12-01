@@ -47,17 +47,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-              Text(
-                l10n.appTitle,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.title.copyWith(
-                  fontSize: 44,
-                  height: 1.1,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
-                ),
-              ),
-              const SizedBox(height: AppDimensions.spacingM),
+              const Center(child: AppLogo(height: 72)),
+              const SizedBox(height: AppDimensions.spacingL),
               Text(
                 l10n.authWelcomeSubtitle,
                 textAlign: TextAlign.center,
