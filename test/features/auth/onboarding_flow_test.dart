@@ -153,7 +153,11 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Je propose mes compétences'));
-    await tester.tap(find.text('Je propose mes compétences'));
+    // The second tap may land while A6 is already opening.
+    await tester.tap(
+      find.text('Je propose mes compétences'),
+      warnIfMissed: false,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(SkillsScreen), findsOneWidget);

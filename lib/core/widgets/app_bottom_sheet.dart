@@ -74,6 +74,45 @@ class AppBottomSheet {
       ),
     );
   }
+
+  /// Single-choice list (city, language): returns the picked option, or null
+  /// when the sheet is dismissed. [selected] gets a check mark.
+  ///
+  /// ```dart
+  /// final city = await AppBottomSheet.pickOne<String>(
+  ///   context,
+  ///   title: l10n.authDetailsCityLabel,
+  ///   options: kLaunchCities,
+  ///   labelOf: (c) => c,
+  ///   selected: current,
+  ///   icon: Icons.location_on_outlined,
+  /// );
+  /// ```
+  static Future<T?> pickOne<T>(
+    BuildContext context, {
+    required String title,
+    required List<T> options,
+    required String Function(T option) labelOf,
+    T? selected,
+    IconData? icon,
+  }) {
+    return show<T>(
+      context,
+      title: title,
+      builder: (sheetContext) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final option in options)
+            AppSheetOption(
+              label: labelOf(option),
+              icon: icon,
+              selected: option == selected,
+              onTap: () => Navigator.of(sheetContext).pop(option),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// One choice row in a sheet: label, and a check when [selected]

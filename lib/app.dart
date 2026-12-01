@@ -21,10 +21,13 @@ class TaskyApp extends StatelessWidget {
   /// the settings applies, or the system locale before one is chosen.
   /// [repositories] replaces the default in-memory data, already signed in
   /// (pass `AppRepositories.inMemory()` to start at the welcome screen).
-  const TaskyApp({super.key, this.locale, this.repositories});
+  /// [home] replaces [AppStartScreen] as the first screen (dev launchers in
+  /// `lib/dev/`, widget tests).
+  const TaskyApp({super.key, this.locale, this.repositories, this.home});
 
   final Locale? locale;
   final AppRepositories? repositories;
+  final Widget? home;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +44,7 @@ class TaskyApp extends StatelessWidget {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
-          home: const AppStartScreen(),
+          home: home ?? const AppStartScreen(),
         ),
       ),
     );

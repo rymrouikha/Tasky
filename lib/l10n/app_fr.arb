@@ -144,5 +144,184 @@
   "authSkillsTitle": "Choisissez vos compétences",
   "authSkillsSubtitle": "Nous vous montrerons d'abord les tâches de ces catégories. Vous pourrez les modifier depuis votre profil.",
   "authSkillsContinue": "Continuer",
-  "authSkillsSkip": "Passer"
+  "authSkillsSkip": "Passer",
+  "commonComingSoon": "Bientôt disponible.",
+  "@commonComingSoon": {
+    "description": "Shown when a button leads to a screen that is not built yet."
+  },
+  "profileMyTitle": "Mon profil",
+  "profilePublicTitle": "Profil",
+  "profileSettingsTooltip": "Paramètres",
+  "profileMoreTooltip": "Plus d'options",
+  "profileDeletedAccount": "Compte supprimé",
+  "profileEditButton": "Modifier le profil",
+  "profileGetVerified": "Faire vérifier mon profil",
+  "profileGetVerifiedInReview": "Une demande est en cours de vérification.",
+  "profileStatRating": "Note",
+  "profileStatTasks": "Tâches réalisées",
+  "profileStatReviews": "Avis",
+  "profileNoRating": "Nouveau",
+  "profileSkillsTitle": "Compétences",
+  "profileNoSkills": "Aucune compétence pour le moment.",
+  "profilePortfolioTitle": "Portfolio",
+  "profileReviewsTitle": "Avis",
+  "profileRoleProvider": "En tant que prestataire",
+  "profileRoleClient": "En tant que client",
+  "profileReviewsCount": "{count, plural, =1{(1 avis)} other{({count} avis)}}",
+  "@profileReviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileNoReviewsAsProvider": "Pas encore d'avis en tant que prestataire.",
+  "profileNoReviewsAsClient": "Pas encore d'avis en tant que client.",
+  "profileHire": "Engager",
+  "@profileHire": {
+    "description": "P2 main button."
+  },
+  "profileReport": "Signaler",
+  "profileBlock": "Bloquer",
+  "profileEditTitle": "Modifier le profil",
+  "profileEditNameLabel": "Nom complet",
+  "profileEditNameError": "Entrez votre nom (2 caractères minimum).",
+  "profileEditCityLabel": "Ville",
+  "profileEditBioLabel": "Bio",
+  "profileEditBioHint": "Présentez-vous en quelques mots.",
+  "profileEditTelegramLabel": "Telegram (facultatif)",
+  "profileEditTelegramHint": "nom_utilisateur",
+  "profileEditTelegramHelper": "Partagé seulement après l'attribution d'une tâche.",
+  "profileEditTelegramError": "5 à 32 lettres, chiffres ou « _ ».",
+  "profileEditSkillsTitle": "Compétences",
+  "profileEditSkillsSubtitle": "Les catégories dans lesquelles vous proposez votre aide.",
+  "profileEditTagsTitle": "Mots-clés",
+  "profileEditTagsSubtitle": "Jusqu'à {max} mots-clés, par exemple Canva ou Excel.",
+  "@profileEditTagsSubtitle": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profileEditTagHint": "Ajouter un mot-clé",
+  "profileEditTagAdd": "Ajouter",
+  "profileEditRemove": "Retirer",
+  "profileEditPortfolioSubtitle": "Jusqu'à {max} réalisations.",
+  "@profileEditPortfolioSubtitle": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profileEditPortfolioAdd": "Ajouter",
+  "profileEditPortfolioAddTitle": "Nouvelle réalisation",
+  "profileEditPortfolioItemLabel": "Titre",
+  "profileEditPortfolioItemHint": "ex. Affiche pour le club photo",
+  "profileEditSave": "Enregistrer",
+  "profileEditSaved": "Profil enregistré.",
+  "profileEditDiscardTitle": "Quitter sans enregistrer ?",
+  "profileEditDiscardMessage": "Vos modifications seront perdues.",
+  "profileEditDiscardConfirm": "Quitter",
+  "profileEditDiscardCancel": "Continuer",
+  "profileVerifyTitle": "Vérification du profil",
+  "profileVerifyIntro": "Faites vérifier votre statut étudiant ou votre identité pour rassurer les autres utilisateurs.",
+  "profileVerifyStudentTitle": "Badge étudiant",
+  "profileVerifyStudentDescription": "Confirmez que vous êtes étudiant pour afficher le badge étudiant sur votre profil.",
+  "profileVerifyIdTitle": "Badge identité",
+  "profileVerifyIdDescription": "Confirmez votre identité pour renforcer la confiance sur votre profil.",
+  "profileVerificationNotVerified": "Non vérifié",
+  "profileVerificationInReview": "En cours",
+  "profileVerificationVerified": "Vérifié",
+  "profileVerificationRejected": "Refusé",
+  "profileVerifyVerifiedMessage": "Ce badge apparaît sur votre profil.",
+  "profileVerifyInReviewMessage": "Nous vérifions votre demande. Vous recevrez une notification.",
+  "profileVerifyRejectedMessage": "Demande refusée : {reason} Vous pouvez réessayer.",
+  "@profileVerifyRejectedMessage": {
+    "description": "reason is one of the profileRejection* sentences.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRejectionUnreadablePhoto": "la photo était illisible.",
+  "profileRejectionNameMismatch": "le nom ne correspond pas à votre profil.",
+  "profileRejectionExpiredDocument": "le document a expiré.",
+  "profileRejectionOther": "le document n'a pas pu être vérifié.",
+  "profileVerifyMethodEmail": "E-mail universitaire",
+  "profileVerifyMethodCard": "Carte étudiant",
+  "profileVerifyEmailLabel": "E-mail universitaire",
+  "profileVerifyEmailHint": "prenom.nom@univ.dz",
+  "profileVerifyEmailError": "Entrez une adresse e-mail valide.",
+  "profileVerifySendEmail": "Envoyer le lien de vérification",
+  "profileVerifySent": "Demande envoyée.",
+  "profileVerifyPrivacyTitle": "Vos documents ne sont pas conservés",
+  "profileVerifyPrivacyMessage": "Les photos sont supprimées après la vérification. Seul le badge est gardé.",
+  "profileAboutTitle": "À propos",
+  "profileCityCountry": "{city}, Algérie",
+  "@profileCityCountry": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePortfolioCount": "{count} / {max}",
+  "@profilePortfolioCount": {
+    "description": "Portfolio header counter, e.g. 2 / 6.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profileRatingOutOf5": "{value} / 5",
+  "@profileRatingOutOf5": {
+    "description": "value is already formatted, e.g. 4,95.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "profileReviewsSummary": "{count, plural, =1{1 avis · {rating} / 5} other{{count} avis · {rating} / 5}}",
+  "@profileReviewsSummary": {
+    "description": "Reviews summary line, e.g. 48 avis · 4,95 / 5.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSeeAllReviews": "Voir les {count} avis",
+  "@profileSeeAllReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileReviewQuote": "« {comment} »",
+  "@profileReviewQuote": {
+    "description": "A review comment between quotation marks.",
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "profileVerifyCardTitle": "Faites vérifier votre profil",
+  "profileVerifyCardMessage": "Obtenez les badges Étudiant et ID pour renforcer la confiance dans votre profil.",
+  "profileVerifyHeading": "Renforcez la confiance sur Tasky",
+  "profileVerifyOneMethod": "Une seule méthode suffit.",
+  "profileVerifyIdDocument": "Un document d'identité",
+  "profileVerifyChoosePhoto": "Choisir une photo"
 }
