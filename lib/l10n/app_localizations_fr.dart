@@ -1388,4 +1388,60 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rateSeeMyTasks => 'Voir mes tâches';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get settingsPreferences => 'Préférences';
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get settingsReminders => 'Rappels d\'échéance';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Une notification la veille de chaque échéance.';
+
+  @override
+  String get settingsAccount => 'Compte';
+
+  @override
+  String get settingsBadges => 'Badges de vérification';
+
+  @override
+  String get settingsBlockedUsers => 'Utilisateurs bloqués';
+
+  @override
+  String get settingsSignOut => 'Se déconnecter';
+
+  @override
+  String get settingsSignOutTitle => 'Se déconnecter ?';
+
+  @override
+  String get settingsSignOutMessage =>
+      'Vous pourrez vous reconnecter avec votre numéro de téléphone.';
+
+  @override
+  String get settingsDeleteAccount => 'Supprimer mon compte';
+
+  @override
+  String get settingsDeleteTitle => 'Supprimer votre compte ?';
+
+  @override
+  String get settingsDeleteMessage =>
+      'Votre nom, votre photo, vos compétences, vos badges et votre numéro seront effacés. Vos tâches ouvertes et vos candidatures en attente seront fermées. Cette action est définitive.';
+
+  @override
+  String get settingsDeleteConfirm => 'Supprimer';
+
+  @override
+  String get settingsCancel => 'Annuler';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Tasky · version $version';
+  }
 }
