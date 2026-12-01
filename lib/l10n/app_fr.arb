@@ -323,5 +323,43 @@
   "profileVerifyHeading": "Renforcez la confiance sur Tasky",
   "profileVerifyOneMethod": "Une seule méthode suffit.",
   "profileVerifyIdDocument": "Un document d'identité",
-  "profileVerifyChoosePhoto": "Choisir une photo"
+  "profileVerifyChoosePhoto": "Choisir une photo",
+  "providerSearchTitle": "Trouver un prestataire",
+  "@providerSearchTitle": {
+    "description": "H4 Find a provider."
+  },
+  "providerSearchHint": "Nom ou compétence",
+  "providerSearchCategory": "Catégorie",
+  "providerSearchCity": "Ville",
+  "providerSearchBadge": "Badge",
+  "providerSearchRating4": "Note 4+",
+  "providerSearchAllCategories": "Toutes les catégories",
+  "providerSearchAllCities": "Toutes les villes",
+  "providerSearchAnyBadge": "Tous les profils",
+  "providerSearchResults": "Résultats",
+  "providerSearchNew": "Nouveau",
+  "providerSearchTasksDone": "{count, plural, =0{Aucune tâche réalisée} =1{1 tâche réalisée} other{{count} tâches réalisées}}",
+  "@providerSearchTasksDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "providerSearchPage": "Page {page} sur {total}",
+  "@providerSearchPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "providerSearchPrevious": "Page précédente",
+  "providerSearchNext": "Page suivante",
+  "providerSearchEmptyTitle": "Aucun prestataire trouvé",
+  "providerSearchEmptyMessage": "Essayez un autre mot-clé ou retirez des filtres.",
+  "providerSearchReset": "Réinitialiser les filtres"
 }
