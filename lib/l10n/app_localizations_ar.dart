@@ -1378,4 +1378,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rateSeeMyTasks => 'عرض مهامي';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsPreferences => 'التفضيلات';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsReminders => 'تذكيرات المواعيد';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'إشعار في اليوم السابق لكل موعد نهائي.';
+
+  @override
+  String get settingsAccount => 'الحساب';
+
+  @override
+  String get settingsBadges => 'شارات التوثيق';
+
+  @override
+  String get settingsBlockedUsers => 'المستخدمون المحظورون';
+
+  @override
+  String get settingsSignOut => 'تسجيل الخروج';
+
+  @override
+  String get settingsSignOutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get settingsSignOutMessage => 'يمكنك تسجيل الدخول مجددًا برقم هاتفك.';
+
+  @override
+  String get settingsDeleteAccount => 'حذف حسابي';
+
+  @override
+  String get settingsDeleteTitle => 'حذف حسابك؟';
+
+  @override
+  String get settingsDeleteMessage =>
+      'سيتم مسح اسمك وصورتك ومهاراتك وشاراتك ورقمك، وستُغلق مهامك المفتوحة وطلباتك المعلّقة. هذا الإجراء نهائي.';
+
+  @override
+  String get settingsDeleteConfirm => 'حذف';
+
+  @override
+  String get settingsCancel => 'إلغاء';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Tasky · الإصدار $version';
+  }
 }

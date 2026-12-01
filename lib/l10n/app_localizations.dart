@@ -2401,6 +2401,108 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir mes tâches'**
   String get rateSeeMyTasks;
+
+  /// P5 settings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsPreferences.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préférences'**
+  String get settingsPreferences;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels d\'échéance'**
+  String get settingsReminders;
+
+  /// No description provided for @settingsRemindersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une notification la veille de chaque échéance.'**
+  String get settingsRemindersSubtitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsBadges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badges de vérification'**
+  String get settingsBadges;
+
+  /// No description provided for @settingsBlockedUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs bloqués'**
+  String get settingsBlockedUsers;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsSignOutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter ?'**
+  String get settingsSignOutTitle;
+
+  /// No description provided for @settingsSignOutMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pourrez vous reconnecter avec votre numéro de téléphone.'**
+  String get settingsSignOutMessage;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer votre compte ?'**
+  String get settingsDeleteTitle;
+
+  /// No description provided for @settingsDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom, votre photo, vos compétences, vos badges et votre numéro seront effacés. Vos tâches ouvertes et vos candidatures en attente seront fermées. Cette action est définitive.'**
+  String get settingsDeleteMessage;
+
+  /// No description provided for @settingsDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get settingsDeleteConfirm;
+
+  /// No description provided for @settingsCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get settingsCancel;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tasky · version {version}'**
+  String settingsVersion(String version);
 }
 
 class _AppLocalizationsDelegate

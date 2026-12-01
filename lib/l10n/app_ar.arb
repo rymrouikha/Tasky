@@ -383,5 +383,22 @@
   "rateAlreadySent": "لقد قيّمت هذه المهمة من قبل.",
   "rateVisibleLater": "سيظهر رأيك عندما يقيّم {name} أيضًا.",
   "rateNowVisible": "قيّم كلاكما الآخر: آراؤكما ظاهرة الآن.",
-  "rateSeeMyTasks": "عرض مهامي"
+  "rateSeeMyTasks": "عرض مهامي",
+  "settingsTitle": "الإعدادات",
+  "settingsPreferences": "التفضيلات",
+  "settingsLanguage": "اللغة",
+  "settingsReminders": "تذكيرات المواعيد",
+  "settingsRemindersSubtitle": "إشعار في اليوم السابق لكل موعد نهائي.",
+  "settingsAccount": "الحساب",
+  "settingsBadges": "شارات التوثيق",
+  "settingsBlockedUsers": "المستخدمون المحظورون",
+  "settingsSignOut": "تسجيل الخروج",
+  "settingsSignOutTitle": "تسجيل الخروج؟",
+  "settingsSignOutMessage": "يمكنك تسجيل الدخول مجددًا برقم هاتفك.",
+  "settingsDeleteAccount": "حذف حسابي",
+  "settingsDeleteTitle": "حذف حسابك؟",
+  "settingsDeleteMessage": "سيتم مسح اسمك وصورتك ومهاراتك وشاراتك ورقمك، وستُغلق مهامك المفتوحة وطلباتك المعلّقة. هذا الإجراء نهائي.",
+  "settingsDeleteConfirm": "حذف",
+  "settingsCancel": "إلغاء",
+  "settingsVersion": "Tasky · الإصدار {version}"
 }

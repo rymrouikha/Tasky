@@ -800,5 +800,32 @@
     }
   },
   "rateNowVisible": "Vous avez tous les deux donné une note : vos avis sont maintenant visibles.",
-  "rateSeeMyTasks": "Voir mes tâches"
+  "rateSeeMyTasks": "Voir mes tâches",
+  "settingsTitle": "Paramètres",
+  "@settingsTitle": {
+    "description": "P5 settings."
+  },
+  "settingsPreferences": "Préférences",
+  "settingsLanguage": "Langue",
+  "settingsReminders": "Rappels d'échéance",
+  "settingsRemindersSubtitle": "Une notification la veille de chaque échéance.",
+  "settingsAccount": "Compte",
+  "settingsBadges": "Badges de vérification",
+  "settingsBlockedUsers": "Utilisateurs bloqués",
+  "settingsSignOut": "Se déconnecter",
+  "settingsSignOutTitle": "Se déconnecter ?",
+  "settingsSignOutMessage": "Vous pourrez vous reconnecter avec votre numéro de téléphone.",
+  "settingsDeleteAccount": "Supprimer mon compte",
+  "settingsDeleteTitle": "Supprimer votre compte ?",
+  "settingsDeleteMessage": "Votre nom, votre photo, vos compétences, vos badges et votre numéro seront effacés. Vos tâches ouvertes et vos candidatures en attente seront fermées. Cette action est définitive.",
+  "settingsDeleteConfirm": "Supprimer",
+  "settingsCancel": "Annuler",
+  "settingsVersion": "Tasky · version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -6,6 +6,7 @@ import 'package:tasky/data/data.dart';
 import 'package:tasky/features/home/screens/client_home_screen.dart';
 import 'package:tasky/features/home/screens/provider_home_screen.dart';
 import 'package:tasky/features/profile/screens/my_profile_screen.dart';
+import 'package:tasky/features/profile/screens/settings_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// The signed-in app: bottom bar with Accueil, Mes Missions, Messages and
@@ -15,7 +16,7 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///   in [SettingsCubit]; the switch in the header changes it.
 /// - Mes Missions (T6) and Messages (M1) show "Bientôt disponible" until
 ///   they are built: pass them in [myTasksTab] / [messagesTab].
-/// - Profil is P1.
+/// - Profil is P1; its gear opens P5.
 ///
 /// A tab is built the first time it is opened and then kept alive, so its
 /// scroll position and data survive tab switches.
@@ -40,6 +41,12 @@ enum HomeTab { home, myTasks, messages, profile }
 class _HomeShellState extends State<HomeShell> {
   late HomeTab _tab = widget.initialTab;
   late final Set<HomeTab> _opened = {widget.initialTab};
+
+  /// P1's gear: P5.
+  void _openSettings() {
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
+  }
 
   void _open(HomeTab tab) => setState(() {
     _tab = tab;
@@ -72,7 +79,7 @@ class _HomeShellState extends State<HomeShell> {
               title: l10n.homeTabMessages,
               icon: Icons.chat_bubble_outline_rounded,
             ),
-      HomeTab.profile => const MyProfileScreen(),
+      HomeTab.profile => MyProfileScreen(onOpenSettings: _openSettings),
     };
   }
 
