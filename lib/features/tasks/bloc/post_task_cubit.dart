@@ -128,14 +128,15 @@ class PostTaskCubit extends Cubit<PostTaskState> {
     required this.ownerId,
     this.hire,
     this.editing,
+    this.initialCategory,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now,
        original = editing == null
-           ? const PostTaskState()
+           ? PostTaskState(category: initialCategory)
            : PostTaskState.fromTask(editing),
        super(
          editing == null
-             ? const PostTaskState()
+             ? PostTaskState(category: initialCategory)
              : PostTaskState.fromTask(editing),
        );
 
@@ -147,6 +148,9 @@ class PostTaskCubit extends Cubit<PostTaskState> {
 
   /// Edit mode: the open task being changed.
   final Task? editing;
+
+  /// H1 category tile: Step 1 opens with this category already chosen.
+  final TaskCategory? initialCategory;
 
   final DateTime Function() _clock;
 

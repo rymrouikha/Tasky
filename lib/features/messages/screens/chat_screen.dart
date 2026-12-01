@@ -149,6 +149,21 @@ class _ChatViewState extends State<_ChatView> {
           appBar: AppAppBar(
             title: user?.name ?? l10n.chatFallbackTitle,
             subtitle: task?.title,
+            leading: user == null
+                ? null
+                : AppAvatar(
+                    initials: user.initials,
+                    image: user.avatarAsset == null
+                        ? null
+                        : AssetImage(user.avatarAsset!),
+                    size: 32,
+                  ),
+            titleTrailing: user != null && user.badges.isNotEmpty
+                ? const AppVerifiedTick(size: 14)
+                : null,
+            onTitleTap: user == null
+                ? null
+                : () => _openProfile(context, user, cubit),
             actions: [
               if (user != null)
                 IconButton(
@@ -156,7 +171,11 @@ class _ChatViewState extends State<_ChatView> {
                   icon: const Icon(Icons.contact_phone_outlined),
                   onPressed: task == null
                       ? null
-                      : () => showContactLinksSheet(context, taskId: task.id),
+                      : () => showContactLinksSheet(
+                          context,
+                          taskId: task.id,
+                          name: user.name,
+                        ),
                 ),
               if (user != null)
                 PopupMenuButton<_ChatMenu>(

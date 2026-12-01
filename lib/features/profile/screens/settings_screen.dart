@@ -168,6 +168,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   widget.onOpenBlockedUsers ??
                   () => _open(const BlockedUsersScreen()),
             ),
+            gap,
+            AppActionTile(
+              icon: Icons.health_and_safety_outlined,
+              title: l10n.settingsSafetyTips,
+              onTap: () => _open(
+                _InfoScreen(
+                  title: l10n.settingsSafetyTips,
+                  body: l10n.settingsSafetyBody,
+                ),
+              ),
+            ),
+            gap,
+            AppActionTile(
+              icon: Icons.privacy_tip_outlined,
+              title: l10n.settingsTerms,
+              onTap: () => _open(
+                _InfoScreen(
+                  title: l10n.settingsTerms,
+                  body: l10n.settingsTermsBody,
+                ),
+              ),
+            ),
             const SizedBox(height: AppDimensions.spacingXL),
             AppActionTile(
               icon: Icons.logout_rounded,
@@ -190,6 +212,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Static page behind "Safety tips" and "Terms and Privacy".
+class _InfoScreen extends StatelessWidget {
+  const _InfoScreen({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppAppBar(title: title),
+      body: ListView(
+        padding: const EdgeInsets.all(AppDimensions.screenPadding),
+        children: [
+          AppCard(
+            radius: AppDimensions.radiusL,
+            child: Text(
+              body,
+              style: AppTextStyles.bodyM.copyWith(color: AppColors.ink600),
+            ),
+          ),
+        ],
       ),
     );
   }

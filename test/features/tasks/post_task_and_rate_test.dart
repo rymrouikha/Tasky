@@ -198,5 +198,18 @@ void main() {
       ))!;
       expect(reviewed, isTrue);
     });
+
+    testWidgets('Later leaves a review reminder in H5', (tester) async {
+      await pumpHome(tester, const RateScreen(taskId: SeedData.taskLogoId));
+
+      await tester.tap(find.text('Plus tard'));
+      await tester.pumpAndSettle();
+
+      final notifications = (await tester.runAsync(
+        () => repos.notifications.forUser(SeedData.meId),
+      ))!;
+      expect(notifications.first.type, NotificationType.reviewReminder);
+      expect(notifications.first.taskId, SeedData.taskLogoId);
+    });
   });
 }

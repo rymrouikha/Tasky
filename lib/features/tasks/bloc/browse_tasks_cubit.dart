@@ -54,7 +54,7 @@ class BrowseTasksCubit extends Cubit<BrowseTasksState> {
   final AppRepositories _repos;
   final String viewerId;
 
-  static const int pageSize = 10;
+  static const int pageSize = 20;
 
   int _request = 0;
 

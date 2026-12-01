@@ -82,7 +82,16 @@ class _NotificationsView extends StatelessWidget {
             .toList();
 
         return Scaffold(
-          appBar: AppAppBar(title: l10n.notificationsTitle),
+          appBar: AppAppBar(
+            title: l10n.notificationsTitle,
+            actions: [
+              IconButton(
+                tooltip: l10n.notificationsMarkAllRead,
+                icon: const Icon(Icons.done_all_rounded),
+                onPressed: state.unreadCount == 0 ? null : cubit.markAllRead,
+              ),
+            ],
+          ),
           body: switch (state.status) {
             NotificationsStatus.failed => AppErrorState(
               title: l10n.commonErrorTitle,
@@ -102,16 +111,6 @@ class _NotificationsView extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(AppDimensions.screenPadding),
                 children: [
-                  if (state.unreadCount > 0) ...[
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: AppTextButton(
-                        label: l10n.notificationsMarkAllRead,
-                        onPressed: cubit.markAllRead,
-                      ),
-                    ),
-                    const SizedBox(height: AppDimensions.spacingS),
-                  ],
                   if (today.isNotEmpty) ...[
                     _SectionLabel(l10n.notificationsToday),
                     const SizedBox(height: AppDimensions.spacingS),

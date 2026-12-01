@@ -13,28 +13,55 @@ import 'package:tasky/l10n/app_localizations.dart';
 
 /// H3 "Parcourir les tâches": search, categories, filters and paging.
 class BrowseTasksScreen extends StatelessWidget {
-  const BrowseTasksScreen({super.key});
+  const BrowseTasksScreen({
+    super.key,
+    this.initialCategory,
+    this.initialQuery = '',
+  });
+
+  /// H2 category chip: opens H3 already filtered on that category.
+  final TaskCategory? initialCategory;
+  final String initialQuery;
 
   @override
   Widget build(BuildContext context) {
     final repos = context.read<AppRepositories>();
     return BlocProvider(
-      create: (_) =>
-          BrowseTasksCubit(repos, viewerId: repos.auth.currentUser!.id)..load(),
-      child: const _BrowseTasksView(),
+      create: (_) {
+        final cubit = BrowseTasksCubit(
+          repos,
+          viewerId: repos.auth.currentUser!.id,
+        );
+        if (initialCategory != null || initialQuery.trim().isNotEmpty) {
+          cubit.applyFilter(
+            TaskFilter(
+              query: initialQuery,
+              categories: initialCategory == null
+                  ? const {}
+                  : {initialCategory!},
+            ),
+          );
+        } else {
+          cubit.load();
+        }
+        return cubit;
+      },
+      child: _BrowseTasksView(initialQuery: initialQuery),
     );
   }
 }
 
 class _BrowseTasksView extends StatefulWidget {
-  const _BrowseTasksView();
+  const _BrowseTasksView({required this.initialQuery});
+
+  final String initialQuery;
 
   @override
   State<_BrowseTasksView> createState() => _BrowseTasksViewState();
 }
 
 class _BrowseTasksViewState extends State<_BrowseTasksView> {
-  final _search = TextEditingController();
+  late final _search = TextEditingController(text: widget.initialQuery);
   Timer? _debounce;
 
   @override
@@ -215,7 +242,9 @@ class _BrowseCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final fmt = AppFormat.of(context);
     final daysLeft = task.daysLeft(DateTime.now());
-    final mode = task.isRemote ? l10n.homeRemote : l10n.homeInPerson;
+    final mode = task.isRemote
+        ? l10n.homeRemote
+        : [l10n.homeInPerson, ?task.city].join(' · ');
 
     return TaskCard.browse(
       title: task.title,
@@ -226,6 +255,16 @@ class _BrowseCard extends StatelessWidget {
       locationIcon: task.isRemote
           ? Icons.desktop_windows_outlined
           : Icons.location_on_outlined,
+      badges: [
+        if (owner != null)
+          for (final badge in BadgeType.values)
+            if (owner!.badges.contains(badge))
+              AppVerificationBadge(
+                type: badge.toApp(),
+                label: badge.label(l10n),
+                compact: true,
+              ),
+      ],
       poster: owner?.name,
       postedAgo: l10n.homePostedAgo(fmt.timeAgo(task.createdAt)),
       onTap: onTap,

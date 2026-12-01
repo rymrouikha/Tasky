@@ -15,6 +15,9 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.subtitle,
     this.onBack,
     this.showBack = true,
+    this.leading,
+    this.titleTrailing,
+    this.onTitleTap,
     this.actions = const [],
     this.bottom,
   });
@@ -25,6 +28,15 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// Back button callback. Defaults to `Navigator.maybePop`.
   final VoidCallback? onBack;
   final bool showBack;
+
+  /// Optional avatar shown after the back button (M2 chat header).
+  final Widget? leading;
+
+  /// Optional small mark after the title (verified tick on M2).
+  final Widget? titleTrailing;
+
+  /// Makes the title area tappable (M2: open P2).
+  final VoidCallback? onTitleTap;
 
   /// Trailing 48px icon buttons (e.g. overflow menu, contact).
   final List<Widget> actions;
@@ -70,29 +82,50 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
                         )
                       else
                         const SizedBox(width: AppDimensions.spacingS),
+                      if (leading != null) ...[
+                        leading!,
+                        const SizedBox(width: AppDimensions.spacingS),
+                      ],
                       Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                title,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppTextStyles.labelL.copyWith(
-                                  height: 24 / 16,
+                        child: InkWell(
+                          onTap: onTitleTap,
+                          borderRadius: BorderRadius.circular(
+                            AppDimensions.radiusS,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        title,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTextStyles.labelL.copyWith(
+                                          height: 24 / 16,
+                                        ),
+                                      ),
+                                    ),
+                                    if (titleTrailing != null) ...[
+                                      const SizedBox(width: 4),
+                                      titleTrailing!,
+                                    ],
+                                  ],
                                 ),
-                              ),
-                              if (subtitle != null)
-                                Text(
-                                  subtitle!,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTextStyles.captionM,
-                                ),
-                            ],
+                                if (subtitle != null)
+                                  Text(
+                                    subtitle!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTextStyles.captionM,
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

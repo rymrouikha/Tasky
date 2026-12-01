@@ -1661,7 +1661,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get applicationsEmptyMessage =>
-      'Les candidatures à cette mission apparaîtront ici.';
+      'Aucune candidature pour le moment. Nous vous préviendrons.';
 
   @override
   String get applicationsAccept => 'Accepter';
@@ -1684,11 +1684,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String acceptMessage(String name) {
-    return 'La mission sera attribuée à $name et les autres candidats seront informés.';
+    return 'La mission sera attribuée à $name, les autres candidats seront informés et vous verrez vos coordonnées respectives.';
   }
 
   @override
-  String get acceptConfirm => 'Accepter';
+  String get acceptConfirm => 'Confirmer';
 
   @override
   String get myTasksSubtitle =>
@@ -1898,7 +1898,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get blockMessage =>
-      'Vous ne verrez plus ses missions ni son profil, et elle ne verra plus les vôtres.';
+      'Vous ne verrez plus ses missions, ses candidatures ni ses messages, et elle ne verra plus les vôtres. Vous pouvez la débloquer dans les paramètres.';
 
   @override
   String get blockConfirm => 'Bloquer';
@@ -1934,4 +1934,48 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String tasksBrowseShowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afficher $count missions',
+      one: 'Afficher 1 mission',
+      zero: 'Afficher les résultats',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myTasksTabApplied => 'Candidatures';
+
+  @override
+  String get myTasksEmptyAppliedTitle => 'Aucune candidature';
+
+  @override
+  String get myTasksEmptyAppliedMessage =>
+      'Parcourez les missions et postulez à celles qui vous plaisent.';
+
+  @override
+  String contactTitleName(String name) {
+    return 'Contacter $name';
+  }
+
+  @override
+  String get myTasksRequestChip => 'Demande';
+
+  @override
+  String get settingsSafetyTips => 'Conseils de sécurité';
+
+  @override
+  String get settingsSafetyBody =>
+      'Rencontrez-vous dans un lieu public. Prévenez un proche avant un rendez-vous. Ne payez jamais à l\'avance en dehors de l\'application. Signalez tout comportement suspect depuis le menu ⋮.';
+
+  @override
+  String get settingsTerms => 'Conditions et confidentialité';
+
+  @override
+  String get settingsTermsBody =>
+      'Tasky est un projet académique de l\'ENSIA. Les données de démonstration sont stockées localement sur cet appareil. En utilisant l\'application, vous acceptez de respecter les autres utilisateurs et de ne pas publier de contenu illégal ou dangereux.';
 }

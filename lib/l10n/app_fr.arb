@@ -1003,7 +1003,7 @@
   "applicationsSortNewest": "Plus récentes",
   "applicationsSortBest": "Mieux notées",
   "applicationsEmptyTitle": "Aucune candidature",
-  "applicationsEmptyMessage": "Les candidatures à cette mission apparaîtront ici.",
+  "applicationsEmptyMessage": "Aucune candidature pour le moment. Nous vous préviendrons.",
   "applicationsAccept": "Accepter",
   "applicationsAccepted": "Candidature acceptée. La mission est attribuée.",
   "applicationsAssigned": "Mission attribuée",
@@ -1017,7 +1017,7 @@
       }
     }
   },
-  "acceptMessage": "La mission sera attribuée à {name} et les autres candidats seront informés.",
+  "acceptMessage": "La mission sera attribuée à {name}, les autres candidats seront informés et vous verrez vos coordonnées respectives.",
   "@acceptMessage": {
     "placeholders": {
       "name": {
@@ -1025,7 +1025,7 @@
       }
     }
   },
-  "acceptConfirm": "Accepter",
+  "acceptConfirm": "Confirmer",
   "myTasksSubtitle": "Suivez vos missions, de la publication à l'avis.",
   "myTasksTabOpen": "Ouvertes",
   "myTasksTabAssigned": "Attribuées",
@@ -1121,7 +1121,7 @@
       }
     }
   },
-  "blockMessage": "Vous ne verrez plus ses missions ni son profil, et elle ne verra plus les vôtres.",
+  "blockMessage": "Vous ne verrez plus ses missions, ses candidatures ni ses messages, et elle ne verra plus les vôtres. Vous pouvez la débloquer dans les paramètres.",
   "blockConfirm": "Bloquer",
   "blockedMessage": "{name} est bloqué.",
   "@blockedMessage": {
@@ -1149,5 +1149,29 @@
         "type": "int"
       }
     }
-  }
+  },
+  "tasksBrowseShowCount": "{count, plural, =0{Afficher les résultats} =1{Afficher 1 mission} other{Afficher {count} missions}}",
+  "myTasksTabApplied": "Candidatures",
+  "myTasksEmptyAppliedTitle": "Aucune candidature",
+  "myTasksEmptyAppliedMessage": "Parcourez les missions et postulez à celles qui vous plaisent.",
+  "contactTitleName": "Contacter {name}",
+  "@tasksBrowseShowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@contactTitleName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myTasksRequestChip": "Demande",
+  "settingsSafetyTips": "Conseils de sécurité",
+  "settingsSafetyBody": "Rencontrez-vous dans un lieu public. Prévenez un proche avant un rendez-vous. Ne payez jamais à l'avance en dehors de l'application. Signalez tout comportement suspect depuis le menu ⋮.",
+  "settingsTerms": "Conditions et confidentialité",
+  "settingsTermsBody": "Tasky est un projet académique de l'ENSIA. Les données de démonstration sont stockées localement sur cet appareil. En utilisant l'application, vous acceptez de respecter les autres utilisateurs et de ne pas publier de contenu illégal ou dangereux."
 }

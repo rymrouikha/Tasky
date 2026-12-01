@@ -350,6 +350,8 @@ class ProviderCard extends StatelessWidget {
             const SizedBox(height: AppDimensions.spacingM),
             Text(
               message!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: AppTextStyles.bodyM.copyWith(color: AppColors.ink600),
             ),
           ],

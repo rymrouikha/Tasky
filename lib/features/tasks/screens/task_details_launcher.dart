@@ -55,7 +55,14 @@ Future<void> _chat(BuildContext context, TaskDetails details) async {
 }
 
 Future<void> _contact(BuildContext context, TaskDetails details) async {
-  await showContactLinksSheet(context, taskId: details.task.id);
+  final other = details.viewerState.isOwner
+      ? details.assignedProvider
+      : details.owner;
+  await showContactLinksSheet(
+    context,
+    taskId: details.task.id,
+    name: other?.name,
+  );
 }
 
 Future<void> _report(BuildContext context, TaskDetails details) async {

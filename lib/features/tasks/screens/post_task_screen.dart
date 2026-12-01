@@ -21,11 +21,19 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///
 /// A new task or request opens its T1 when published.
 class PostTaskScreen extends StatelessWidget {
-  const PostTaskScreen({super.key, this.hire, this.editing})
-    : assert(hire == null || editing == null);
+  const PostTaskScreen({
+    super.key,
+    this.hire,
+    this.editing,
+    this.initialCategory,
+  }) : assert(hire == null || editing == null),
+       assert(initialCategory == null || editing == null);
 
   final AppUser? hire;
   final Task? editing;
+
+  /// H1 category tile: preselects the category on step 1.
+  final TaskCategory? initialCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +44,7 @@ class PostTaskScreen extends StatelessWidget {
         ownerId: repos.auth.currentUser!.id,
         hire: hire,
         editing: editing,
+        initialCategory: initialCategory,
       ),
       child: const _PostTaskView(),
     );

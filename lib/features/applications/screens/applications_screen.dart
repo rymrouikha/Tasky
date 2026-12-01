@@ -8,6 +8,7 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/applications/bloc/applications_cubit.dart';
 import 'package:tasky/features/applications/widgets/accept_dialog.dart';
+import 'package:tasky/features/home/screens/find_provider_screen.dart';
 import 'package:tasky/features/profile/screens/public_profile_screen.dart';
 import 'package:tasky/features/safety/widgets/block_dialog.dart';
 import 'package:tasky/features/safety/widgets/report_sheet.dart';
@@ -96,10 +97,8 @@ class _ApplicationsView extends StatelessWidget {
         final task = state.task;
         return Scaffold(
           appBar: AppAppBar(
-            title: l10n.applicationsTitle,
-            subtitle: task == null
-                ? null
-                : l10n.applicationsCount(state.applications.length),
+            title: task?.title ?? l10n.applicationsTitle,
+            subtitle: l10n.applicationsCount(state.applications.length),
           ),
           body: switch (state.status) {
             ApplicationsStatus.failed => AppErrorState(
@@ -130,6 +129,12 @@ class _ApplicationsView extends StatelessWidget {
                       icon: Icons.group_outlined,
                       title: l10n.applicationsEmptyTitle,
                       message: l10n.applicationsEmptyMessage,
+                      actionLabel: l10n.homeProvidersTitle,
+                      onAction: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const FindProviderScreen(),
+                        ),
+                      ),
                     )
                   else
                     for (final (index, application)

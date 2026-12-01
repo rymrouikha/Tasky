@@ -75,8 +75,8 @@ void main() {
     await tester.ensureVisible(find.text('Oran'));
     await tester.tap(find.text('Oran'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Afficher les résultats'));
-    await tester.tap(find.text('Afficher les résultats'));
+    await tester.ensureVisible(find.text('Afficher 1 mission'));
+    await tester.tap(find.text('Afficher 1 mission'));
     await tester.pumpAndSettle();
 
     expect(find.text('1'), findsOneWidget);
@@ -115,8 +115,11 @@ void main() {
     await context.read<SettingsCubit>().setMode(AppMode.provider);
     await tester.pumpAndSettle();
 
+    expect(find.text('Candidatures'), findsOneWidget);
     expect(find.text('Traduire un menu de restaurant'), findsOneWidget);
     expect(find.text("Refonte visuelle d'un diaporama PDF"), findsOneWidget);
+    expect(find.text('Demande'), findsOneWidget);
+    expect(find.text('Non retenue'), findsWidgets);
 
     await tapVisible(tester, find.text('Attribuées'));
     expect(find.text('Traduire une notice technique'), findsOneWidget);

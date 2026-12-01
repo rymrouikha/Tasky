@@ -45,8 +45,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<Task> task(WidgetTester tester) async =>
-      (await tester.runAsync(() => repos.tasks.getById(SeedData.taskPosterId)))!;
+  Future<Task> task(WidgetTester tester) async => (await tester.runAsync(
+    () => repos.tasks.getById(SeedData.taskPosterId),
+  ))!;
 
   testWidgets('a mission goes from application to review end to end', (
     tester,
@@ -62,7 +63,7 @@ void main() {
     expect(find.text('2 candidatures'), findsOneWidget);
     await tapVisible(tester, find.text('Accepter').first);
     expect(find.text('Accepter Amina Belkacem ?'), findsOneWidget);
-    await tester.tap(find.text('Accepter').last);
+    await tester.tap(find.text('Confirmer'));
     await tester.pumpAndSettle();
 
     final assigned = await task(tester);
@@ -71,7 +72,7 @@ void main() {
 
     // T1 is refreshed: contact links (M3) then chat (M2).
     await tapVisible(tester, find.text('Coordonnées'));
-    expect(find.text('Coordonnées'), findsWidgets);
+    expect(find.text('Contacter Amina Belkacem'), findsOneWidget);
     expect(find.text('Appeler'), findsOneWidget);
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();

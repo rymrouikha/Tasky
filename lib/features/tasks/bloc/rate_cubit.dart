@@ -65,6 +65,22 @@ class RateCubit extends Cubit<RateState> {
   final String taskId;
   final String viewerId;
 
+  /// T7 "Plus tard": keeps a reminder in H5 instead of rating now.
+  Future<void> leaveForLater() async {
+    final task = state.task;
+    if (task == null) return;
+    try {
+      await _repos.notifications.addReviewReminder(
+        userId: viewerId,
+        taskId: task.id,
+        taskTitle: task.title,
+        actorName: state.other?.name,
+      );
+    } on RepositoryException {
+      // The screen still closes: a missing reminder is not blocking.
+    }
+  }
+
   Future<void> load() async {
     emit(state.copyWith(status: RateStatus.loading));
     try {

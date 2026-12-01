@@ -37,6 +37,7 @@ class TaskCard extends StatelessWidget {
        highlight = null,
        meta = null,
        poster = null,
+       badges = const [],
        locationIcon = Icons.location_on_outlined;
 
   /// H3 layout.
@@ -50,6 +51,7 @@ class TaskCard extends StatelessWidget {
     this.locationIcon = Icons.location_on_outlined,
     this.poster,
     this.postedAgo,
+    this.badges = const [],
     this.onTap,
   }) : _layout = _TaskCardLayout.browse,
        statusChip = null,
@@ -77,6 +79,7 @@ class TaskCard extends StatelessWidget {
        locationIcon = Icons.location_on_outlined,
        deadline = null,
        poster = null,
+       badges = const [],
        footerLeading = null,
        footerActionLabel = null,
        onFooterAction = null;
@@ -107,6 +110,9 @@ class TaskCard extends StatelessWidget {
 
   /// "Lina B. · Étudiant" (browse).
   final String? poster;
+
+  /// Client badges on the H3 browse card.
+  final List<Widget> badges;
 
   /// Orange line on T6, e.g. "2 candidatures · À distance".
   final String? highlight;
@@ -251,7 +257,12 @@ class TaskCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppDimensions.spacingS),
-          Text(title, style: AppTextStyles.titleM),
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.titleM,
+          ),
           const SizedBox(height: AppDimensions.spacingS),
           Row(
             children: [
@@ -265,6 +276,14 @@ class TaskCard extends StatelessWidget {
               ),
             ],
           ),
+          if (badges.isNotEmpty) ...[
+            const SizedBox(height: AppDimensions.spacingS),
+            Wrap(
+              spacing: AppDimensions.spacingS,
+              runSpacing: AppDimensions.spacingXS,
+              children: badges,
+            ),
+          ],
           if (poster != null || postedAgo != null) ...[
             const SizedBox(height: AppDimensions.spacingS),
             Row(

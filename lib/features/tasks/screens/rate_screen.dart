@@ -91,7 +91,10 @@ class _RateView extends StatelessWidget {
           bottom = AppBottomActionBar(
             secondary: AppTextButton(
               label: l10n.rateLater,
-              onPressed: () => Navigator.of(context).maybePop(),
+              onPressed: () async {
+                await cubit.leaveForLater();
+                if (context.mounted) Navigator.of(context).maybePop();
+              },
             ),
             child: AppButton(
               label: l10n.rateSend,

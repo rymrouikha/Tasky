@@ -43,4 +43,21 @@ class InMemoryNotificationRepository implements NotificationRepository {
       }
     }
   }
+
+  @override
+  Future<void> addReviewReminder({
+    required String userId,
+    required String taskId,
+    required String taskTitle,
+    String? actorName,
+  }) async {
+    await _db.simulateLatency();
+    _db.notify(
+      userId: userId,
+      type: NotificationType.reviewReminder,
+      taskId: taskId,
+      taskTitle: taskTitle,
+      actorName: actorName,
+    );
+  }
 }

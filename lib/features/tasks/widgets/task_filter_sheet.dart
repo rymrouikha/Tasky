@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
@@ -41,11 +42,55 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
   late String? _city = widget.initial.city;
   late DeadlineFilter _deadline = widget.initial.deadline;
 
+  /// Live number of matches for the draft filter (the "Show N tasks" button).
+  int? _count;
+  int _countRequest = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateCount();
+  }
+
   @override
   void dispose() {
     _min.dispose();
     _max.dispose();
     super.dispose();
+  }
+
+  TaskFilter _draft() => TaskFilter(
+    query: widget.initial.query,
+    categories: _categories,
+    minBudget: _budget(_min),
+    maxBudget: _budget(_max),
+    city: _city,
+    mode: _mode,
+    deadline: _deadline,
+  );
+
+  Future<void> _updateCount() async {
+    final repos = context.read<AppRepositories>();
+    final me = repos.auth.currentUser;
+    if (me == null) return;
+    final request = ++_countRequest;
+    try {
+      final matches = await repos.tasks.browse(
+        viewerId: me.id,
+        filter: _draft(),
+        limit: 1000,
+      );
+      if (!mounted || request != _countRequest) return;
+      setState(() => _count = matches.length);
+    } on RepositoryException {
+      if (!mounted || request != _countRequest) return;
+      setState(() => _count = null);
+    }
+  }
+
+  void _change(VoidCallback change) {
+    setState(change);
+    _updateCount();
   }
 
   int? _budget(TextEditingController controller) {
@@ -54,7 +99,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
   }
 
   void _reset() {
-    setState(() {
+    _change(() {
       _categories = {};
       _min.clear();
       _max.clear();
@@ -65,17 +110,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
   }
 
   void _apply() {
-    Navigator.of(context).pop(
-      TaskFilter(
-        query: widget.initial.query,
-        categories: _categories,
-        minBudget: _budget(_min),
-        maxBudget: _budget(_max),
-        city: _city,
-        mode: _mode,
-        deadline: _deadline,
-      ),
-    );
+    Navigator.of(context).pop(_draft());
   }
 
   @override
@@ -95,13 +130,13 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
             AppChoiceChip(
               label: l10n.tasksBrowseAllCategories,
               selected: _categories.isEmpty,
-              onSelected: (_) => setState(() => _categories = {}),
+              onSelected: (_) => _change(() => _categories = {}),
             ),
             for (final category in TaskCategory.values)
               AppChoiceChip(
                 label: category.label(l10n),
                 selected: _categories.contains(category),
-                onSelected: (selected) => setState(() {
+                onSelected: (selected) => _change(() {
                   if (selected) {
                     _categories.add(category);
                   } else {
@@ -123,6 +158,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 suffixText: 'DZD',
+                onChanged: (_) => _updateCount(),
               ),
             ),
             const SizedBox(width: AppDimensions.spacingM),
@@ -133,6 +169,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 suffixText: 'DZD',
+                onChanged: (_) => _updateCount(),
               ),
             ),
           ],
@@ -151,7 +188,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
             WorkMode.remote => 1,
             WorkMode.inPerson => 2,
           },
-          onChanged: (index) => setState(() {
+          onChanged: (index) => _change(() {
             _mode = switch (index) {
               1 => WorkMode.remote,
               2 => WorkMode.inPerson,
@@ -169,13 +206,13 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
             AppChoiceChip(
               label: l10n.tasksBrowseAllCategories,
               selected: _city == null,
-              onSelected: (_) => setState(() => _city = null),
+              onSelected: (_) => _change(() => _city = null),
             ),
             for (final city in kLaunchCities)
               AppChoiceChip(
                 label: city,
                 selected: _city == city,
-                onSelected: (_) => setState(() => _city = city),
+                onSelected: (_) => _change(() => _city = city),
               ),
           ],
         ),
@@ -194,7 +231,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
               AppChoiceChip(
                 label: label,
                 selected: _deadline == filter,
-                onSelected: (_) => setState(() => _deadline = filter),
+                onSelected: (_) => _change(() => _deadline = filter),
               ),
           ],
         ),
@@ -206,7 +243,9 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
             Expanded(
               flex: 2,
               child: AppButton(
-                label: l10n.tasksBrowseShowResults,
+                label: _count == null
+                    ? l10n.tasksBrowseShowResults
+                    : l10n.tasksBrowseShowCount(_count!),
                 onPressed: _apply,
               ),
             ),

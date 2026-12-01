@@ -72,11 +72,14 @@ class _ClientHomeView extends StatelessWidget {
     );
   }
 
-  /// T3 by default; reloads when coming back.
-  Future<void> _postTask(BuildContext context) async {
+  /// T3, with the category of a tile already chosen; reloads when coming back.
+  Future<void> _postTask(BuildContext context, {TaskCategory? category}) async {
     final cubit = context.read<ClientHomeCubit>();
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const PostTaskScreen()));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PostTaskScreen(initialCategory: category),
+      ),
+    );
     await cubit.load();
   }
 
@@ -89,9 +92,7 @@ class _ClientHomeView extends StatelessWidget {
     }
     final cubit = context.read<ClientHomeCubit>();
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => buildTaskDetailsScreen(task.id),
-      ),
+      MaterialPageRoute<void>(builder: (_) => buildTaskDetailsScreen(task.id)),
     );
     await cubit.load();
   }
@@ -151,7 +152,7 @@ class _ClientHomeView extends StatelessWidget {
                         ),
                         const SizedBox(height: AppDimensions.spacingM),
                         _CategoryGrid(
-                          onTap: (c) => _openFindProvider(context, category: c),
+                          onTap: (c) => _postTask(context, category: c),
                         ),
                         const SizedBox(height: AppDimensions.spacingXL),
                         AppSectionHeader(

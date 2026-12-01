@@ -61,9 +61,9 @@ class _HomeShellState extends State<HomeShell> {
 
   /// H2 "Parcourir les tâches": H3.
   void _openBrowseTasks() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const BrowseTasksScreen()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const BrowseTasksScreen()));
   }
 
   void _open(HomeTab tab) => setState(() {
@@ -100,36 +100,42 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: IndexedStack(
-        index: _tab.index,
-        children: [for (final tab in HomeTab.values) _build(tab)],
-      ),
-      bottomNavigationBar: AppBottomNavBar(
-        currentIndex: _tab.index,
-        onTap: (i) => _open(HomeTab.values[i]),
-        items: [
-          AppBottomNavItem(
-            icon: Icons.home_outlined,
-            activeIcon: Icons.home_rounded,
-            label: l10n.homeTabHome,
-          ),
-          AppBottomNavItem(
-            icon: Icons.assignment_outlined,
-            activeIcon: Icons.assignment_rounded,
-            label: l10n.homeTabTasks,
-          ),
-          AppBottomNavItem(
-            icon: Icons.chat_bubble_outline_rounded,
-            activeIcon: Icons.chat_bubble_rounded,
-            label: l10n.homeTabMessages,
-          ),
-          AppBottomNavItem(
-            icon: Icons.person_outline_rounded,
-            activeIcon: Icons.person_rounded,
-            label: l10n.homeTabProfile,
-          ),
-        ],
+    return PopScope(
+      canPop: _tab == HomeTab.home,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _tab != HomeTab.home) _open(HomeTab.home);
+      },
+      child: Scaffold(
+        body: IndexedStack(
+          index: _tab.index,
+          children: [for (final tab in HomeTab.values) _build(tab)],
+        ),
+        bottomNavigationBar: AppBottomNavBar(
+          currentIndex: _tab.index,
+          onTap: (i) => _open(HomeTab.values[i]),
+          items: [
+            AppBottomNavItem(
+              icon: Icons.home_outlined,
+              activeIcon: Icons.home_rounded,
+              label: l10n.homeTabHome,
+            ),
+            AppBottomNavItem(
+              icon: Icons.assignment_outlined,
+              activeIcon: Icons.assignment_rounded,
+              label: l10n.homeTabTasks,
+            ),
+            AppBottomNavItem(
+              icon: Icons.chat_bubble_outline_rounded,
+              activeIcon: Icons.chat_bubble_rounded,
+              label: l10n.homeTabMessages,
+            ),
+            AppBottomNavItem(
+              icon: Icons.person_outline_rounded,
+              activeIcon: Icons.person_rounded,
+              label: l10n.homeTabProfile,
+            ),
+          ],
+        ),
       ),
     );
   }

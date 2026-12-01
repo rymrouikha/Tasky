@@ -9,6 +9,7 @@ import 'package:tasky/features/home/widgets/home_widgets.dart';
 import 'package:tasky/features/home/widgets/provider_home_cards.dart';
 import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
 import 'package:tasky/features/profile/screens/verification_screen.dart';
+import 'package:tasky/features/tasks/screens/browse_tasks_screen.dart';
 import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
@@ -63,15 +64,26 @@ class _ProviderHomeView extends StatelessWidget {
     }
     final cubit = context.read<ProviderHomeCubit>();
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => buildTaskDetailsScreen(task.id),
-      ),
+      MaterialPageRoute<void>(builder: (_) => buildTaskDetailsScreen(task.id)),
     );
     await cubit.load();
   }
 
-  void _browse(BuildContext context) {
+  void _browse(
+    BuildContext context, {
+    TaskCategory? category,
+    String query = '',
+  }) {
     final browse = screen.onBrowseTasks;
+    if (category != null || query.trim().isNotEmpty) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              BrowseTasksScreen(initialCategory: category, initialQuery: query),
+        ),
+      );
+      return;
+    }
     if (browse == null) {
       showComingSoon(context);
     } else {
@@ -167,13 +179,12 @@ class _ProviderHomeView extends StatelessWidget {
   ) {
     final l10n = AppLocalizations.of(context);
     final fmt = AppFormat.of(context);
-    final cubit = context.read<ProviderHomeCubit>();
     const gap = SizedBox(height: AppDimensions.spacingM);
     final skills = [
       for (final c in TaskCategory.values)
         if (data.me.skills.contains(c)) c,
     ];
-    final visible = state.visibleRecommended;
+    final visible = state.visibleRecommended.take(5).toList();
 
     return [
       HomeHeroCard(
@@ -187,7 +198,7 @@ class _ProviderHomeView extends StatelessWidget {
       gap,
       AppSearchBar(
         hint: l10n.homeSearchTasksHint,
-        onSubmitted: (_) => _browse(context),
+        onSubmitted: (query) => _browse(context, query: query),
       ),
       gap,
       SingleChildScrollView(
@@ -197,14 +208,14 @@ class _ProviderHomeView extends StatelessWidget {
             AppChoiceChip(
               label: l10n.homeAllCount(fmt.number(data.recommended.length)),
               selected: state.category == null,
-              onSelected: (_) => cubit.selectCategory(null),
+              onSelected: (_) => _browse(context),
             ),
             for (final c in skills) ...[
               const SizedBox(width: AppDimensions.spacingS),
               AppChoiceChip(
                 label: c.label(l10n),
                 selected: state.category == c,
-                onSelected: (_) => cubit.selectCategory(c),
+                onSelected: (_) => _browse(context, category: c),
               ),
             ],
           ],

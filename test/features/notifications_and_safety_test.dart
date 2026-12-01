@@ -41,7 +41,7 @@ void main() {
     );
     expect(all, hasLength(7));
 
-    await tester.tap(find.text('Tout marquer comme lu'));
+    await tester.tap(find.byTooltip('Tout marquer comme lu'));
     await tester.pumpAndSettle();
 
     final unread = await tester.runAsync(
@@ -58,7 +58,7 @@ void main() {
     await tester.tap(find.textContaining('a postulé'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Candidatures'), findsOneWidget);
+    expect(find.text('Créer une affiche pour un club'), findsWidgets);
     expect(find.text('Amina Belkacem'), findsOneWidget);
   });
 

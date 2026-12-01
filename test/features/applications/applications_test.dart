@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/applications/screens/applications_screen.dart';
+import 'package:tasky/features/home/screens/find_provider_screen.dart';
 import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 
 /// T2 and T4 on the seed data, signed in as Yacine Benali.
@@ -58,7 +59,7 @@ void main() {
       const ApplicationsScreen(taskId: SeedData.taskPosterId),
     );
 
-    expect(find.text('Candidatures'), findsOneWidget);
+    expect(find.text('Créer une affiche pour un club'), findsWidgets);
     expect(find.text('2 candidatures'), findsOneWidget);
     expect(find.text('Amina Belkacem'), findsOneWidget);
     expect(find.text('Yacine Merabet'), findsOneWidget);
@@ -68,7 +69,7 @@ void main() {
     await tester.tap(find.text('Accepter').first);
     await tester.pumpAndSettle();
     expect(find.text('Accepter Amina Belkacem ?'), findsOneWidget);
-    await tester.tap(find.text('Accepter').last);
+    await tester.tap(find.text('Confirmer'));
     await tester.pumpAndSettle();
 
     final task = await tester.runAsync(
@@ -76,5 +77,26 @@ void main() {
     );
     expect(task!.status, TaskStatus.assigned);
     expect(task.assignedProviderId, SeedData.aminaId);
+  });
+
+  testWidgets('T4 empty state opens Find a provider', (tester) async {
+    final created = await tester.runAsync(
+      () => repos.tasks.createTask(
+        ownerId: SeedData.meId,
+        title: 'Mission sans candidature',
+        description: 'Une mission qui vient d’être publiée.',
+        category: TaskCategory.design,
+        budget: 2000,
+        deadline: DateTime.now().add(const Duration(days: 5)),
+        mode: WorkMode.remote,
+      ),
+    );
+
+    await pumpScreen(tester, ApplicationsScreen(taskId: created!.id));
+
+    expect(find.text('Aucune candidature'), findsWidgets);
+    await tester.tap(find.text('Trouver un prestataire'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FindProviderScreen), findsOneWidget);
   });
 }

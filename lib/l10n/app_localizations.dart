@@ -2849,7 +2849,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationsEmptyMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Les candidatures à cette mission apparaîtront ici.'**
+  /// **'Aucune candidature pour le moment. Nous vous préviendrons.'**
   String get applicationsEmptyMessage;
 
   /// No description provided for @applicationsAccept.
@@ -2885,13 +2885,13 @@ abstract class AppLocalizations {
   /// No description provided for @acceptMessage.
   ///
   /// In fr, this message translates to:
-  /// **'La mission sera attribuée à {name} et les autres candidats seront informés.'**
+  /// **'La mission sera attribuée à {name}, les autres candidats seront informés et vous verrez vos coordonnées respectives.'**
   String acceptMessage(String name);
 
   /// No description provided for @acceptConfirm.
   ///
   /// In fr, this message translates to:
-  /// **'Accepter'**
+  /// **'Confirmer'**
   String get acceptConfirm;
 
   /// No description provided for @myTasksSubtitle.
@@ -3257,7 +3257,7 @@ abstract class AppLocalizations {
   /// No description provided for @blockMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Vous ne verrez plus ses missions ni son profil, et elle ne verra plus les vôtres.'**
+  /// **'Vous ne verrez plus ses missions, ses candidatures ni ses messages, et elle ne verra plus les vôtres. Vous pouvez la débloquer dans les paramètres.'**
   String get blockMessage;
 
   /// No description provided for @blockConfirm.
@@ -3301,6 +3301,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{Aucun utilisateur} =1{1 utilisateur} other{{count} utilisateurs}}'**
   String blockedUsersCount(int count);
+
+  /// No description provided for @tasksBrowseShowCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Afficher les résultats} =1{Afficher 1 mission} other{Afficher {count} missions}}'**
+  String tasksBrowseShowCount(int count);
+
+  /// No description provided for @myTasksTabApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidatures'**
+  String get myTasksTabApplied;
+
+  /// No description provided for @myTasksEmptyAppliedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune candidature'**
+  String get myTasksEmptyAppliedTitle;
+
+  /// No description provided for @myTasksEmptyAppliedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourez les missions et postulez à celles qui vous plaisent.'**
+  String get myTasksEmptyAppliedMessage;
+
+  /// No description provided for @contactTitleName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacter {name}'**
+  String contactTitleName(String name);
+
+  /// No description provided for @myTasksRequestChip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande'**
+  String get myTasksRequestChip;
+
+  /// No description provided for @settingsSafetyTips.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseils de sécurité'**
+  String get settingsSafetyTips;
+
+  /// No description provided for @settingsSafetyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rencontrez-vous dans un lieu public. Prévenez un proche avant un rendez-vous. Ne payez jamais à l\'avance en dehors de l\'application. Signalez tout comportement suspect depuis le menu ⋮.'**
+  String get settingsSafetyBody;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions et confidentialité'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsTermsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tasky est un projet académique de l\'ENSIA. Les données de démonstration sont stockées localement sur cet appareil. En utilisant l\'application, vous acceptez de respecter les autres utilisateurs et de ne pas publier de contenu illégal ou dangereux.'**
+  String get settingsTermsBody;
 }
 
 class _AppLocalizationsDelegate

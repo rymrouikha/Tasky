@@ -25,9 +25,17 @@ void main() {
   }
 
   Future<void> confirm(WidgetTester tester, String row, String button) async {
-    await tester.ensureVisible(find.text(row));
+    final rowFinder = find.text(row);
+    if (rowFinder.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        rowFinder,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+    }
+    await tester.ensureVisible(rowFinder);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(row));
+    await tester.tap(rowFinder);
     await tester.pumpAndSettle();
     await tester.tap(find.text(button).last); // the dialog button
     await tester.pumpAndSettle();

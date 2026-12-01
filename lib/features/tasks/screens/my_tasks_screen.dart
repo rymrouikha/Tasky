@@ -67,7 +67,9 @@ class _MyTasksViewState extends State<_MyTasksView> {
             ),
             AppTabBar(
               tabs: [
-                l10n.myTasksTabOpen,
+                mode == AppMode.client
+                    ? l10n.myTasksTabOpen
+                    : l10n.myTasksTabApplied,
                 l10n.myTasksTabAssigned,
                 l10n.myTasksTabCompleted,
                 l10n.myTasksTabCancelled,
@@ -114,9 +116,13 @@ class _MyTasksViewState extends State<_MyTasksView> {
                             final task = tasks[index];
                             return _TaskRow(
                               task: task,
+                              mode: mode,
+                              tab: _tab,
+                              viewerId: state.viewerId,
                               applicationCount:
                                   state.applicationCounts[task.id] ?? 0,
                               application: state.applicationFor(task.id),
+                              other: state.otherParty(task),
                               onTap: () => _openTask(context, task),
                             );
                           },
@@ -134,47 +140,79 @@ class _MyTasksViewState extends State<_MyTasksView> {
 class _TaskRow extends StatelessWidget {
   const _TaskRow({
     required this.task,
+    required this.mode,
+    required this.tab,
+    required this.viewerId,
     required this.applicationCount,
     required this.application,
+    required this.other,
     required this.onTap,
   });
 
   final Task task;
+  final AppMode mode;
+  final MyTasksTab tab;
+  final String viewerId;
   final int applicationCount;
   final TaskApplication? application;
+  final AppUser? other;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final fmt = AppFormat.of(context);
-    final mode = context.select((SettingsCubit c) => c.state.mode);
+    final notSelected =
+        task.assignedProviderId != null && task.assignedProviderId != viewerId;
+    final directRequest =
+        task.isDirectRequest && task.status == TaskStatus.open;
+    final providerApplied = mode == AppMode.provider && tab == MyTasksTab.open;
+
+    final Widget statusChip;
+    if (providerApplied && directRequest) {
+      statusChip = AppStatusChip(
+        status: AppTaskStatus.assigned,
+        label: l10n.myTasksRequestChip,
+      );
+    } else if (providerApplied && notSelected) {
+      statusChip = AppStatusChip(
+        status: AppTaskStatus.cancelled,
+        label: l10n.myTasksNotSelected,
+      );
+    } else {
+      statusChip = AppStatusChip(
+        status: task.status.toApp(),
+        label: task.status.label(l10n),
+      );
+    }
 
     final String highlight;
-    if (task.status == TaskStatus.open) {
-      if (mode == AppMode.client) {
+    if (mode == AppMode.client) {
+      if (task.status == TaskStatus.open) {
         highlight =
             '${l10n.myTasksApplicationsShort(applicationCount)} · '
             '${task.isRemote ? l10n.homeRemote : l10n.homeInPerson}';
-      } else if (task.isDirectRequest) {
-        highlight = l10n.myTasksDirectRequest;
-      } else if (application?.status == ApplicationStatus.notSelected) {
-        highlight = l10n.myTasksNotSelected;
       } else {
-        highlight = l10n.myTasksApplied;
+        highlight =
+            other?.name ??
+            (task.isRemote ? l10n.homeRemote : l10n.homeInPerson);
       }
-    } else if (task.status == TaskStatus.assigned) {
-      highlight = l10n.myTasksAssigned;
+    } else if (tab == MyTasksTab.open) {
+      highlight = directRequest
+          ? l10n.myTasksDirectRequest
+          : notSelected
+          ? l10n.myTasksNotSelected
+          : application?.status == ApplicationStatus.notSelected
+          ? l10n.myTasksNotSelected
+          : l10n.myTasksApplied;
     } else {
-      highlight = task.isRemote ? l10n.homeRemote : l10n.homeInPerson;
+      highlight =
+          other?.name ?? (task.isRemote ? l10n.homeRemote : l10n.homeInPerson);
     }
 
     return TaskCard.owner(
       title: task.title,
-      statusChip: AppStatusChip(
-        status: task.status.toApp(),
-        label: task.status.label(l10n),
-      ),
+      statusChip: statusChip,
       budget: fmt.dzd(task.budget),
       highlight: highlight,
       meta:
@@ -197,10 +235,12 @@ class _EmptyTab extends StatelessWidget {
     final (IconData icon, String title, String message) = switch (tab) {
       MyTasksTab.open => (
         Icons.assignment_outlined,
-        l10n.myTasksEmptyOpenTitle,
+        mode == AppMode.client
+            ? l10n.myTasksEmptyOpenTitle
+            : l10n.myTasksEmptyAppliedTitle,
         mode == AppMode.client
             ? l10n.myTasksEmptyOpenClient
-            : l10n.myTasksEmptyOpenProvider,
+            : l10n.myTasksEmptyAppliedMessage,
       ),
       MyTasksTab.assigned => (
         Icons.play_circle_outline_rounded,

@@ -124,8 +124,11 @@ class MaissaGalleryScreen extends StatelessWidget {
           AppActionTile(
             icon: Icons.contact_phone_outlined,
             title: 'M3 · Coordonnées (mission « présentation »)',
-            onTap: () =>
-                showContactLinksSheet(context, taskId: SeedData.taskSlidesId),
+            onTap: () => showContactLinksSheet(
+              context,
+              taskId: SeedData.taskSlidesId,
+              name: 'Yacine Merabet',
+            ),
           ),
           gap,
           AppActionTile(

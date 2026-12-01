@@ -5,7 +5,6 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/applications/screens/applications_screen.dart';
 import 'package:tasky/features/home/screens/client_home_screen.dart';
-import 'package:tasky/features/home/screens/find_provider_screen.dart';
 import 'package:tasky/features/home/screens/home_shell.dart';
 import 'package:tasky/features/home/screens/provider_home_screen.dart';
 import 'package:tasky/features/messages/screens/messages_screen.dart';
@@ -13,6 +12,7 @@ import 'package:tasky/features/notifications/screens/notifications_screen.dart';
 import 'package:tasky/features/profile/screens/my_profile_screen.dart';
 import 'package:tasky/features/tasks/screens/browse_tasks_screen.dart';
 import 'package:tasky/features/tasks/screens/my_tasks_screen.dart';
+import 'package:tasky/features/tasks/screens/post_task_screen.dart';
 
 /// Shell, H1 and H2 on the seed data, signed in as Yacine Benali.
 /// As a client he has 3 open and 2 assigned tasks; as a provider he has one
@@ -96,11 +96,15 @@ void main() {
     expect(find.text("Refonte visuelle d'un diaporama PDF"), findsNothing);
   });
 
-  testWidgets('a category opens Find a provider', (tester) async {
+  testWidgets('a category opens Post a task with it preselected', (
+    tester,
+  ) async {
     await pumpShell(tester);
 
     await tapVisible(tester, find.widgetWithText(AppCategoryTile, 'Tutorat'));
-    expect(find.byType(FindProviderScreen), findsOneWidget);
+    expect(find.byType(PostTaskScreen), findsOneWidget);
+    expect(find.textContaining('1 sur 3'), findsOneWidget);
+    expect(find.byType(AppCategoryTile), findsWidgets);
   });
 
   testWidgets('tabs: Profil is P1, Mes Missions is T6, Messages is M1', (
@@ -140,6 +144,31 @@ void main() {
 
     expect(find.byType(BrowseTasksScreen), findsOneWidget);
     expect(find.text('Parcourir les tâches'), findsWidgets);
+  });
+
+  testWidgets('H2 category chip opens H3 already filtered', (tester) async {
+    await pumpShell(tester);
+
+    await tester.tap(find.text('Prestataire'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.widgetWithText(AppChoiceChip, 'Design'));
+
+    expect(find.byType(BrowseTasksScreen), findsOneWidget);
+    expect(find.text('Filtres · 1'), findsOneWidget);
+    expect(find.text('Bannière pour un événement étudiant'), findsOneWidget);
+  });
+
+  testWidgets('H2 search opens H3 with the query', (tester) async {
+    await pumpShell(tester);
+
+    await tester.tap(find.text('Prestataire'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'contrat');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BrowseTasksScreen), findsOneWidget);
+    expect(find.text('Traduire un contrat de location'), findsOneWidget);
   });
 
   testWidgets('H1 task details has its applications action wired', (

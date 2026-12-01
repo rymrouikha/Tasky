@@ -1651,7 +1651,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get applicationsEmptyTitle => 'لا توجد ترشيحات';
 
   @override
-  String get applicationsEmptyMessage => 'ستظهر هنا الترشيحات لهذه المهمة.';
+  String get applicationsEmptyMessage =>
+      'لا توجد ترشيحات حتى الآن. سنُعلمك عند وصولها.';
 
   @override
   String get applicationsAccept => 'قبول';
@@ -1672,11 +1673,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String acceptMessage(String name) {
-    return 'ستُسند المهمة إلى $name وسيُبلّغ باقي المترشحين.';
+    return 'ستُسند المهمة إلى $name وسيُبلّغ باقي المترشحين وستظهر لكما معلومات الاتصال ببعضكما.';
   }
 
   @override
-  String get acceptConfirm => 'قبول';
+  String get acceptConfirm => 'تأكيد';
 
   @override
   String get myTasksSubtitle => 'تابع مهامك من النشر إلى التقييم.';
@@ -1878,7 +1879,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get blockMessage => 'لن ترى مهامه أو ملفه، ولن يرى مهامك أو ملفك.';
+  String get blockMessage =>
+      'لن ترى مهامه أو ترشيحاته أو رسائله، ولن يرى مهامك أو ترشيحاتك أو رسائلك. يمكنك إلغاء الحظر من الإعدادات.';
 
   @override
   String get blockConfirm => 'حظر';
@@ -1915,4 +1917,49 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String tasksBrowseShowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض $count مهمة',
+      few: 'عرض $count مهام',
+      two: 'عرض مهمتين',
+      one: 'عرض مهمة واحدة',
+      zero: 'عرض النتائج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myTasksTabApplied => 'ترشيحاتي';
+
+  @override
+  String get myTasksEmptyAppliedTitle => 'لا توجد ترشيحات';
+
+  @override
+  String get myTasksEmptyAppliedMessage => 'تصفح المهام وقدّم على ما يناسبك.';
+
+  @override
+  String contactTitleName(String name) {
+    return 'الاتصال بـ $name';
+  }
+
+  @override
+  String get myTasksRequestChip => 'طلب';
+
+  @override
+  String get settingsSafetyTips => 'نصائح السلامة';
+
+  @override
+  String get settingsSafetyBody =>
+      'التقِ في مكان عام. أخبر شخصًا مقربًا قبل الموعد. لا تدفع أبدًا مسبقًا خارج التطبيق. أبلغ عن أي سلوك مشبوه من قائمة ⋮.';
+
+  @override
+  String get settingsTerms => 'الشروط والخصوصية';
+
+  @override
+  String get settingsTermsBody =>
+      'Tasky مشروع أكاديمي في ENSIA. بيانات العرض محفوظة محليًا على هذا الجهاز. باستخدامك التطبيق فإنك توافق على احترام المستخدمين الآخرين وعدم نشر محتوى غير قانوني أو خطير.';
 }

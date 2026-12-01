@@ -12,4 +12,12 @@ abstract interface class NotificationRepository {
   Future<void> markRead(String notificationId);
 
   Future<void> markAllRead(String userId);
+
+  /// T7 "Plus tard": keeps a review reminder in H5 for this user.
+  Future<void> addReviewReminder({
+    required String userId,
+    required String taskId,
+    required String taskTitle,
+    String? actorName,
+  });
 }
