@@ -130,40 +130,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authLanguageFrench => 'Français';
 
   @override
-  String get authPhoneTitle => 'رقم هاتفك';
+  String get authPhoneTitle => 'مرحبًا بك في Tasky';
 
   @override
-  String get authPhoneSubtitle => 'سنرسل لك رمزًا من 6 أرقام عبر رسالة قصيرة.';
+  String get authPhoneSubtitle => 'سجّل الدخول أو أنشئ حسابًا برقم هاتفك.';
 
   @override
   String get authPhoneLabel => 'رقم الهاتف';
 
   @override
-  String get authPhoneHint => '5XX XX XX XX';
+  String get authPhoneHint => '5XX XXX XXX';
 
   @override
   String get authPhoneInvalid => 'أدخل الأرقام التسعة بعد ‎+213.';
 
   @override
-  String get authPhonePrivacyTitle => 'رقمك يبقى خاصًا';
+  String get authCodeTitle => 'تحقق من رقمك';
 
   @override
-  String get authPhonePrivacyMessage =>
-      'لا يظهر أبدًا في ملفك الشخصي، ولا تتم مشاركته إلا مع الشخص الذي تعمل معه بعد إسناد المهمة.';
+  String get authCodeSubtitle => 'أدخل الرمز المكوّن من 6 أرقام المُرسل إلى';
 
   @override
-  String get authPhoneSendCode => 'استلام الرمز';
-
-  @override
-  String get authCodeTitle => 'أدخل الرمز';
-
-  @override
-  String authCodeSubtitle(String phone) {
-    return 'أرسلنا رمزًا من 6 أرقام إلى $phone.';
-  }
-
-  @override
-  String get authCodeFieldLabel => 'رمز من 6 أرقام';
+  String get authCodeFieldLabel => 'رمز الرسالة';
 
   @override
   String get authCodeWrong => 'الرمز غير صحيح. تحقق منه وأعد المحاولة.';
@@ -172,8 +160,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authCodeResend => 'إعادة إرسال الرمز';
 
   @override
-  String authCodeResendIn(int seconds) {
-    return 'إعادة الإرسال بعد $seconds ث';
+  String authCodeResendIn(String time) {
+    return 'إعادة إرسال الرمز بعد $time';
   }
 
   @override
@@ -184,16 +172,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authCodeSafetyMessage =>
-      'لن يطلب منك Tasky هذا الرمز أبدًا. لا تشاركه مع أي أحد.';
+      'لن يطلب منك Tasky هذا الرمز عبر الهاتف أبدًا.';
 
   @override
-  String get authCodeVerify => 'تحقق';
+  String get authCodeVerify => 'تحقق وتابع';
 
   @override
-  String get authDetailsTitle => 'معلوماتك';
+  String get authDetailsTitle => 'ملف شخصي، وننطلق';
 
   @override
-  String get authDetailsSubtitle => 'هذا ما سيراه الآخرون في ملفك الشخصي.';
+  String get authDetailsSubtitle =>
+      'تم التحقق من رقمك. عرّف بنفسك لمجتمع Tasky.';
 
   @override
   String get authDetailsNameLabel => 'الاسم الكامل';
@@ -212,10 +201,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authDetailsCityRequired => 'اختر مدينة.';
-
-  @override
-  String get authDetailsTerms =>
-      'أوافق على شروط الاستخدام وسياسة الخصوصية الخاصة بـ Tasky.';
 
   @override
   String get authDetailsTermsRequired => 'وافق على الشروط للمتابعة.';
@@ -256,6 +241,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authSkillsSkip => 'تخطي';
+
+  @override
+  String get authPhoneHelper => 'سيصلك رمز تحقق عبر رسالة قصيرة.';
+
+  @override
+  String get authPhoneSafeTitle => 'بسيط وآمن';
+
+  @override
+  String get authPhoneSafeMessage => 'لا كلمة مرور لتتذكرها، ورقمك يبقى خاصًا.';
+
+  @override
+  String get authPhoneNewQuestion => 'جديد على Tasky؟';
+
+  @override
+  String get authPhoneCreateAccount => 'إنشاء حساب';
+
+  @override
+  String get authPhoneContinue => 'متابعة';
+
+  @override
+  String get authCodeNetworkHint => 'تأكد أيضًا من أن هاتفك متصل بالشبكة.';
+
+  @override
+  String get authCodeSafetyTitle => 'احتفظ برمزك سرًا';
+
+  @override
+  String get authDetailsPhotoTitle => 'إضافة صورة';
+
+  @override
+  String get authDetailsPhotoSubtitle => 'اختياري · يمكنك إضافتها لاحقًا';
+
+  @override
+  String get authDetailsTermsBefore => 'أوافق على ';
+
+  @override
+  String get authDetailsTermsLink => 'شروط الاستخدام';
+
+  @override
+  String get authDetailsTermsBetween => ' و';
+
+  @override
+  String get authDetailsPrivacyLink => 'سياسة الخصوصية';
+
+  @override
+  String get authDetailsTermsAfter => '.';
+
+  @override
+  String get authDetailsHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get authDetailsSignIn => 'تسجيل الدخول';
+
+  @override
+  String get authComingSoon => 'متاح قريبًا.';
 
   @override
   String get commonComingSoon => 'متاح قريبًا.';
@@ -574,4 +613,348 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileVerifyChoosePhoto => 'اختيار صورة';
+
+  @override
+  String get providerSearchTitle => 'البحث عن مقدّم خدمة';
+
+  @override
+  String get providerSearchHint => 'الاسم أو المهارة';
+
+  @override
+  String get providerSearchCategory => 'الفئة';
+
+  @override
+  String get providerSearchCity => 'المدينة';
+
+  @override
+  String get providerSearchBadge => 'الشارة';
+
+  @override
+  String get providerSearchRating4 => 'تقييم 4+';
+
+  @override
+  String get providerSearchAllCategories => 'كل الفئات';
+
+  @override
+  String get providerSearchAllCities => 'كل المدن';
+
+  @override
+  String get providerSearchAnyBadge => 'كل الملفات';
+
+  @override
+  String get providerSearchResults => 'النتائج';
+
+  @override
+  String get providerSearchNew => 'جديد';
+
+  @override
+  String providerSearchTasksDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة منجزة',
+      few: '$count مهام منجزة',
+      two: 'مهمتان منجزتان',
+      one: 'مهمة واحدة منجزة',
+      zero: 'لا توجد مهام منجزة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String providerSearchPage(int page, int total) {
+    return 'الصفحة $page من $total';
+  }
+
+  @override
+  String get providerSearchPrevious => 'الصفحة السابقة';
+
+  @override
+  String get providerSearchNext => 'الصفحة التالية';
+
+  @override
+  String get providerSearchEmptyTitle => 'لم يتم العثور على مقدّم خدمة';
+
+  @override
+  String get providerSearchEmptyMessage => 'جرّب كلمة أخرى أو أزل بعض الفلاتر.';
+
+  @override
+  String get providerSearchReset => 'إعادة ضبط الفلاتر';
+
+  @override
+  String get homeTabHome => 'الرئيسية';
+
+  @override
+  String get homeTabTasks => 'مهامي';
+
+  @override
+  String get homeTabMessages => 'الرسائل';
+
+  @override
+  String get homeTabProfile => 'الملف';
+
+  @override
+  String get homeModeClient => 'عميل';
+
+  @override
+  String get homeModeProvider => 'مقدّم خدمة';
+
+  @override
+  String get homeNotificationsTooltip => 'الإشعارات';
+
+  @override
+  String get homeProfileTooltip => 'ملفي الشخصي';
+
+  @override
+  String get homeClientBadge => 'واجهة العميل';
+
+  @override
+  String get homeClientTitle => 'ما الذي تريد تفويضه اليوم؟';
+
+  @override
+  String get homeClientSubtitle =>
+      'انشر مهمتك في دقيقتين واستقبل عروضًا من طلاب ومقدّمي خدمات مؤهلين.';
+
+  @override
+  String get homePostTask => 'نشر مهمة';
+
+  @override
+  String get homeStatActiveTasks => 'المهام النشطة';
+
+  @override
+  String get homeStatApplications => 'الطلبات';
+
+  @override
+  String get homeStatNew => 'جديدة';
+
+  @override
+  String get homeCategoriesTitle => 'الفئات';
+
+  @override
+  String get homeCategoriesAll => 'كل التخصصات';
+
+  @override
+  String get homeProvidersTitle => 'البحث عن مقدّم خدمة';
+
+  @override
+  String get homeProvidersSubtitle => 'مواهب موثّقة في الجزائر';
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
+
+  @override
+  String get homeViewProfile => 'عرض الملف';
+
+  @override
+  String get homeNoProviders => 'لا يوجد مقدّمو خدمة حاليًا.';
+
+  @override
+  String get homeActiveTitle => 'المهام النشطة';
+
+  @override
+  String homeSeeAllCount(int count) {
+    return 'عرض الكل ($count)';
+  }
+
+  @override
+  String get homeNoActiveTitle => 'لا توجد مهام نشطة';
+
+  @override
+  String get homeNoActiveMessage => 'انشر مهمة لتستقبل العروض.';
+
+  @override
+  String homePostedAgo(String time) {
+    return 'نُشرت $time';
+  }
+
+  @override
+  String get homeRemote => 'عن بُعد';
+
+  @override
+  String get homeInPerson => 'حضوريًا';
+
+  @override
+  String homeDeadline(String date, String left) {
+    return '$date ($left)';
+  }
+
+  @override
+  String homeApplicationsReceived(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلبًا',
+      few: '$count طلبات',
+      two: 'طلبان',
+      one: 'طلب واحد',
+      zero: 'لا توجد طلبات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeTaskProvider(String name) {
+    return 'مقدّم الخدمة: $name';
+  }
+
+  @override
+  String get homeOpenTask => 'عرض';
+
+  @override
+  String get homeFollowTask => 'متابعة';
+
+  @override
+  String get homeProviderBadge => 'فضاء مقدّم الخدمة';
+
+  @override
+  String get homeProviderTitle => 'اعثر على مهام تناسب مهاراتك';
+
+  @override
+  String get homeProviderSubtitle =>
+      'اكتشف فرصًا موثوقة من عملاء في كل أنحاء الجزائر وقدّم طلبك ببضع نقرات.';
+
+  @override
+  String get homeBrowseTasks => 'تصفّح المهام';
+
+  @override
+  String get homeSearchTasksHint => 'ابحث بالعنوان أو المهارة أو الولاية…';
+
+  @override
+  String homeAllCount(String count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String get homeDirectRequestLabel => 'طلب مباشر';
+
+  @override
+  String get homeDirectIgnore => 'تجاهل';
+
+  @override
+  String get homeDirectView => 'عرض العرض';
+
+  @override
+  String get homeDirectDeclineTitle => 'تجاهل هذا الطلب؟';
+
+  @override
+  String homeDirectDeclineMessage(String name) {
+    return 'سيتم إعلام $name بأنك لن تتولى هذه المهمة.';
+  }
+
+  @override
+  String get homeDirectDeclineCancel => 'إلغاء';
+
+  @override
+  String get homeDirectDeclined => 'تم تجاهل الطلب.';
+
+  @override
+  String get homeCompleteTitle => 'أكمل ملفك الشخصي';
+
+  @override
+  String homeCompletePercent(int percent) {
+    return '$percent٪';
+  }
+
+  @override
+  String get homeCompleteSkills => 'اختر مهاراتك لتصلك مهام مناسبة.';
+
+  @override
+  String get homeCompleteBio => 'أضف نبذة لتعريف العملاء بك.';
+
+  @override
+  String homeCompletePortfolio(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أضف $count أمثلة من أعمالك لزيادة فرص قبولك لدى العملاء.',
+      two: 'أضف مثالين من أعمالك لزيادة فرص قبولك لدى العملاء.',
+      one: 'أضف مثالًا واحدًا من أعمالك لزيادة فرص قبولك لدى العملاء.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeCompleteBadge => 'وثّق ملفك الشخصي لطمأنة العملاء.';
+
+  @override
+  String get homeCompleteProfileButton => 'إكمال ملفي';
+
+  @override
+  String get homeCompletePortfolioButton => 'إكمال معرض الأعمال';
+
+  @override
+  String get homeCompleteVerifyButton => 'توثيق ملفي الشخصي';
+
+  @override
+  String homeTasksInProgress(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة قيد التنفيذ',
+      few: '$count مهام قيد التنفيذ',
+      two: 'مهمتان قيد التنفيذ',
+      one: 'مهمة واحدة قيد التنفيذ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeApplicationsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count طلبًا',
+      few: '$count طلبات',
+      two: 'طلبان',
+      one: 'طلب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeNextStep(String date) {
+    return 'الخطوة التالية: التسليم يوم $date';
+  }
+
+  @override
+  String get homeManage => 'إدارة';
+
+  @override
+  String get homeRecommendedTitle => 'مهام تناسب مهاراتك';
+
+  @override
+  String homeRecommendedSubtitle(String skills) {
+    return 'حسب مهاراتك: $skills';
+  }
+
+  @override
+  String get homeRecommendedLatest => 'أحدث المهام';
+
+  @override
+  String homeDue(String date) {
+    return 'الموعد $date';
+  }
+
+  @override
+  String homeOffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عرضًا',
+      few: '$count عروض',
+      two: 'عرضان',
+      one: 'عرض واحد',
+      zero: 'لا توجد عروض',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeBudgetLabel => 'الميزانية المقترحة';
+
+  @override
+  String get homeNoTasksTitle => 'لا توجد مهام حاليًا';
+
+  @override
+  String get homeNoTasksMessage => 'عد قريبًا أو أضف مهارات إلى ملفك الشخصي.';
 }

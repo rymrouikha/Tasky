@@ -148,8 +148,18 @@ class ProviderCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 avatar,
-                const Spacer(),
-                if (badges.isNotEmpty) badges.first,
+                const SizedBox(width: AppDimensions.spacingS),
+                // A long badge label shrinks instead of overflowing.
+                if (badges.isNotEmpty)
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.topEnd,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: badges.first,
+                      ),
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 10),
@@ -179,8 +189,18 @@ class ProviderCard extends StatelessWidget {
             const SizedBox(height: AppDimensions.spacingM),
             Row(
               children: [
-                AppRating(value: ratingValue!, countLabel: ratingCount),
-                const Spacer(),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: AppRating(
+                        value: ratingValue!,
+                        countLabel: ratingCount,
+                      ),
+                    ),
+                  ),
+                ),
                 AppTextButton(
                   label: viewProfileLabel!,
                   onPressed: onViewProfile,

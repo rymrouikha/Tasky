@@ -376,5 +376,187 @@
   "providerSearchNext": "Page suivante",
   "providerSearchEmptyTitle": "Aucun prestataire trouvé",
   "providerSearchEmptyMessage": "Essayez un autre mot-clé ou retirez des filtres.",
-  "providerSearchReset": "Réinitialiser les filtres"
+  "providerSearchReset": "Réinitialiser les filtres",
+  "homeTabHome": "Accueil",
+  "@homeTabHome": {
+    "description": "Bottom bar tabs (H1/H2 shell)."
+  },
+  "homeTabTasks": "Mes Missions",
+  "homeTabMessages": "Messages",
+  "homeTabProfile": "Profil",
+  "homeModeClient": "Client",
+  "homeModeProvider": "Prestataire",
+  "homeNotificationsTooltip": "Notifications",
+  "homeProfileTooltip": "Mon profil",
+  "homeClientBadge": "Vue Client",
+  "homeClientTitle": "Que souhaitez-vous déléguer aujourd'hui ?",
+  "homeClientSubtitle": "Publiez votre mission en 2 minutes et recevez des propositions d'étudiants et prestataires qualifiés.",
+  "homePostTask": "Poster une mission",
+  "homeStatActiveTasks": "Missions actives",
+  "homeStatApplications": "Candidatures",
+  "homeStatNew": "Nouvelles",
+  "homeCategoriesTitle": "Catégories",
+  "homeCategoriesAll": "Toutes les spécialités",
+  "homeProvidersTitle": "Trouver un prestataire",
+  "homeProvidersSubtitle": "Talents certifiés et vérifiés en Algérie",
+  "homeSeeAll": "Voir tout",
+  "homeViewProfile": "Voir profil",
+  "homeNoProviders": "Aucun prestataire pour le moment.",
+  "homeActiveTitle": "Missions actives",
+  "homeSeeAllCount": "Voir tout ({count})",
+  "@homeSeeAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoActiveTitle": "Aucune mission active",
+  "homeNoActiveMessage": "Publiez une mission pour recevoir des propositions.",
+  "homePostedAgo": "Publiée {time}",
+  "@homePostedAgo": {
+    "description": "time comes from AppFormat.timeAgo, e.g. il y a 2 h.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRemote": "À distance",
+  "homeInPerson": "Sur place",
+  "homeDeadline": "{date} ({left})",
+  "@homeDeadline": {
+    "description": "date = short date, left = AppFormat.daysLeft.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "homeApplicationsReceived": "{count, plural, =0{Aucune candidature} =1{1 candidature reçue} other{{count} candidatures reçues}}",
+  "@homeApplicationsReceived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTaskProvider": "Prestataire : {name}",
+  "@homeTaskProvider": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOpenTask": "Consulter",
+  "homeFollowTask": "Suivre",
+  "homeProviderBadge": "Espace Prestataire",
+  "homeProviderTitle": "Trouvez des missions adaptées à vos compétences",
+  "homeProviderSubtitle": "Découvrez des opportunités vérifiées de clients à travers toute l'Algérie et postulez en quelques clics.",
+  "homeBrowseTasks": "Parcourir les missions",
+  "homeSearchTasksHint": "Rechercher par titre, compétence, wilaya…",
+  "homeAllCount": "Toutes ({count})",
+  "@homeAllCount": {
+    "description": "count is already formatted.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDirectRequestLabel": "Demande directe reçue",
+  "homeDirectIgnore": "Ignorer",
+  "homeDirectView": "Voir l'offre",
+  "homeDirectDeclineTitle": "Ignorer cette demande ?",
+  "homeDirectDeclineMessage": "{name} sera informé(e) que vous ne prenez pas cette mission.",
+  "@homeDirectDeclineMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDirectDeclineCancel": "Annuler",
+  "homeDirectDeclined": "Demande ignorée.",
+  "homeCompleteTitle": "Complétez votre profil",
+  "homeCompletePercent": "{percent} %",
+  "@homeCompletePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCompleteSkills": "Choisissez vos compétences pour recevoir des missions adaptées.",
+  "homeCompleteBio": "Ajoutez une bio pour vous présenter aux clients.",
+  "homeCompletePortfolio": "{count, plural, =1{Ajoutez 1 exemple de réalisation pour augmenter vos chances d'acceptation par les clients.} other{Ajoutez {count} exemples de réalisations pour augmenter vos chances d'acceptation par les clients.}}",
+  "@homeCompletePortfolio": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCompleteBadge": "Faites vérifier votre profil pour rassurer les clients.",
+  "homeCompleteProfileButton": "Compléter mon profil",
+  "homeCompletePortfolioButton": "Compléter le portfolio",
+  "homeCompleteVerifyButton": "Faire vérifier mon profil",
+  "homeTasksInProgress": "{count, plural, =1{1 mission en cours} other{{count} missions en cours}}",
+  "@homeTasksInProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeApplicationsSent": "{count, plural, =1{1 candidature} other{{count} candidatures}}",
+  "@homeApplicationsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNextStep": "Prochaine étape : livrable le {date}",
+  "@homeNextStep": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeManage": "Gérer",
+  "homeRecommendedTitle": "Missions selon vos compétences",
+  "homeRecommendedSubtitle": "Basé sur vos compétences : {skills}",
+  "@homeRecommendedSubtitle": {
+    "placeholders": {
+      "skills": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRecommendedLatest": "Les missions les plus récentes",
+  "homeDue": "Échéance {date}",
+  "@homeDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOffers": "{count, plural, =0{Aucune offre} =1{1 offre} other{{count} offres}}",
+  "@homeOffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBudgetLabel": "Budget proposé",
+  "homeNoTasksTitle": "Aucune mission pour le moment",
+  "homeNoTasksMessage": "Revenez bientôt ou ajoutez des compétences à votre profil."
 }

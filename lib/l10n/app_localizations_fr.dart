@@ -126,41 +126,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authLanguageFrench => 'Français';
 
   @override
-  String get authPhoneTitle => 'Votre numéro de téléphone';
+  String get authPhoneTitle => 'Bienvenue sur Tasky';
 
   @override
   String get authPhoneSubtitle =>
-      'Nous vous enverrons un code à 6 chiffres par SMS.';
+      'Connectez-vous ou créez un compte avec votre numéro de téléphone.';
 
   @override
   String get authPhoneLabel => 'Numéro de téléphone';
 
   @override
-  String get authPhoneHint => '5XX XX XX XX';
+  String get authPhoneHint => '5XX XXX XXX';
 
   @override
   String get authPhoneInvalid => 'Entrez les 9 chiffres après +213.';
 
   @override
-  String get authPhonePrivacyTitle => 'Votre numéro reste privé';
+  String get authCodeTitle => 'Vérifiez votre numéro';
 
   @override
-  String get authPhonePrivacyMessage =>
-      'Il n\'apparaît jamais sur votre profil. Il est partagé uniquement avec la personne avec qui vous travaillez, une fois la tâche attribuée.';
+  String get authCodeSubtitle => 'Saisissez le code à 6 chiffres envoyé au';
 
   @override
-  String get authPhoneSendCode => 'Recevoir le code';
-
-  @override
-  String get authCodeTitle => 'Entrez le code';
-
-  @override
-  String authCodeSubtitle(String phone) {
-    return 'Nous avons envoyé un code à 6 chiffres au $phone.';
-  }
-
-  @override
-  String get authCodeFieldLabel => 'Code à 6 chiffres';
+  String get authCodeFieldLabel => 'Code SMS';
 
   @override
   String get authCodeWrong => 'Code incorrect. Vérifiez-le et réessayez.';
@@ -169,8 +157,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authCodeResend => 'Renvoyer le code';
 
   @override
-  String authCodeResendIn(int seconds) {
-    return 'Renvoyer le code dans $seconds s';
+  String authCodeResendIn(String time) {
+    return 'Renvoyer le code dans $time';
   }
 
   @override
@@ -181,17 +169,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authCodeSafetyMessage =>
-      'Tasky ne vous demandera jamais ce code. Ne le partagez avec personne.';
+      'Tasky ne vous demandera jamais ce code par téléphone.';
 
   @override
-  String get authCodeVerify => 'Vérifier';
+  String get authCodeVerify => 'Vérifier et continuer';
 
   @override
-  String get authDetailsTitle => 'Vos informations';
+  String get authDetailsTitle => 'Un profil, et c\'est parti';
 
   @override
   String get authDetailsSubtitle =>
-      'C\'est ce que les autres verront sur votre profil.';
+      'Votre numéro est vérifié. Présentez-vous à la communauté Tasky.';
 
   @override
   String get authDetailsNameLabel => 'Nom complet';
@@ -211,10 +199,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authDetailsCityRequired => 'Choisissez une ville.';
-
-  @override
-  String get authDetailsTerms =>
-      'J\'accepte les conditions d\'utilisation et la politique de confidentialité de Tasky.';
 
   @override
   String get authDetailsTermsRequired =>
@@ -259,6 +243,63 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authSkillsSkip => 'Passer';
+
+  @override
+  String get authPhoneHelper =>
+      'Un code de vérification vous sera envoyé par SMS.';
+
+  @override
+  String get authPhoneSafeTitle => 'Simple et sécurisé';
+
+  @override
+  String get authPhoneSafeMessage =>
+      'Aucun mot de passe à retenir. Votre numéro reste privé.';
+
+  @override
+  String get authPhoneNewQuestion => 'Nouveau sur Tasky ?';
+
+  @override
+  String get authPhoneCreateAccount => 'Créer un compte';
+
+  @override
+  String get authPhoneContinue => 'Continuer';
+
+  @override
+  String get authCodeNetworkHint =>
+      'Vérifiez aussi que votre téléphone capte le réseau.';
+
+  @override
+  String get authCodeSafetyTitle => 'Gardez votre code secret';
+
+  @override
+  String get authDetailsPhotoTitle => 'Ajouter une photo';
+
+  @override
+  String get authDetailsPhotoSubtitle => 'Facultatif · À compléter plus tard';
+
+  @override
+  String get authDetailsTermsBefore => 'J\'accepte les ';
+
+  @override
+  String get authDetailsTermsLink => 'Conditions d\'utilisation';
+
+  @override
+  String get authDetailsTermsBetween => ' et la ';
+
+  @override
+  String get authDetailsPrivacyLink => 'Politique de confidentialité';
+
+  @override
+  String get authDetailsTermsAfter => '.';
+
+  @override
+  String get authDetailsHaveAccount => 'Déjà un compte ?';
+
+  @override
+  String get authDetailsSignIn => 'Se connecter';
+
+  @override
+  String get authComingSoon => 'Bientôt disponible.';
 
   @override
   String get commonComingSoon => 'Bientôt disponible.';
@@ -580,4 +621,346 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileVerifyChoosePhoto => 'Choisir une photo';
+
+  @override
+  String get providerSearchTitle => 'Trouver un prestataire';
+
+  @override
+  String get providerSearchHint => 'Nom ou compétence';
+
+  @override
+  String get providerSearchCategory => 'Catégorie';
+
+  @override
+  String get providerSearchCity => 'Ville';
+
+  @override
+  String get providerSearchBadge => 'Badge';
+
+  @override
+  String get providerSearchRating4 => 'Note 4+';
+
+  @override
+  String get providerSearchAllCategories => 'Toutes les catégories';
+
+  @override
+  String get providerSearchAllCities => 'Toutes les villes';
+
+  @override
+  String get providerSearchAnyBadge => 'Tous les profils';
+
+  @override
+  String get providerSearchResults => 'Résultats';
+
+  @override
+  String get providerSearchNew => 'Nouveau';
+
+  @override
+  String providerSearchTasksDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tâches réalisées',
+      one: '1 tâche réalisée',
+      zero: 'Aucune tâche réalisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String providerSearchPage(int page, int total) {
+    return 'Page $page sur $total';
+  }
+
+  @override
+  String get providerSearchPrevious => 'Page précédente';
+
+  @override
+  String get providerSearchNext => 'Page suivante';
+
+  @override
+  String get providerSearchEmptyTitle => 'Aucun prestataire trouvé';
+
+  @override
+  String get providerSearchEmptyMessage =>
+      'Essayez un autre mot-clé ou retirez des filtres.';
+
+  @override
+  String get providerSearchReset => 'Réinitialiser les filtres';
+
+  @override
+  String get homeTabHome => 'Accueil';
+
+  @override
+  String get homeTabTasks => 'Mes Missions';
+
+  @override
+  String get homeTabMessages => 'Messages';
+
+  @override
+  String get homeTabProfile => 'Profil';
+
+  @override
+  String get homeModeClient => 'Client';
+
+  @override
+  String get homeModeProvider => 'Prestataire';
+
+  @override
+  String get homeNotificationsTooltip => 'Notifications';
+
+  @override
+  String get homeProfileTooltip => 'Mon profil';
+
+  @override
+  String get homeClientBadge => 'Vue Client';
+
+  @override
+  String get homeClientTitle => 'Que souhaitez-vous déléguer aujourd\'hui ?';
+
+  @override
+  String get homeClientSubtitle =>
+      'Publiez votre mission en 2 minutes et recevez des propositions d\'étudiants et prestataires qualifiés.';
+
+  @override
+  String get homePostTask => 'Poster une mission';
+
+  @override
+  String get homeStatActiveTasks => 'Missions actives';
+
+  @override
+  String get homeStatApplications => 'Candidatures';
+
+  @override
+  String get homeStatNew => 'Nouvelles';
+
+  @override
+  String get homeCategoriesTitle => 'Catégories';
+
+  @override
+  String get homeCategoriesAll => 'Toutes les spécialités';
+
+  @override
+  String get homeProvidersTitle => 'Trouver un prestataire';
+
+  @override
+  String get homeProvidersSubtitle =>
+      'Talents certifiés et vérifiés en Algérie';
+
+  @override
+  String get homeSeeAll => 'Voir tout';
+
+  @override
+  String get homeViewProfile => 'Voir profil';
+
+  @override
+  String get homeNoProviders => 'Aucun prestataire pour le moment.';
+
+  @override
+  String get homeActiveTitle => 'Missions actives';
+
+  @override
+  String homeSeeAllCount(int count) {
+    return 'Voir tout ($count)';
+  }
+
+  @override
+  String get homeNoActiveTitle => 'Aucune mission active';
+
+  @override
+  String get homeNoActiveMessage =>
+      'Publiez une mission pour recevoir des propositions.';
+
+  @override
+  String homePostedAgo(String time) {
+    return 'Publiée $time';
+  }
+
+  @override
+  String get homeRemote => 'À distance';
+
+  @override
+  String get homeInPerson => 'Sur place';
+
+  @override
+  String homeDeadline(String date, String left) {
+    return '$date ($left)';
+  }
+
+  @override
+  String homeApplicationsReceived(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidatures reçues',
+      one: '1 candidature reçue',
+      zero: 'Aucune candidature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeTaskProvider(String name) {
+    return 'Prestataire : $name';
+  }
+
+  @override
+  String get homeOpenTask => 'Consulter';
+
+  @override
+  String get homeFollowTask => 'Suivre';
+
+  @override
+  String get homeProviderBadge => 'Espace Prestataire';
+
+  @override
+  String get homeProviderTitle =>
+      'Trouvez des missions adaptées à vos compétences';
+
+  @override
+  String get homeProviderSubtitle =>
+      'Découvrez des opportunités vérifiées de clients à travers toute l\'Algérie et postulez en quelques clics.';
+
+  @override
+  String get homeBrowseTasks => 'Parcourir les missions';
+
+  @override
+  String get homeSearchTasksHint => 'Rechercher par titre, compétence, wilaya…';
+
+  @override
+  String homeAllCount(String count) {
+    return 'Toutes ($count)';
+  }
+
+  @override
+  String get homeDirectRequestLabel => 'Demande directe reçue';
+
+  @override
+  String get homeDirectIgnore => 'Ignorer';
+
+  @override
+  String get homeDirectView => 'Voir l\'offre';
+
+  @override
+  String get homeDirectDeclineTitle => 'Ignorer cette demande ?';
+
+  @override
+  String homeDirectDeclineMessage(String name) {
+    return '$name sera informé(e) que vous ne prenez pas cette mission.';
+  }
+
+  @override
+  String get homeDirectDeclineCancel => 'Annuler';
+
+  @override
+  String get homeDirectDeclined => 'Demande ignorée.';
+
+  @override
+  String get homeCompleteTitle => 'Complétez votre profil';
+
+  @override
+  String homeCompletePercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get homeCompleteSkills =>
+      'Choisissez vos compétences pour recevoir des missions adaptées.';
+
+  @override
+  String get homeCompleteBio =>
+      'Ajoutez une bio pour vous présenter aux clients.';
+
+  @override
+  String homeCompletePortfolio(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ajoutez $count exemples de réalisations pour augmenter vos chances d\'acceptation par les clients.',
+      one: 'Ajoutez 1 exemple de réalisation pour augmenter vos chances d\'acceptation par les clients.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeCompleteBadge =>
+      'Faites vérifier votre profil pour rassurer les clients.';
+
+  @override
+  String get homeCompleteProfileButton => 'Compléter mon profil';
+
+  @override
+  String get homeCompletePortfolioButton => 'Compléter le portfolio';
+
+  @override
+  String get homeCompleteVerifyButton => 'Faire vérifier mon profil';
+
+  @override
+  String homeTasksInProgress(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missions en cours',
+      one: '1 mission en cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeApplicationsSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidatures',
+      one: '1 candidature',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeNextStep(String date) {
+    return 'Prochaine étape : livrable le $date';
+  }
+
+  @override
+  String get homeManage => 'Gérer';
+
+  @override
+  String get homeRecommendedTitle => 'Missions selon vos compétences';
+
+  @override
+  String homeRecommendedSubtitle(String skills) {
+    return 'Basé sur vos compétences : $skills';
+  }
+
+  @override
+  String get homeRecommendedLatest => 'Les missions les plus récentes';
+
+  @override
+  String homeDue(String date) {
+    return 'Échéance $date';
+  }
+
+  @override
+  String homeOffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offres',
+      one: '1 offre',
+      zero: 'Aucune offre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeBudgetLabel => 'Budget proposé';
+
+  @override
+  String get homeNoTasksTitle => 'Aucune mission pour le moment';
+
+  @override
+  String get homeNoTasksMessage =>
+      'Revenez bientôt ou ajoutez des compétences à votre profil.';
 }
