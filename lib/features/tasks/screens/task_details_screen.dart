@@ -20,9 +20,12 @@ typedef TaskDetailsAction = void Function(BuildContext context, TaskDetails d);
 ///
 /// Actions handled here: mark as completed, confirm completion, cancel or
 /// close, accept or decline a direct request. Edit and hire again open T3,
-/// rate opens T7. The other actions open screens not built yet and are
-/// parameters; while one is null it shows "Bientôt disponible": apply (T2),
-/// applications (T4), chat (M2), contact links (M3), report (S1).
+/// rate opens T7.
+///
+/// The actions that open other features are callbacks supplied by
+/// `buildTaskDetailsScreen`: apply (T2), applications (T4), chat (M2),
+/// contact links (M3) and report (S1). While one is null, its button shows
+/// "Bientôt disponible".
 class TaskDetailsScreen extends StatelessWidget {
   const TaskDetailsScreen({
     super.key,

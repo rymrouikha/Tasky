@@ -18,8 +18,7 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///
 /// - Accueil shows H1 (client) or H2 (provider) depending on the mode saved
 ///   in [SettingsCubit]; the switch in the header changes it.
-/// - Mes Missions (T6) and Messages (M1) are the real screens by default;
-///   [myTasksTab] / [messagesTab] only replace them in tests or dev galleries.
+/// - Mes Missions (T6) and Messages (M1) are the real screens.
 /// - Profil is P1; its gear opens P5, whose "blocked users" row opens P6.
 ///
 /// A tab is built the first time it is opened and then kept alive, so its
@@ -28,13 +27,9 @@ class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
     this.initialTab = HomeTab.home,
-    this.myTasksTab,
-    this.messagesTab,
   });
 
   final HomeTab initialTab;
-  final Widget? myTasksTab;
-  final Widget? messagesTab;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -91,8 +86,8 @@ class _HomeShellState extends State<HomeShell> {
                 onOpenNotifications: _openNotifications,
               ),
       ),
-      HomeTab.myTasks => widget.myTasksTab ?? const MyTasksScreen(),
-      HomeTab.messages => widget.messagesTab ?? const MessagesScreen(),
+      HomeTab.myTasks => const MyTasksScreen(),
+      HomeTab.messages => const MessagesScreen(),
       HomeTab.profile => MyProfileScreen(onOpenSettings: _openSettings),
     };
   }

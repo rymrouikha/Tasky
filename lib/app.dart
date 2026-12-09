@@ -20,10 +20,9 @@ class TaskyApp extends StatelessWidget {
   ///
   /// [locale] forces a locale (widget tests); otherwise the language saved in
   /// the settings applies, or the system locale before one is chosen.
+  /// [home] replaces [AppStartScreen] as the first screen (widget tests).
   /// [repositories] replaces the default in-memory data, already signed in
   /// (pass `AppRepositories.inMemory()` to start at the welcome screen).
-  /// [home] replaces [AppStartScreen] as the first screen (dev launchers in
-  /// `lib/dev/`, widget tests).
   const TaskyApp({super.key, this.locale, this.repositories, this.home});
 
   final Locale? locale;
