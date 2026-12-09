@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tasky/app.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 /// Application entry point.
 ///
@@ -8,6 +10,12 @@ import 'package:tasky/app.dart';
 /// 
 /// Run with `--dart-define=SIGNED_OUT=true` to start at the welcome screen.
 const _signedOut = bool.fromEnvironment('SIGNED_OUT');
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(const TaskyApp());
 }
