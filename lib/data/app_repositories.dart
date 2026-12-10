@@ -33,10 +33,13 @@ class AppRepositories {
   /// welcome screen is skipped too.
   /// [latency] is the artificial delay of every call (use [Duration.zero] in
   /// tests). [clock] replaces "now", so tests can freeze time.
+  /// [settings] replaces the in-memory device settings (the app passes the
+  /// sqflite-backed `SqliteSettingsRepository`; tests leave it null).
   factory AppRepositories.inMemory({
     bool signedIn = false,
     Duration latency = const Duration(milliseconds: 350),
     DateTime Function()? clock,
+    SettingsRepository? settings,
   }) {
     final db = InMemoryDatabase(latency: latency, clock: clock ?? DateTime.now);
     SeedData.populate(db);
@@ -51,9 +54,11 @@ class AppRepositories {
       messages: InMemoryMessageRepository(db),
       notifications: InMemoryNotificationRepository(db),
       safety: InMemorySafetyRepository(db),
-      settings: InMemorySettingsRepository(
-        initial: AppSettings(languageCode: signedIn ? 'fr' : null),
-      ),
+      settings:
+          settings ??
+          InMemorySettingsRepository(
+            initial: AppSettings(languageCode: signedIn ? 'fr' : null),
+          ),
     );
   }
 
@@ -63,12 +68,13 @@ class AppRepositories {
   /// slot is wired to the in-memory implementation (sharing one
   /// [InMemoryDatabase], exactly like [AppRepositories.inMemory]). When a
   /// Firebase repository is ready, swap its line for the commented one above
-  /// it. [signedIn] has the same meaning as in [AppRepositories.inMemory],
-  /// while auth is still in memory.
+  /// it. [signedIn] and [settings] have the same meaning as in
+  /// [AppRepositories.inMemory] (signedIn only while auth is in memory).
   factory AppRepositories.firebase({
     required FirebaseFirestore firestore,
     required FirebaseAuth auth,
     bool signedIn = false,
+    SettingsRepository? settings,
   }) {
     final db = InMemoryDatabase(
       latency: const Duration(milliseconds: 350),
@@ -94,10 +100,12 @@ class AppRepositories {
       notifications: InMemoryNotificationRepository(db),
       // safety: FirebaseSafetyRepository(firestore),
       safety: InMemorySafetyRepository(db),
-      // Device settings stay local (they are not account data).
-      settings: InMemorySettingsRepository(
-        initial: AppSettings(languageCode: signedIn ? 'fr' : null),
-      ),
+      // Device settings stay local: they are not account data.
+      settings:
+          settings ??
+          InMemorySettingsRepository(
+            initial: AppSettings(languageCode: signedIn ? 'fr' : null),
+          ),
     );
   }
 
