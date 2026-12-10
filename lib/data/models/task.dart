@@ -1,4 +1,5 @@
 import 'package:tasky/data/models/enums.dart';
+import 'package:tasky/data/models/map_reader.dart';
 
 /// A task posted by a client (features F4 and F8).
 ///
@@ -28,6 +29,29 @@ class Task {
     this.providerMarkedDone = false,
     this.cancelReason,
   });
+
+  /// Reads a map written by [toMap]; [id] is the document id. Throws a
+  /// `RepositoryException` on bad data.
+  factory Task.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'Task');
+    return Task(
+      id: id,
+      ownerId: r.string('ownerId'),
+      title: r.string('title'),
+      description: r.string('description'),
+      category: r.enumValue('category', TaskCategory.values),
+      budget: r.integer('budget'),
+      deadline: r.date('deadline'),
+      mode: r.enumValue('mode', WorkMode.values),
+      createdAt: r.date('createdAt'),
+      city: r.stringOrNull('city'),
+      status: r.enumValue('status', TaskStatus.values),
+      assignedProviderId: r.stringOrNull('assignedProviderId'),
+      directRequestToId: r.stringOrNull('directRequestToId'),
+      providerMarkedDone: r.boolean('providerMarkedDone'),
+      cancelReason: r.stringOrNull('cancelReason'),
+    );
+  }
 
   final String id;
 
@@ -112,6 +136,24 @@ class Task {
       cancelReason: cancelReason ?? this.cancelReason,
     );
   }
+
+  /// Every field except [id] (the document id).
+  Map<String, Object?> toMap() => {
+    'ownerId': ownerId,
+    'title': title,
+    'description': description,
+    'category': category.name,
+    'budget': budget,
+    'deadline': deadline.millisecondsSinceEpoch,
+    'mode': mode.name,
+    'createdAt': createdAt.millisecondsSinceEpoch,
+    'city': ?city,
+    'status': status.name,
+    'assignedProviderId': ?assignedProviderId,
+    'directRequestToId': ?directRequestToId,
+    'providerMarkedDone': providerMarkedDone,
+    'cancelReason': ?cancelReason,
+  };
 
   @override
   bool operator ==(Object other) => other is Task && other.id == id;

@@ -1,4 +1,5 @@
 import 'package:tasky/data/models/enums.dart';
+import 'package:tasky/data/models/map_reader.dart';
 
 /// One entry of the in-app notification list (feature F11).
 ///
@@ -18,6 +19,22 @@ class AppNotification {
     this.actorName,
     this.isRead = false,
   });
+
+  /// Reads a map written by [toMap]; [id] is the document id. Throws a
+  /// `RepositoryException` on bad data.
+  factory AppNotification.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'AppNotification');
+    return AppNotification(
+      id: id,
+      userId: r.string('userId'),
+      type: r.enumValue('type', NotificationType.values),
+      createdAt: r.date('createdAt'),
+      taskId: r.stringOrNull('taskId'),
+      taskTitle: r.stringOrNull('taskTitle'),
+      actorName: r.stringOrNull('actorName'),
+      isRead: r.boolean('isRead'),
+    );
+  }
 
   final String id;
 
@@ -48,6 +65,17 @@ class AppNotification {
       isRead: isRead ?? this.isRead,
     );
   }
+
+  /// Every field except [id] (the document id).
+  Map<String, Object?> toMap() => {
+    'userId': userId,
+    'type': type.name,
+    'createdAt': createdAt.millisecondsSinceEpoch,
+    'taskId': ?taskId,
+    'taskTitle': ?taskTitle,
+    'actorName': ?actorName,
+    'isRead': isRead,
+  };
 
   @override
   bool operator ==(Object other) => other is AppNotification && other.id == id;
