@@ -9,7 +9,10 @@ plugins {
 
 android {
     namespace = "dz.ensia.tasky"
-    compileSdk = flutter.compileSdkVersion
+    // AndroidX libraries pulled in by the Firebase/notification plugins
+    // (androidx.core 1.19+) require compiling against API 37. targetSdk and
+    // minSdk are unchanged.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
