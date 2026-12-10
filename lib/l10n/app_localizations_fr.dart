@@ -1441,6 +1441,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsCancel => 'Annuler';
 
   @override
+  String get settingsDebugSeed =>
+      'Remplir Firestore avec les données de démo (debug)';
+
+  @override
+  String get settingsDebugSeedDone =>
+      'Données de démo envoyées vers Firestore.';
+
+  @override
+  String get settingsDebugSeedSkipped =>
+      'Firestore contient déjà les données de démo.';
+
+  @override
   String settingsVersion(String version) {
     return 'Tasky · version $version';
   }
@@ -1456,6 +1468,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonSeeMore => 'Afficher plus';
+
+  @override
+  String get commonOfflineBanner => 'Hors ligne · données enregistrées';
 
   @override
   String get tasksBrowseTitle => 'Parcourir les tâches';

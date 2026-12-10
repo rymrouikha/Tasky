@@ -1430,6 +1430,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCancel => 'إلغاء';
 
   @override
+  String get settingsDebugSeed => 'ملء Firestore ببيانات العرض (تصحيح)';
+
+  @override
+  String get settingsDebugSeedDone => 'تم إرسال بيانات العرض إلى Firestore.';
+
+  @override
+  String get settingsDebugSeedSkipped =>
+      'يحتوي Firestore على بيانات العرض مسبقًا.';
+
+  @override
   String settingsVersion(String version) {
     return 'Tasky · الإصدار $version';
   }
@@ -1445,6 +1455,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonSeeMore => 'عرض المزيد';
+
+  @override
+  String get commonOfflineBanner => 'غير متصل · بيانات محفوظة';
 
   @override
   String get tasksBrowseTitle => 'تصفح المهام';

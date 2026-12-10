@@ -2498,6 +2498,24 @@ abstract class AppLocalizations {
   /// **'Annuler'**
   String get settingsCancel;
 
+  /// No description provided for @settingsDebugSeed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplir Firestore avec les données de démo (debug)'**
+  String get settingsDebugSeed;
+
+  /// No description provided for @settingsDebugSeedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données de démo envoyées vers Firestore.'**
+  String get settingsDebugSeedDone;
+
+  /// No description provided for @settingsDebugSeedSkipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Firestore contient déjà les données de démo.'**
+  String get settingsDebugSeedSkipped;
+
   /// No description provided for @settingsVersion.
   ///
   /// In fr, this message translates to:
@@ -2527,6 +2545,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Afficher plus'**
   String get commonSeeMore;
+
+  /// No description provided for @commonOfflineBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne · données enregistrées'**
+  String get commonOfflineBanner;
 
   /// H3 browse tasks.
   ///

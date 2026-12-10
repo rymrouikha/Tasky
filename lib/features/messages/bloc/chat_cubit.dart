@@ -59,7 +59,7 @@ class ChatCubit extends Cubit<ChatState> {
   StreamSubscription<List<Message>>? _subscription;
 
   Future<void> load() async {
-    emit(ChatState(status: ChatStatus.loading, details: state.details));
+    emit(ChatState(details: state.details));
     try {
       final details = await _repos.tasks.details(
         taskId: taskId,

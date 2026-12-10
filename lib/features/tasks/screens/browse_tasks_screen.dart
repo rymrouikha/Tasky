@@ -174,7 +174,7 @@ class _BrowseTasksViewState extends State<_BrowseTasksView> {
                     retryLabel: l10n.commonRetry,
                     onRetry: cubit.load,
                   ),
-                  BrowseTasksStatus.loading => const AppSkeletonList(count: 4),
+                  BrowseTasksStatus.loading => const AppSkeletonList(),
                   BrowseTasksStatus.loaded when state.tasks.isEmpty =>
                     AppEmptyState(
                       icon: Icons.search_off_rounded,

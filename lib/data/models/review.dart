@@ -1,4 +1,5 @@
 import 'package:tasky/data/models/enums.dart';
+import 'package:tasky/data/models/map_reader.dart';
 
 /// A rating (1-5) and an optional short comment about the other person on a
 /// completed task (feature F10). One review per person per task.
@@ -14,6 +15,23 @@ class Review {
     this.comment = '',
     this.taskTitle,
   });
+
+  /// Reads a map written by [toMap]; [id] is the document id. Throws a
+  /// `RepositoryException` on bad data.
+  factory Review.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'Review');
+    return Review(
+      id: id,
+      taskId: r.string('taskId'),
+      authorId: r.string('authorId'),
+      targetId: r.string('targetId'),
+      targetRole: r.enumValue('targetRole', ReviewRole.values),
+      rating: r.integer('rating'),
+      createdAt: r.date('createdAt'),
+      comment: r.stringOrNull('comment') ?? '',
+      taskTitle: r.stringOrNull('taskTitle'),
+    );
+  }
 
   final String id;
   final String taskId;
@@ -34,6 +52,18 @@ class Review {
   /// Snapshot of the task title when the review was written, so a review card
   /// can say "Amina B. · Affiche pour le club" without loading the task.
   final String? taskTitle;
+
+  /// Every field except [id] (the document id).
+  Map<String, Object?> toMap() => {
+    'taskId': taskId,
+    'authorId': authorId,
+    'targetId': targetId,
+    'targetRole': targetRole.name,
+    'rating': rating,
+    'comment': comment,
+    'createdAt': createdAt.millisecondsSinceEpoch,
+    'taskTitle': ?taskTitle,
+  };
 
   @override
   bool operator ==(Object other) => other is Review && other.id == id;

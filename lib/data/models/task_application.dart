@@ -1,4 +1,5 @@
 import 'package:tasky/data/models/enums.dart';
+import 'package:tasky/data/models/map_reader.dart';
 
 /// A provider's application to an open task (matching mode 1, feature F6).
 ///
@@ -18,6 +19,20 @@ class TaskApplication {
     this.status = ApplicationStatus.pending,
   });
 
+  /// Reads a map written by [toMap]; [id] is the document id. Throws a
+  /// `RepositoryException` on bad data.
+  factory TaskApplication.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'TaskApplication');
+    return TaskApplication(
+      id: id,
+      taskId: r.string('taskId'),
+      applicantId: r.string('applicantId'),
+      message: r.string('message'),
+      createdAt: r.date('createdAt'),
+      status: r.enumValue('status', ApplicationStatus.values),
+    );
+  }
+
   final String id;
   final String taskId;
   final String applicantId;
@@ -35,6 +50,15 @@ class TaskApplication {
       status: status ?? this.status,
     );
   }
+
+  /// Every field except [id] (the document id).
+  Map<String, Object?> toMap() => {
+    'taskId': taskId,
+    'applicantId': applicantId,
+    'message': message,
+    'createdAt': createdAt.millisecondsSinceEpoch,
+    'status': status.name,
+  };
 
   @override
   bool operator ==(Object other) => other is TaskApplication && other.id == id;

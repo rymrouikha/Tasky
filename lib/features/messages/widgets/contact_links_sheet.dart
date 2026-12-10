@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/theme/app_colors.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Opens M3, the contact links sheet of an assigned task.
 Future<void> showContactLinksSheet(

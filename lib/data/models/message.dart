@@ -1,4 +1,5 @@
 import 'package:tasky/data/models/app_user.dart';
+import 'package:tasky/data/models/map_reader.dart';
 import 'package:tasky/data/models/task.dart';
 
 /// One text message in the chat of a task (feature F9).
@@ -11,11 +12,32 @@ class Message {
     required this.sentAt,
   });
 
+  /// Reads a map written by [toMap]; [id] is the document id. Throws a
+  /// `RepositoryException` on bad data.
+  factory Message.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'Message');
+    return Message(
+      id: id,
+      taskId: r.string('taskId'),
+      senderId: r.string('senderId'),
+      text: r.string('text'),
+      sentAt: r.date('sentAt'),
+    );
+  }
+
   final String id;
   final String taskId;
   final String senderId;
   final String text;
   final DateTime sentAt;
+
+  /// Every field except [id] (the document id).
+  Map<String, Object?> toMap() => {
+    'taskId': taskId,
+    'senderId': senderId,
+    'text': text,
+    'sentAt': sentAt.millisecondsSinceEpoch,
+  };
 
   @override
   bool operator ==(Object other) => other is Message && other.id == id;

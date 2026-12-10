@@ -210,7 +210,7 @@ class _ChatViewState extends State<_ChatView> {
               retryLabel: l10n.commonRetry,
               onRetry: cubit.load,
             ),
-            ChatStatus.loading => const AppSkeletonList(count: 4),
+            ChatStatus.loading => const AppSkeletonList(),
             ChatStatus.ready => Column(
               children: [
                 if (task != null)

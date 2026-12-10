@@ -1,5 +1,7 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/bloc/connectivity_cubit.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
 import 'package:tasky/core/theme/app_theme.dart';
 import 'package:tasky/data/data.dart';
@@ -12,7 +14,8 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///
 /// Centralizes app-wide configuration:
 /// - Theme tokens from `core/theme/`
-/// - The [AppRepositories] container and the global [SettingsCubit]
+/// - The [AppRepositories] container, the global [SettingsCubit] and the
+///   [ConnectivityCubit] behind the offline banner
 /// - French (`fr`, LTR) and Arabic (`ar`, RTL) localization from `l10n/`;
 ///   the locale follows the language saved in the settings.
 class TaskyApp extends StatelessWidget {
@@ -23,17 +26,36 @@ class TaskyApp extends StatelessWidget {
   /// [home] replaces [AppStartScreen] as the first screen (widget tests).
   /// [repositories] replaces the default in-memory data, already signed in
   /// (pass `AppRepositories.inMemory()` to start at the welcome screen).
-  const TaskyApp({super.key, this.locale, this.repositories, this.home});
+  /// [connectivityChanges] feeds [ConnectivityCubit]; `main.dart` passes
+  /// `Connectivity().onConnectivityChanged`. When null the app is always
+  /// online (widget tests, no platform plugin needed).
+  const TaskyApp({
+    super.key,
+    this.locale,
+    this.repositories,
+    this.home,
+    this.connectivityChanges,
+  });
 
   final Locale? locale;
   final AppRepositories? repositories;
   final Widget? home;
+  final Stream<List<ConnectivityResult>>? connectivityChanges;
 
   @override
   Widget build(BuildContext context) {
-    final app = BlocProvider<SettingsCubit>(
-      create: (context) =>
-          SettingsCubit(context.read<AppRepositories>().settings),
+    final app = MultiBlocProvider(
+      providers: [
+        BlocProvider<SettingsCubit>(
+          create: (context) =>
+              SettingsCubit(context.read<AppRepositories>().settings),
+        ),
+        BlocProvider<ConnectivityCubit>(
+          create: (_) => ConnectivityCubit(
+            changes: connectivityChanges ?? const Stream.empty(),
+          ),
+        ),
+      ],
       child: BlocBuilder<SettingsCubit, AppSettings>(
         buildWhen: (previous, current) =>
             previous.languageCode != current.languageCode,

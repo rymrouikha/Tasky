@@ -1,14 +1,29 @@
 import 'package:tasky/data/models/enums.dart';
+import 'package:tasky/data/models/map_reader.dart';
 
 /// One item of a provider's optional portfolio (max 6, feature F2).
 class PortfolioItem {
   const PortfolioItem({required this.id, required this.title, this.imageAsset});
+
+  /// Reads a map written by [toMap]. Throws a `RepositoryException` on bad
+  /// data.
+  factory PortfolioItem.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'PortfolioItem');
+    return PortfolioItem(
+      id: id,
+      title: r.string('title'),
+      imageAsset: r.stringOrNull('imageAsset'),
+    );
+  }
 
   final String id;
   final String title;
 
   /// Path of the image. Null until real image upload exists.
   final String? imageAsset;
+
+  /// The item without its [id] (the caller stores the id).
+  Map<String, Object?> toMap() => {'title': title, 'imageAsset': ?imageAsset};
 }
 
 /// A Tasky account.
@@ -43,6 +58,41 @@ class AppUser {
     this.rejections = const {},
     this.isDeleted = false,
   });
+
+  /// Reads a map written by [toMap]; [id] is the document id. Throws a
+  /// `RepositoryException` on bad data (unknown enum name, wrong type...).
+  factory AppUser.fromMap(String id, Map<String, Object?> map) {
+    final r = MapReader(map, 'AppUser');
+    return AppUser(
+      id: id,
+      phone: r.string('phone'),
+      name: r.string('name'),
+      city: r.string('city'),
+      bio: r.stringOrNull('bio') ?? '',
+      avatarAsset: r.stringOrNull('avatarAsset'),
+      telegram: r.stringOrNull('telegram'),
+      skills: r.enumSet('skills', TaskCategory.values),
+      customTags: r.strings('customTags'),
+      portfolio: [
+        for (final item in r.maps('portfolio'))
+          PortfolioItem.fromMap(
+            MapReader(item, 'PortfolioItem').string('id'),
+            item,
+          ),
+      ],
+      verifications: r.enumMap(
+        'verifications',
+        BadgeType.values,
+        VerificationStatus.values,
+      ),
+      rejections: r.enumMap(
+        'rejections',
+        BadgeType.values,
+        VerificationRejection.values,
+      ),
+      isDeleted: r.boolean('isDeleted'),
+    );
+  }
 
   final String id;
 
@@ -145,6 +195,29 @@ class AppUser {
       isDeleted: isDeleted ?? this.isDeleted,
     );
   }
+
+  /// Every field except [id] (the document id). Portfolio items are nested
+  /// maps that DO carry their own `id`, since they are not documents.
+  Map<String, Object?> toMap() => {
+    'phone': phone,
+    'name': name,
+    'city': city,
+    'bio': bio,
+    'avatarAsset': ?avatarAsset,
+    'telegram': ?telegram,
+    'skills': [for (final skill in skills) skill.name],
+    'customTags': customTags,
+    'portfolio': [
+      for (final item in portfolio) {'id': item.id, ...item.toMap()},
+    ],
+    'verifications': {
+      for (final e in verifications.entries) e.key.name: e.value.name,
+    },
+    'rejections': {
+      for (final e in rejections.entries) e.key.name: e.value.name,
+    },
+    'isDeleted': isDeleted,
+  };
 
   // Two users are "the same" when they have the same id, whatever their other
   // fields say. This makes `list.contains(user)` and `Set<AppUser>` behave.

@@ -9,10 +9,16 @@ plugins {
 
 android {
     namespace = "dz.ensia.tasky"
-    compileSdk = flutter.compileSdkVersion
+    // AndroidX libraries pulled in by the Firebase/notification plugins
+    // (androidx.core 1.19+) require compiling against API 37. targetSdk and
+    // minSdk are unchanged.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Required by flutter_local_notifications (10+), even without
+        // scheduled notifications.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -43,4 +49,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
