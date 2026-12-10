@@ -820,6 +820,9 @@
   "settingsDeleteMessage": "Votre nom, votre photo, vos compétences, vos badges et votre numéro seront effacés. Vos tâches ouvertes et vos candidatures en attente seront fermées. Cette action est définitive.",
   "settingsDeleteConfirm": "Supprimer",
   "settingsCancel": "Annuler",
+  "settingsDebugSeed": "Remplir Firestore avec les données de démo (debug)",
+  "settingsDebugSeedDone": "Données de démo envoyées vers Firestore.",
+  "settingsDebugSeedSkipped": "Firestore contient déjà les données de démo.",
   "settingsVersion": "Tasky · version {version}",
   "@settingsVersion": {
     "placeholders": {
