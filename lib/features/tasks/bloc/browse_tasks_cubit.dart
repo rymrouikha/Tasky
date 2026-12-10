@@ -74,6 +74,8 @@ class BrowseTasksCubit extends Cubit<BrowseTasksState> {
       final tasks = await _repos.tasks.browse(
         viewerId: viewerId,
         filter: filter,
+        // Explicit on purpose: hasMore compares with pageSize.
+        // ignore: avoid_redundant_argument_values
         limit: pageSize,
       );
       final owners = await _ownersOf(tasks);
@@ -102,6 +104,8 @@ class BrowseTasksCubit extends Cubit<BrowseTasksState> {
         viewerId: viewerId,
         filter: state.filter,
         offset: state.tasks.length,
+        // Explicit on purpose: hasMore compares with pageSize.
+        // ignore: avoid_redundant_argument_values
         limit: pageSize,
       );
       final owners = await _ownersOf(more);

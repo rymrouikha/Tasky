@@ -17,11 +17,11 @@ import 'package:tasky/features/tasks/screens/task_details_screen.dart';
 TaskDetailsScreen buildTaskDetailsScreen(String taskId) {
   return TaskDetailsScreen(
     taskId: taskId,
-    onApply: (context, details) => _apply(context, details),
-    onViewApplications: (context, details) => _applications(context, details),
-    onOpenChat: (context, details) => _chat(context, details),
-    onContact: (context, details) => _contact(context, details),
-    onReport: (context, details) => _report(context, details),
+    onApply: _apply,
+    onViewApplications: _applications,
+    onOpenChat: _chat,
+    onContact: _contact,
+    onReport: _report,
   );
 }
 

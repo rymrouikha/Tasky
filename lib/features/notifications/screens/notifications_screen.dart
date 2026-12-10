@@ -99,7 +99,7 @@ class _NotificationsView extends StatelessWidget {
               retryLabel: l10n.commonRetry,
               onRetry: cubit.load,
             ),
-            NotificationsStatus.loading => const AppSkeletonList(count: 4),
+            NotificationsStatus.loading => const AppSkeletonList(),
             NotificationsStatus.loaded when state.notifications.isEmpty =>
               AppEmptyState(
                 icon: Icons.notifications_none_rounded,

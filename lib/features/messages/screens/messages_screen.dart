@@ -66,7 +66,7 @@ class _MessagesView extends StatelessWidget {
                   retryLabel: l10n.commonRetry,
                   onRetry: cubit.load,
                 ),
-                MessagesStatus.loading => const AppSkeletonList(count: 4),
+                MessagesStatus.loading => const AppSkeletonList(),
                 MessagesStatus.loaded when state.threads.isEmpty =>
                   AppEmptyState(
                     icon: Icons.chat_bubble_outline_rounded,

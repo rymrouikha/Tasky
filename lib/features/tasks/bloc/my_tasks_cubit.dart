@@ -100,7 +100,7 @@ class MyTasksCubit extends Cubit<MyTasksState> {
   final String userId;
 
   Future<void> load() async {
-    emit(const MyTasksState(status: MyTasksStatus.loading));
+    emit(const MyTasksState());
     try {
       final owned = await _repos.tasks.tasksOwnedBy(userId);
       final results = await Future.wait<Object>([
