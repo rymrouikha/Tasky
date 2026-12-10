@@ -1430,16 +1430,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCancel => 'إلغاء';
 
   @override
-  String get settingsDebugSeed => 'ملء Firestore ببيانات العرض (تصحيح)';
-
-  @override
-  String get settingsDebugSeedDone => 'تم إرسال بيانات العرض إلى Firestore.';
-
-  @override
-  String get settingsDebugSeedSkipped =>
-      'يحتوي Firestore على بيانات العرض مسبقًا.';
-
-  @override
   String settingsVersion(String version) {
     return 'Tasky · الإصدار $version';
   }
