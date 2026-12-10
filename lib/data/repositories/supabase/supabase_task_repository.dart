@@ -85,10 +85,13 @@ class SupabaseTaskRepository implements TaskRepository {
 
   });
 
-  
-
+  // one row by id, or notFound
   @override
   Future<Task> getById(String id) => guardSupabase(() => _fetch(id));
+
+  /// loads the task, then fetches in parallel the public profile or the
+  /// owner, and provider, your application, the application count and
+  /// whether or not you reviewed. It then works out the bottom-bar state
   @override
   Future<TaskDetails> details({
     required String taskId,
@@ -131,6 +134,7 @@ class SupabaseTaskRepository implements TaskRepository {
     );
   });
 
+  // The user's own tasks, newest first
   @override
   Future<List<Task>> tasksOwnedBy(String userId) => guardSupabase(() async {
     final rows = await client
@@ -141,6 +145,8 @@ class SupabaseTaskRepository implements TaskRepository {
     return [for (final row in rows) _task(row)];
   });
 
+  /// tasks the provider applied to, was assigned, or received as a direct
+  /// request. it excludes tasks they own
   @override
   Future<List<Task>> tasksInvolving(String providerId) =>
       guardSupabase(() async {
@@ -167,6 +173,10 @@ class SupabaseTaskRepository implements TaskRepository {
         return [for (final row in rows) _task(row)];
       });
 
+
+  /// validates, checks the direct-request target (not yourself, hireable,
+  /// not blocked), then inserts. The id is left out so the database 
+  /// creates it. It notifies the provider on a direct request
   @override
   Future<Task> createTask({
     required String ownerId,
@@ -233,6 +243,8 @@ class SupabaseTaskRepository implements TaskRepository {
     return saved;
   });
 
+  /// only the owner can edit, and only while the task is open. It 
+  /// re-validates and saves
   @override
   Future<Task> updateTask({
     required String taskId,
@@ -271,6 +283,9 @@ class SupabaseTaskRepository implements TaskRepository {
     });
   });
 
+  /// The owner can cancel an open or assigned task, and then the assigned
+  /// provider can cancel an assigned one. A reason of at least 3 characters
+  /// is needed once assigned. The other side is notified
   @override
   Future<Task> cancelTask({
     required String taskId,
@@ -323,6 +338,8 @@ class SupabaseTaskRepository implements TaskRepository {
     return saved;
   });
 
+  /// The assigned provider flags the work as done, once.
+  /// It notifies the owner
   @override
   Future<Task> markCompleted({
     required String taskId,
@@ -352,6 +369,8 @@ class SupabaseTaskRepository implements TaskRepository {
     return saved;
   });
 
+  /// the owner confirms, but only after the provider marked it done.
+  /// The task becomes completed and both people get a review reminder
   @override
   Future<Task> confirmCompletion({
     required String taskId,
@@ -386,6 +405,9 @@ class SupabaseTaskRepository implements TaskRepository {
     return saved;
   });
 
+  /// only the addressed provider, only while open. Accepting assings
+  /// the task to them. Declining cancels it. The owner is notified
+  /// either way
   @override
   Future<Task> respondToDirectRequest({
     required String taskId,
