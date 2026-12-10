@@ -1458,6 +1458,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonSeeMore => 'Afficher plus';
 
   @override
+  String get commonOfflineBanner => 'Hors ligne · données enregistrées';
+
+  @override
   String get tasksBrowseTitle => 'Parcourir les tâches';
 
   @override

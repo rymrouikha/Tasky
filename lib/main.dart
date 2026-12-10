@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -33,6 +34,7 @@ Future<void> main() async {
     );
     runApp(
       TaskyApp(
+        connectivityChanges: Connectivity().onConnectivityChanged,
         repositories: AppRepositories.firebase(
           firestore: FirebaseFirestore.instance,
           auth: FirebaseAuth.instance,
@@ -46,6 +48,7 @@ Future<void> main() async {
 
   runApp(
     TaskyApp(
+      connectivityChanges: Connectivity().onConnectivityChanged,
       repositories: AppRepositories.inMemory(
         signedIn: true,
         settings: settings,

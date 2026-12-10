@@ -2528,6 +2528,12 @@ abstract class AppLocalizations {
   /// **'Afficher plus'**
   String get commonSeeMore;
 
+  /// No description provided for @commonOfflineBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne · données enregistrées'**
+  String get commonOfflineBanner;
+
   /// H3 browse tasks.
   ///
   /// In fr, this message translates to:

@@ -1447,6 +1447,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonSeeMore => 'عرض المزيد';
 
   @override
+  String get commonOfflineBanner => 'غير متصل · بيانات محفوظة';
+
+  @override
   String get tasksBrowseTitle => 'تصفح المهام';
 
   @override

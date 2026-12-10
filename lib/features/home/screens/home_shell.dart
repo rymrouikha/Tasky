@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/bloc/connectivity_cubit.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
@@ -23,11 +24,11 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///
 /// A tab is built the first time it is opened and then kept alive, so its
 /// scroll position and data survive tab switches.
+///
+/// While [ConnectivityCubit] says the device is offline, an
+/// [AppOfflineBanner] sits above every tab.
 class HomeShell extends StatefulWidget {
-  const HomeShell({
-    super.key,
-    this.initialTab = HomeTab.home,
-  });
+  const HomeShell({super.key, this.initialTab = HomeTab.home});
 
   final HomeTab initialTab;
 
@@ -101,9 +102,26 @@ class _HomeShellState extends State<HomeShell> {
         if (!didPop && _tab != HomeTab.home) _open(HomeTab.home);
       },
       child: Scaffold(
-        body: IndexedStack(
-          index: _tab.index,
-          children: [for (final tab in HomeTab.values) _build(tab)],
+        body: BlocBuilder<ConnectivityCubit, bool>(
+          builder: (context, online) => Column(
+            children: [
+              AppOfflineBanner(
+                isOffline: !online,
+                message: l10n.commonOfflineBanner,
+              ),
+              Expanded(
+                // The banner already covers the status bar while offline.
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: !online,
+                  child: IndexedStack(
+                    index: _tab.index,
+                    children: [for (final tab in HomeTab.values) _build(tab)],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         bottomNavigationBar: AppBottomNavBar(
           currentIndex: _tab.index,

@@ -832,6 +832,7 @@
   "commonCopy": "Copier",
   "commonCopied": "Copié dans le presse-papiers.",
   "commonSeeMore": "Afficher plus",
+  "commonOfflineBanner": "Hors ligne · données enregistrées",
   "tasksBrowseTitle": "Parcourir les tâches",
   "@tasksBrowseTitle": {
     "description": "H3 browse tasks."

@@ -405,6 +405,7 @@
   "commonCopy": "نسخ",
   "commonCopied": "تم النسخ إلى الحافظة.",
   "commonSeeMore": "عرض المزيد",
+  "commonOfflineBanner": "غير متصل · بيانات محفوظة",
   "tasksBrowseTitle": "تصفح المهام",
   "tasksBrowseHint": "ابحث عن مهمة…",
   "tasksBrowseFilters": "الفلاتر",
