@@ -38,6 +38,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0   # Recommended Flutter/Dart static analysis rules.
   sqflite_common_ffi: ^2.4.7
+  fake_cloud_firestore: ^4.5.0
 
 flutter:
   # Enables code generation from l10n.yaml and lib/l10n/*.arb into AppLocalizations.
