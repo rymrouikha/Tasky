@@ -1,16 +1,12 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
-import 'package:tasky/core/config/backend.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/data/seed/firestore_seeder.dart';
 import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
 import 'package:tasky/features/profile/screens/verification_screen.dart';
 import 'package:tasky/features/safety/screens/blocked_users_screen.dart';
@@ -25,23 +21,10 @@ import 'package:tasky/l10n/app_localizations.dart';
 ///
 /// "Blocked users" opens P6 by default; [onOpenBlockedUsers] overrides it
 /// for tests or a different navigation.
-///
-/// In debug builds on the Firebase backend a last button copies the demo
-/// data into Firestore ([FirestoreSeeder]). [showDebugSeed] and [onDebugSeed]
-/// override that for tests.
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({
-    super.key,
-    this.onOpenBlockedUsers,
-    this.showDebugSeed = kDebugMode && isFirebaseBackend,
-    this.onDebugSeed,
-  });
+  const SettingsScreen({super.key, this.onOpenBlockedUsers});
 
   final VoidCallback? onOpenBlockedUsers;
-  final bool showDebugSeed;
-
-  /// Runs the seed; returns false when Firestore was already seeded.
-  final Future<bool> Function()? onDebugSeed;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -110,28 +93,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (!(ok ?? false)) return;
     await _run(() => auth.deleteAccount(me.id));
-  }
-
-  /// Debug only: copies [SeedData] into Firestore once.
-  Future<void> _seedFirestore() async {
-    if (_busy) return;
-    final l10n = AppLocalizations.of(context);
-    final seed =
-        widget.onDebugSeed ?? FirestoreSeeder(FirebaseFirestore.instance).seed;
-    setState(() => _busy = true);
-    try {
-      final written = await seed();
-      if (!mounted) return;
-      AppSnackBar.show(
-        context,
-        written ? l10n.settingsDebugSeedDone : l10n.settingsDebugSeedSkipped,
-      );
-    } on RepositoryException {
-      if (!mounted) return;
-      AppSnackBar.show(context, l10n.commonErrorMessage, isError: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
   }
 
   Future<void> _run(Future<void> Function() action) async {
@@ -249,14 +210,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: AppTextStyles.captionM,
               ),
             ),
-            if (widget.showDebugSeed) ...[
-              const SizedBox(height: AppDimensions.spacingXL),
-              AppActionTile(
-                icon: Icons.cloud_upload_outlined,
-                title: l10n.settingsDebugSeed,
-                onTap: _seedFirestore,
-              ),
-            ],
           ],
         ),
       ),

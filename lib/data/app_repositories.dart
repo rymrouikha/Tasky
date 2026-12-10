@@ -1,5 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_application_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_auth_repository.dart';
@@ -21,9 +20,9 @@ import 'package:tasky/data/seed/seed_data.dart';
 /// `context.read<AppRepositories>().tasks`.
 ///
 /// This is the ONLY place that knows which implementation is used:
-/// [AppRepositories.inMemory] (the default) or [AppRepositories.firebase]
-/// (chosen in `main.dart` with `--dart-define=BACKEND=firebase`). Screens never
-/// change, because they only know the interfaces.
+/// [AppRepositories.inMemory] (the default) or [AppRepositories.supabase]
+/// (chosen in `main.dart` with `--dart-define=BACKEND=supabase`). Screens
+/// never change, because they only know the interfaces.
 class AppRepositories {
   /// Repositories backed by fake data kept in memory.
   ///
@@ -62,17 +61,16 @@ class AppRepositories {
     );
   }
 
-  /// Repositories for the Firebase backend.
+  /// Repositories for the Supabase backend.
   ///
-  /// Sprint 1 transition: the Firebase repositories are still empty, so every
+  /// Sprint 1 transition: the Supabase repositories are still empty, so every
   /// slot is wired to the in-memory implementation (sharing one
   /// [InMemoryDatabase], exactly like [AppRepositories.inMemory]). When a
-  /// Firebase repository is ready, swap its line for the commented one above
+  /// Supabase repository is ready, swap its line for the commented one above
   /// it. [signedIn] and [settings] have the same meaning as in
   /// [AppRepositories.inMemory] (signedIn only while auth is in memory).
-  factory AppRepositories.firebase({
-    required FirebaseFirestore firestore,
-    required FirebaseAuth auth,
+  factory AppRepositories.supabase({
+    required SupabaseClient client,
     bool signedIn = false,
     SettingsRepository? settings,
   }) {
@@ -84,21 +82,21 @@ class AppRepositories {
     if (signedIn) db.currentUserId = SeedData.meId;
 
     return AppRepositories(
-      // auth: FirebaseAuthRepository(firestore, auth),
+      // auth: SupabaseAuthRepository(client),
       auth: InMemoryAuthRepository(db),
-      // users: FirebaseUserRepository(firestore),
+      // users: SupabaseUserRepository(client),
       users: InMemoryUserRepository(db),
-      // tasks: FirebaseTaskRepository(firestore),
+      // tasks: SupabaseTaskRepository(client),
       tasks: InMemoryTaskRepository(db),
-      // applications: FirebaseApplicationRepository(firestore),
+      // applications: SupabaseApplicationRepository(client),
       applications: InMemoryApplicationRepository(db),
-      // reviews: FirebaseReviewRepository(firestore),
+      // reviews: SupabaseReviewRepository(client),
       reviews: InMemoryReviewRepository(db),
-      // messages: FirebaseMessageRepository(firestore),
+      // messages: SupabaseMessageRepository(client),
       messages: InMemoryMessageRepository(db),
-      // notifications: FirebaseNotificationRepository(firestore),
+      // notifications: SupabaseNotificationRepository(client),
       notifications: InMemoryNotificationRepository(db),
-      // safety: FirebaseSafetyRepository(firestore),
+      // safety: SupabaseSafetyRepository(client),
       safety: InMemorySafetyRepository(db),
       // Device settings stay local: they are not account data.
       settings:

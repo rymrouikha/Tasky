@@ -1,17 +1,17 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/repositories.dart';
 
-/// Cloud Firestore implementation of [TaskRepository].
+/// Supabase implementation of [TaskRepository].
 ///
 /// Empty skeleton for Sprint 1: every method throws [UnimplementedError].
-/// Owner: Rym. Wrap each Firestore call in `guardFirebase` so errors
-/// reach the UI as a `RepositoryException`, and read/write documents with the
-/// models' `toMap()` / `fromMap()`.
-class FirebaseTaskRepository implements TaskRepository {
-  FirebaseTaskRepository(this.firestore);
+/// Owner: Rym. Wrap each call in `guardSupabase` so errors reach the UI
+/// as a `RepositoryException`, and convert rows with `toRow` / `fromRow`
+/// (supabase_rows.dart) plus the models' `toMap()` / `fromMap()`.
+class SupabaseTaskRepository implements TaskRepository {
+  SupabaseTaskRepository(this.client);
 
-  final FirebaseFirestore firestore;
+  final SupabaseClient client;
 
   @override
   Future<List<Task>> browse({
@@ -20,14 +20,14 @@ class FirebaseTaskRepository implements TaskRepository {
     int offset = 0,
     int limit = 20,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.browse');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.browse');
   }
 
   @override
   Future<Task> getById(String id) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.getById');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.getById');
   }
 
   @override
@@ -35,20 +35,20 @@ class FirebaseTaskRepository implements TaskRepository {
     required String taskId,
     required String viewerId,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.details');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.details');
   }
 
   @override
   Future<List<Task>> tasksOwnedBy(String userId) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.tasksOwnedBy');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.tasksOwnedBy');
   }
 
   @override
   Future<List<Task>> tasksInvolving(String providerId) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.tasksInvolving');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.tasksInvolving');
   }
 
   @override
@@ -63,8 +63,8 @@ class FirebaseTaskRepository implements TaskRepository {
     String? city,
     String? directRequestToId,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.createTask');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.createTask');
   }
 
   @override
@@ -79,8 +79,8 @@ class FirebaseTaskRepository implements TaskRepository {
     required WorkMode mode,
     String? city,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.updateTask');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.updateTask');
   }
 
   @override
@@ -89,8 +89,8 @@ class FirebaseTaskRepository implements TaskRepository {
     required String actorId,
     String? reason,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.cancelTask');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.cancelTask');
   }
 
   @override
@@ -98,8 +98,8 @@ class FirebaseTaskRepository implements TaskRepository {
     required String taskId,
     required String providerId,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.markCompleted');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.markCompleted');
   }
 
   @override
@@ -107,8 +107,8 @@ class FirebaseTaskRepository implements TaskRepository {
     required String taskId,
     required String clientId,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.confirmCompletion');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.confirmCompletion');
   }
 
   @override
@@ -117,7 +117,7 @@ class FirebaseTaskRepository implements TaskRepository {
     required String providerId,
     required bool accept,
   }) {
-    // TODO(Rym): implement with Cloud Firestore.
-    throw UnimplementedError('FirebaseTaskRepository.respondToDirectRequest');
+    // TODO(Rym): implement with the tasks table.
+    throw UnimplementedError('SupabaseTaskRepository.respondToDirectRequest');
   }
 }

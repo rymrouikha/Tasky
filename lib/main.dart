@@ -1,22 +1,28 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/data/local/app_database.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
 import 'package:tasky/firebase_options.dart';
 
-/// Which data backend to use: `memory` (default) or `firebase`.
+/// Which data backend to use: `memory` (default) or `supabase`.
 ///
 /// ```
-/// flutter run                                  # in-memory demo data
-/// flutter run --dart-define=BACKEND=firebase   # Firebase project
+/// flutter run              # in-memory demo data
+/// .\run.ps1                # Supabase, values from supabase.env.json
 /// ```
 const _backend = String.fromEnvironment('BACKEND', defaultValue: 'memory');
+
+/// Supabase project, given with `--dart-define` (see run.ps1 and
+/// supabase.env.example.json). Never put a service-role key here.
+const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const _supabasePublishableKey = String.fromEnvironment(
+  'SUPABASE_PUBLISHABLE_KEY',
+);
 
 /// Application entry point.
 ///
@@ -28,16 +34,27 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await _loadSettings();
 
-  if (_backend == 'firebase') {
+  if (_backend == 'supabase') {
+    if (_supabaseUrl.isEmpty || _supabasePublishableKey.isEmpty) {
+      throw StateError(
+        'BACKEND=supabase needs SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. '
+        'Copy supabase.env.example.json to supabase.env.json, fill it in and '
+        'start with .\\run.ps1.',
+      );
+    }
+    // Firebase is only used for push notifications (FCM).
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
+    );
+    await Supabase.initialize(
+      url: _supabaseUrl,
+      publishableKey: _supabasePublishableKey,
     );
     runApp(
       TaskyApp(
         connectivityChanges: Connectivity().onConnectivityChanged,
-        repositories: AppRepositories.firebase(
-          firestore: FirebaseFirestore.instance,
-          auth: FirebaseAuth.instance,
+        repositories: AppRepositories.supabase(
+          client: Supabase.instance.client,
           signedIn: true,
           settings: settings,
         ),
