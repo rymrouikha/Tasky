@@ -290,6 +290,8 @@ revoke all on public.public_profiles from anon;
 grant select on public.public_profiles to authenticated;
 revoke execute on function public.contact_links(text) from public, anon;
 grant execute on function public.contact_links(text) to authenticated;
+revoke execute on function public.application_count(text) from public, anon;
+grant execute on function public.application_count(text) to authenticated;
 
 -- Realtime for the chat (MessageRepository.watchMessages).
 do $$
@@ -298,3 +300,26 @@ begin
     alter publication supabase_realtime add table public.messages;
   end if;
 end $$;
+
+
+-- Number of applications of a task, for everyone who can see the task.
+-- The applications policy only shows people their own rows, so the count
+-- needs this function (security definer) to be correct for providers.
+create or replace function public.application_count(p_task_id text)
+returns integer
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(*)::integer
+  from public.applications a
+  join public.tasks t on t.id = a.task_id
+  where a.task_id = p_task_id
+    and (
+      t.direct_request_to_id is null
+      or public.current_user_id() in (
+        t.owner_id, t.direct_request_to_id, t.assigned_provider_id
+      )
+    );
+$$;
