@@ -18,6 +18,9 @@ class SupabaseReviewRepository implements ReviewRepository {
 
   final SupabaseClient client;
 
+  /// checks the rating, the 200-character limit, that the task is completed,
+  /// that the author took part, and that they haven't reviewed yet. 
+  /// It works out the target person and role from the task and inserts
   @override
   Future<Review> submit({
     required String taskId,
@@ -81,12 +84,17 @@ class SupabaseReviewRepository implements ReviewRepository {
     return _review(row);
   });
 
+  /// loads the reviews the user received in that role. Reviews younger
+  /// than 14 days (_revealDelay) are kept only if the user reviewed the
+  /// same task back. the result is newest first
   @override
   Future<List<Review>> forUser({
     required String userId,
     required ReviewRole role,
   })  => guardSupabase(() => _visibleReviews(userId, role));
 
+
+  /// average and count over the visible reviews only
   @override
   Future<ReviewSummary> summaryFor({
     required String userId,
@@ -101,9 +109,11 @@ class SupabaseReviewRepository implements ReviewRepository {
     );
   });
 
+  // true if this author already has a review on the task
   @override
   Future<bool> hasReviewed({required String taskId, required String authorId}) 
   => guardSupabase(() => _hasReviewed(taskId, authorId));
+
 
   // helpers
     Review _review(Map<String, dynamic> row) {
