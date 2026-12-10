@@ -1,3 +1,4 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_application_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_auth_repository.dart';
@@ -18,7 +19,9 @@ import 'package:tasky/data/seed/seed_data.dart';
 /// `Provider`. Any screen or state class then reads it with
 /// `context.read<AppRepositories>().tasks`.
 ///
-/// This is the ONLY place that knows which implementation is used. Screens
+/// This is the ONLY place that knows which implementation is used:
+/// [AppRepositories.inMemory] (the default) or [AppRepositories.supabase]
+/// (chosen in `main.dart` with `--dart-define=BACKEND=supabase`). Screens
 /// never change, because they only know the interfaces.
 class AppRepositories {
   /// Repositories backed by fake data kept in memory.
@@ -50,6 +53,52 @@ class AppRepositories {
       messages: InMemoryMessageRepository(db),
       notifications: InMemoryNotificationRepository(db),
       safety: InMemorySafetyRepository(db),
+      settings:
+          settings ??
+          InMemorySettingsRepository(
+            initial: AppSettings(languageCode: signedIn ? 'fr' : null),
+          ),
+    );
+  }
+
+  /// Repositories for the Supabase backend.
+  ///
+  /// Sprint 1 transition: the Supabase repositories are still empty, so every
+  /// slot is wired to the in-memory implementation (sharing one
+  /// [InMemoryDatabase], exactly like [AppRepositories.inMemory]). When a
+  /// Supabase repository is ready, swap its line for the commented one above
+  /// it. [signedIn] and [settings] have the same meaning as in
+  /// [AppRepositories.inMemory] (signedIn only while auth is in memory).
+  factory AppRepositories.supabase({
+    required SupabaseClient client,
+    bool signedIn = false,
+    SettingsRepository? settings,
+  }) {
+    final db = InMemoryDatabase(
+      latency: const Duration(milliseconds: 350),
+      clock: DateTime.now,
+    );
+    SeedData.populate(db);
+    if (signedIn) db.currentUserId = SeedData.meId;
+
+    return AppRepositories(
+      // auth: SupabaseAuthRepository(client),
+      auth: InMemoryAuthRepository(db),
+      // users: SupabaseUserRepository(client),
+      users: InMemoryUserRepository(db),
+      // tasks: SupabaseTaskRepository(client),
+      tasks: InMemoryTaskRepository(db),
+      // applications: SupabaseApplicationRepository(client),
+      applications: InMemoryApplicationRepository(db),
+      // reviews: SupabaseReviewRepository(client),
+      reviews: InMemoryReviewRepository(db),
+      // messages: SupabaseMessageRepository(client),
+      messages: InMemoryMessageRepository(db),
+      // notifications: SupabaseNotificationRepository(client),
+      notifications: InMemoryNotificationRepository(db),
+      // safety: SupabaseSafetyRepository(client),
+      safety: InMemorySafetyRepository(db),
+      // Device settings stay local: they are not account data.
       settings:
           settings ??
           InMemorySettingsRepository(
