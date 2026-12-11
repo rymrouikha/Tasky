@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/core/router/app_router.dart';
 import 'package:tasky/features/applications/screens/applications_screen.dart';
@@ -25,13 +28,18 @@ class PushService {
   static final PushService instance = PushService._();
 
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  final FlutterLocalNotificationsPlugin _local =
+      FlutterLocalNotificationsPlugin();
   SupabaseClient? _client;
+  bool _localReady = false;
 
   /// This device's FCM token (null until known).
   final ValueNotifier<String?> token = ValueNotifier<String?>(null);
 
   Future<void> init() async {
     try {
+      await _initLocalNotifications();
+
       final settings = await _messaging.requestPermission();
       debugPrint('FCM permission: ${settings.authorizationStatus}');
 
@@ -42,8 +50,10 @@ class PushService {
         debugPrint('FCM token refreshed: $value');
       });
 
-      // App open: Android shows nothing by itself, so show a snackbar.
-      FirebaseMessaging.onMessage.listen(_showInApp);
+      // App open: Android shows nothing by itself, so show a local banner.
+      FirebaseMessaging.onMessage.listen((message) {
+        unawaited(_showInApp(message));
+      });
       // App in the background and the user taps the notification.
       FirebaseMessaging.onMessageOpenedApp.listen(_open);
       // App was closed and the notification started it.
@@ -91,13 +101,53 @@ class PushService {
     }
   }
 
-  void _showInApp(RemoteMessage message) {
+  Future<void> _initLocalNotifications() async {
+    const settings = InitializationSettings(
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+    );
+    await _local.initialize(settings: settings);
+
+    const channel = AndroidNotificationChannel(
+      'tasky_messages',
+      'Tasky',
+      description: 'Tasky task and message notifications',
+      importance: Importance.high,
+    );
+    await _local
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channel);
+    _localReady = true;
+  }
+
+  Future<void> _showInApp(RemoteMessage message) async {
     final notification = message.notification;
-    final text = [
-      notification?.title,
-      notification?.body,
-    ].whereType<String>().where((s) => s.isNotEmpty).join(' - ');
+    final title = notification?.title ?? 'Tasky';
+    final body = notification?.body ?? '';
+    final text = [title, body].where((s) => s.isNotEmpty).join(' - ');
     if (text.isEmpty) return;
+
+    if (_localReady) {
+      await _local.show(
+        id: DateTime.now().millisecondsSinceEpoch.remainder(1 << 31),
+        title: title,
+        body: body.isEmpty ? text : body,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'tasky_messages',
+            'Tasky',
+            channelDescription: 'Tasky task and message notifications',
+            importance: Importance.high,
+            priority: Priority.high,
+          ),
+        ),
+        payload: message.data['taskId'] as String?,
+      );
+      return;
+    }
+
+    // Fallback for a platform where the local plugin is unavailable.
     rootMessengerKey.currentState?.showSnackBar(SnackBar(content: Text(text)));
   }
 
