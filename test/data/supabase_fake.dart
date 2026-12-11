@@ -44,6 +44,10 @@ class FakeSupabase {
 
   final List<http.Request> requests = [];
 
+  /// Ids for inserts that let the database generate them (our repositories
+  /// remove `id` from the row, like a real `default gen_random_uuid()`).
+  int _nextId = 0;
+
   /// Requests to one table or function, e.g. `to('users')`.
   List<http.Request> to(String name) => [
     for (final r in requests)
@@ -128,6 +132,7 @@ class FakeSupabase {
                     row.entries.every((e) => existing[e.key] == e.value),
               );
           if (duplicate) continue;
+          row['id'] ??= 'fake_${++_nextId}';
           rows.add(row);
           result.add(row);
         }
