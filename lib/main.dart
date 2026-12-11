@@ -11,6 +11,7 @@ import 'package:tasky/core/services/push_service.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/data/local/app_database.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
+import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
 import 'package:tasky/firebase_options.dart';
 
 /// Which data backend to use: `memory` (default) or `supabase`.
@@ -32,8 +33,9 @@ const _supabasePublishableKey = String.fromEnvironment(
 ///
 /// Kept intentionally minimal: opens the local database for the device
 /// settings, picks the backend, and delegates theme, routing, state
-/// providers and localization configuration to [TaskyApp]. Both backends
-/// start signed in as the seed user (auth is still in memory).
+/// providers and localization configuration to [TaskyApp]. The in-memory
+/// backend starts signed in as the seed user; the Supabase backend restores
+/// the saved session (or shows the sign-in screens).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await _loadSettings();
@@ -60,15 +62,23 @@ Future<void> main() async {
       url: _supabaseUrl,
       publishableKey: _supabasePublishableKey,
     );
-    if (_firebaseConfigured) {
-      PushService.instance.attachSupabase(Supabase.instance.client);
-    }
+    final client = Supabase.instance.client;
+    if (_firebaseConfigured) PushService.instance.attachSupabase(client);
+    // Restores the saved session and reads the signed-in user's row, so
+    // auth.currentUser is known before the first screen.
+    final auth = await SupabaseAuthRepository.load(
+      client,
+      // Must run while the session is still valid.
+      beforeSignOut: _firebaseConfigured
+          ? PushService.instance.unregister
+          : null,
+    );
     runApp(
       TaskyApp(
         connectivityChanges: Connectivity().onConnectivityChanged,
         repositories: AppRepositories.supabase(
-          client: Supabase.instance.client,
-          signedIn: true,
+          client: client,
+          auth: auth,
           settings: settings,
         ),
       ),

@@ -11,6 +11,8 @@ import 'package:tasky/data/repositories/in_memory/in_memory_settings_repository.
 import 'package:tasky/data/repositories/in_memory/in_memory_task_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_user_repository.dart';
 import 'package:tasky/data/repositories/repositories.dart';
+import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
+import 'package:tasky/data/repositories/supabase/supabase_user_repository.dart';
 import 'package:tasky/data/seed/seed_data.dart';
 
 /// Holds every repository of the app in ONE object.
@@ -63,15 +65,20 @@ class AppRepositories {
 
   /// Repositories for the Supabase backend.
   ///
-  /// Sprint 1 transition: the Supabase repositories are still empty, so every
-  /// slot is wired to the in-memory implementation (sharing one
-  /// [InMemoryDatabase], exactly like [AppRepositories.inMemory]). When a
-  /// Supabase repository is ready, swap its line for the commented one above
-  /// it. [signedIn] and [settings] have the same meaning as in
-  /// [AppRepositories.inMemory] (signedIn only while auth is in memory).
+  /// [auth] is created before `runApp` with `SupabaseAuthRepository.load`,
+  /// so the restored session is already known. [settings] has the same
+  /// meaning as in [AppRepositories.inMemory].
+  ///
+  /// Transition: auth and users are on Supabase; the other repositories are
+  /// still in memory, on the seed data (ids such as `u_amina`, which
+  /// `supabase/seed.sql` also loads). When a Supabase repository is ready,
+  /// swap its line for the commented one above it. Until all of them are,
+  /// the signed-in Supabase user (a UUID id) is copied into the in-memory
+  /// data on every change, so the in-memory repositories can find "me" when
+  /// posting a task, applying or chatting.
   factory AppRepositories.supabase({
     required SupabaseClient client,
-    bool signedIn = false,
+    required SupabaseAuthRepository auth,
     SettingsRepository? settings,
   }) {
     final db = InMemoryDatabase(
@@ -79,13 +86,17 @@ class AppRepositories {
       clock: DateTime.now,
     );
     SeedData.populate(db);
-    if (signedIn) db.currentUserId = SeedData.meId;
+    void mirror(AppUser? user) {
+      if (user != null) db.saveUser(user);
+      db.currentUserId = user?.id;
+    }
+
+    mirror(auth.currentUser);
+    auth.changes.listen(mirror);
 
     return AppRepositories(
-      // auth: SupabaseAuthRepository(client),
-      auth: InMemoryAuthRepository(db),
-      // users: SupabaseUserRepository(client),
-      users: InMemoryUserRepository(db),
+      auth: auth,
+      users: SupabaseUserRepository(client, onOwnProfileSaved: auth.remember),
       // tasks: SupabaseTaskRepository(client),
       tasks: InMemoryTaskRepository(db),
       // applications: SupabaseApplicationRepository(client),
@@ -98,11 +109,14 @@ class AppRepositories {
       notifications: InMemoryNotificationRepository(db),
       // safety: SupabaseSafetyRepository(client),
       safety: InMemorySafetyRepository(db),
-      // Device settings stay local: they are not account data.
+      // Device settings stay local: they are not account data. Someone
+      // already signed in has chosen a language, as in the in-memory start.
       settings:
           settings ??
           InMemorySettingsRepository(
-            initial: AppSettings(languageCode: signedIn ? 'fr' : null),
+            initial: AppSettings(
+              languageCode: auth.currentUser != null ? 'fr' : null,
+            ),
           ),
     );
   }
