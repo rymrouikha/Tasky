@@ -53,6 +53,7 @@ Future<void> main() async {
       url: _supabaseUrl,
       publishableKey: _supabasePublishableKey,
     );
+    PushService.instance.attachSupabase(Supabase.instance.client);
     runApp(
       TaskyApp(
         connectivityChanges: Connectivity().onConnectivityChanged,

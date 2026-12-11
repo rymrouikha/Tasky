@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/repositories.dart';
+import 'package:tasky/core/services/push_service.dart';
 
 /// Supabase implementation of [AuthRepository].
 ///
@@ -44,6 +45,8 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() {
     // TODO(Feriel): implement with Supabase Auth (phone OTP) and the users table.
+    // Uncomment this line when you implement: (before calling client.auth.signOut())
+    // await PushService.instance.unregister();
     throw UnimplementedError('SupabaseAuthRepository.signOut');
   }
 
