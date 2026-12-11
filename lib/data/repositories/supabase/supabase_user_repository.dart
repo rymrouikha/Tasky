@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/repositories.dart';
@@ -28,13 +30,13 @@ class SupabaseUserRepository implements UserRepository {
 
   @override
   Future<AppUser> getById(String id) => guardSupabase(() async {
-    final row = await client
+    final rows = await client
         .from(
           id == _myId ? SupabaseTables.users : SupabaseTables.publicProfiles,
         )
         .select()
-        .eq('id', id)
-        .maybeSingle();
+        .eq('id', id);
+    final row = firstRowOrNull(rows);
     if (row == null) throw RepositoryException.notFound('User');
     return _user(row);
   });
@@ -86,7 +88,9 @@ class SupabaseUserRepository implements UserRepository {
         .neq('id', viewerId);
     final category = filter.category;
     if (category != null) {
-      query = query.contains('skills', [category.name]);
+      // skills is jsonb: give JSON text. A Dart List would be sent as a
+      // Postgres array literal ({design}), which jsonb refuses.
+      query = query.contains('skills', jsonEncode([category.name]));
     }
     final city = filter.city;
     if (city != null) query = query.eq('city', city);
@@ -129,11 +133,14 @@ class SupabaseUserRepository implements UserRepository {
     }
     // Row-level security hides direct requests from outsiders: for them the
     // task does not exist (notFound).
-    final task = await client
-        .from(SupabaseTables.tasks)
-        .select('owner_id, assigned_provider_id, direct_request_to_id, status')
-        .eq('id', taskId)
-        .maybeSingle();
+    final task = firstRowOrNull(
+      await client
+          .from(SupabaseTables.tasks)
+          .select(
+            'owner_id, assigned_provider_id, direct_request_to_id, status',
+          )
+          .eq('id', taskId),
+    );
     if (task == null) throw RepositoryException.notFound('Task');
 
     final providerId = task['assigned_provider_id'] as String?;
@@ -217,12 +224,13 @@ class SupabaseUserRepository implements UserRepository {
       customTags: updated.customTags,
       portfolio: updated.portfolio,
     );
-    final row = await client
-        .from(SupabaseTables.users)
-        .update(profileUpdateRow(edited))
-        .eq('id', updated.id)
-        .select()
-        .maybeSingle();
+    final row = firstRowOrNull(
+      await client
+          .from(SupabaseTables.users)
+          .update(profileUpdateRow(edited))
+          .eq('id', updated.id)
+          .select(),
+    );
     if (row == null) throw RepositoryException.notFound('User');
     return _saved(_user(row));
   });

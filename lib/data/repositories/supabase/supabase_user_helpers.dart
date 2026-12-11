@@ -5,6 +5,15 @@ import 'package:tasky/data/repositories/supabase/supabase_rows.dart';
 /// Pure helpers of `SupabaseUserRepository` (no network), unit tested in
 /// test/data/supabase_user_helpers_test.dart.
 
+/// The first row of a query, or null when there is none.
+///
+/// Used instead of `maybeSingle()`: in postgrest 2.9.2, an error on a
+/// `maybeSingle()` query loses its Postgres code (it becomes the HTTP
+/// status, e.g. "400"), so a refusal (42501, notAllowed) would reach the
+/// screens as invalidState. Filter on a unique column (id) when using it.
+Map<String, dynamic>? firstRowOrNull(List<Map<String, dynamic>> rows) =>
+    rows.isEmpty ? null : rows.first;
+
 /// Columns a profile edit (P3) may write. Never id, phone, badges or
 /// is_deleted: the users guard trigger refuses those anyway.
 const List<String> profileColumns = [

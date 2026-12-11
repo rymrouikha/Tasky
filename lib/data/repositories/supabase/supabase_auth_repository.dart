@@ -7,6 +7,7 @@ import 'package:tasky/data/phone_number.dart';
 import 'package:tasky/data/repositories/repositories.dart';
 import 'package:tasky/data/repositories/supabase/supabase_guard.dart';
 import 'package:tasky/data/repositories/supabase/supabase_rows.dart';
+import 'package:tasky/data/repositories/supabase/supabase_user_helpers.dart';
 
 /// Supabase implementation of [AuthRepository]: phone number + SMS code
 /// (Supabase Auth), and the signed-in person's own row of `users`.
@@ -178,11 +179,10 @@ class SupabaseAuthRepository implements AuthRepository {
   /// The signed-in person's full row, or null when there is none (or it
   /// belongs to a deleted account).
   static Future<AppUser?> _readOwnRow(SupabaseClient client, String id) async {
-    final row = await client
-        .from(SupabaseTables.users)
-        .select()
-        .eq('id', id)
-        .maybeSingle();
+    // A list, not maybeSingle(): see firstRowOrNull.
+    final row = firstRowOrNull(
+      await client.from(SupabaseTables.users).select().eq('id', id),
+    );
     if (row == null) return null;
     final (rowId, map) = fromRow(row);
     final user = AppUser.fromMap(rowId, map);
