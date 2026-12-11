@@ -7,13 +7,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/app.dart';
+import 'package:tasky/core/config/env.dart';
+import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/core/services/push_service.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
 import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
 import 'package:tasky/firebase_options.dart';
-import 'package:tasky/core/config/env.dart';
 
 /// Which data backend to use: `memory` (default) or `supabase`.
 ///

@@ -23,7 +23,7 @@ void main() {
       '${Directory.systemTemp.path}/tasky-avatar-${DateTime.now().microsecondsSinceEpoch}.jpg',
     );
     await file.writeAsBytes([0xFF, 0xD8, 0xFF]);
-    addTearDown(() => file.delete());
+    addTearDown(file.delete);
 
     expect(avatarImage(file.path), isA<FileImage>());
   });
