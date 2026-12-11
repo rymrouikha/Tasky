@@ -6,10 +6,9 @@ import 'package:tasky/data/repositories/supabase/supabase_rows.dart';
 
 /// Supabase implementation of [TaskRepository].
 ///
-/// Empty skeleton for Sprint 1: every method throws [UnimplementedError].
-/// Owner: Rym. Wrap each call in `guardSupabase` so errors reach the UI
-/// as a `RepositoryException`, and convert rows with `toRow` / `fromRow`
-/// (supabase_rows.dart) plus the models' `toMap()` / `fromMap()`.
+/// Owner: Rym. Every call goes through `guardSupabase`, so errors reach the
+/// UI as a `RepositoryException`; rows are converted with `toRow` /
+/// `fromRow` (supabase_rows.dart) plus the models' `toMap()` / `fromMap()`.
 class SupabaseTaskRepository implements TaskRepository {
   SupabaseTaskRepository(this.client);
 
