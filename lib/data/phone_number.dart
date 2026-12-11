@@ -18,3 +18,17 @@ String normalizePhone(String raw) {
   }
   return digits;
 }
+
+/// The international (E.164) form Supabase Auth expects for an SMS code:
+/// "0555 12 34 56" or "555123456" -> "+213555123456".
+/// Throws [RepositoryException] (invalidInput) like [normalizePhone].
+String toE164(String raw) => '+213${normalizePhone(raw)}';
+
+/// The stored national form of a phone number given by Supabase Auth, which
+/// keeps it without "+" ("213555123456"). Null when it is not an Algerian
+/// mobile number of 9 digits after the country code.
+String? nationalFromE164(String? phone) {
+  final digits = phone?.replaceAll(RegExp(r'\D'), '') ?? '';
+  final match = RegExp(r'^213(\d{9})$').firstMatch(digits);
+  return match?.group(1);
+}
