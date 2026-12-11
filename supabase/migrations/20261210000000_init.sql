@@ -333,8 +333,6 @@ revoke all on public.public_profiles from anon;
 grant select on public.public_profiles to authenticated;
 revoke execute on function public.contact_links(text) from public, anon;
 grant execute on function public.contact_links(text) to authenticated;
-revoke execute on function public.application_count(text) from public, anon;
-grant execute on function public.application_count(text) to authenticated;
 
 -- Realtime for the chat (MessageRepository.watchMessages).
 do $$
@@ -366,3 +364,6 @@ as $$
       )
     );
 $$;
+
+revoke execute on function public.application_count(text) from public, anon;
+grant execute on function public.application_count(text) to authenticated;
