@@ -56,19 +56,22 @@ Future<T> guardSupabase<T>(Future<T> Function() body) async {
 /// Postgres (5-character SQLSTATE) and PostgREST (`PGRST...`) codes.
 /// Unknown codes are [RepositoryErrorType.invalidState].
 RepositoryErrorType postgrestErrorType(String? code) => switch (code) {
-  // .single() found no row.
-  'PGRST116' => RepositoryErrorType.notFound,
+  // .single() found no row; no_data_found raised by our SQL functions.
+  'PGRST116' || 'P0002' => RepositoryErrorType.notFound,
   // Row-level security refused, or no permission on the table / column.
   '42501' || 'PGRST301' || 'PGRST302' => RepositoryErrorType.notAllowed,
-  // Bad value: not-null, check constraint, wrong type, bad foreign key.
+  // Bad value: not-null, check constraint, wrong type, bad foreign key,
+  // invalid_parameter_value raised by our SQL functions.
   '23502' ||
+  '22023' ||
   '23503' ||
   '23514' ||
   '22P02' ||
   '22001' ||
   'PGRST100' => RepositoryErrorType.invalidInput,
-  // Unique violation: already applied, already reviewed...
-  '23505' => RepositoryErrorType.invalidState,
+  // Unique violation: already applied, already reviewed... Also P0001, a
+  // plain `raise exception` in our SQL functions (wrong state).
+  '23505' || 'P0001' => RepositoryErrorType.invalidState,
   _ => RepositoryErrorType.invalidState,
 };
 
