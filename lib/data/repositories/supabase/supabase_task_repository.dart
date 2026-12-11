@@ -558,12 +558,11 @@ class SupabaseTaskRepository implements TaskRepository {
   }
 
   Future<int> _applicationCount(String taskId) async {
-    final response = await client
-        .from(SupabaseTables.applications)
-        .select('id')
-        .eq(column('taskId'), taskId)
-        .count(CountOption.exact);
-    return response.count;
+    final result = await client.rpc(
+      'application_count',
+      params: {'p_task_id': taskId},
+    );
+    return (result as num?)?.toInt() ?? 0;
   }
 
   Future<bool> _hasReviewed(String taskId, String authorId) async {
