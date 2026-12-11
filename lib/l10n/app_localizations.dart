@@ -764,6 +764,12 @@ abstract class AppLocalizations {
   /// **'Modifier le profil'**
   String get profileEditTitle;
 
+  /// No description provided for @profileEditChangePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la photo'**
+  String get profileEditChangePhoto;
+
   /// No description provided for @profileEditNameLabel.
   ///
   /// In fr, this message translates to:
@@ -2144,6 +2150,24 @@ abstract class AppLocalizations {
   /// **'Choisissez une ville pour une tâche sur place.'**
   String get postTaskCityRequired;
 
+  /// No description provided for @postTaskUseLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ma position'**
+  String get postTaskUseLocation;
+
+  /// No description provided for @postTaskLocationDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisation de localisation refusée.'**
+  String get postTaskLocationDenied;
+
+  /// No description provided for @postTaskLocationUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible. Choisissez la ville manuellement.'**
+  String get postTaskLocationUnavailable;
+
   /// No description provided for @postTaskStep3Title.
   ///
   /// In fr, this message translates to:
@@ -2245,6 +2269,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tâche modifiée.'**
   String get postTaskSaved;
+
+  /// No description provided for @postTaskDraftRestored.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon restauré.'**
+  String get postTaskDraftRestored;
 
   /// No description provided for @postTaskDiscardTitle.
   ///

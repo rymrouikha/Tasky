@@ -385,6 +385,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileEditTitle => 'تعديل الملف الشخصي';
 
   @override
+  String get profileEditChangePhoto => 'تغيير الصورة';
+
+  @override
   String get profileEditNameLabel => 'الاسم الكامل';
 
   @override
@@ -1239,6 +1242,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get postTaskCityRequired => 'اختر مدينة للمهمة الحضورية.';
 
   @override
+  String get postTaskUseLocation => 'استخدام موقعي';
+
+  @override
+  String get postTaskLocationDenied => 'تم رفض إذن الموقع.';
+
+  @override
+  String get postTaskLocationUnavailable =>
+      'الموقع غير متاح. اختر المدينة يدويًا.';
+
+  @override
   String get postTaskStep3Title => 'الميزانية والمدة';
 
   @override
@@ -1290,6 +1303,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get postTaskSaved => 'تم تعديل المهمة.';
+
+  @override
+  String get postTaskDraftRestored => 'تمت استعادة المسودة.';
 
   @override
   String get postTaskDiscardTitle => 'التخلي عن المسودة؟';

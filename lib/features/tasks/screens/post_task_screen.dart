@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -8,6 +12,7 @@ import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/tasks/bloc/post_task_cubit.dart';
+import 'package:tasky/features/tasks/bloc/post_task_draft.dart';
 import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
@@ -68,19 +73,87 @@ class _PostTaskViewState extends State<_PostTaskView> {
   );
   final _deadline = TextEditingController();
 
+  Timer? _draftTimer;
+  bool _draftRestored = false;
+  bool _done = false;
+  AppDatabase? _db;
+  String? _draftKey;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final d = context.read<PostTaskCubit>().state.deadline;
+    final cubit = context.read<PostTaskCubit>();
+    final d = cubit.state.deadline;
     if (d != null) _deadline.text = AppFormat.of(context).date(d);
+
+    _db ??= context.read<AppRepositories>().db;
+    _draftKey ??= _keyFor(cubit);
+    if (!_draftRestored) {
+      _draftRestored = true;
+      _restoreDraft();
+    }
   }
 
   @override
   void dispose() {
+    _draftTimer?.cancel();
     for (final c in [_title, _description, _city, _budget, _deadline]) {
       c.dispose();
     }
     super.dispose();
+  }
+
+  String _keyFor(PostTaskCubit cubit) {
+    if (cubit.editing != null) return 'post_task/edit/${cubit.editing!.id}';
+    if (cubit.hire != null) return 'post_task/direct/${cubit.hire!.id}';
+    return 'post_task/new';
+  }
+
+  /// Loads the draft saved by a previous visit, then fills the cubit and the
+  /// text controllers. A missing database (desktop/web) is a no-op.
+  Future<void> _restoreDraft() async {
+    final db = _db;
+    final key = _draftKey;
+    if (db == null || key == null) return;
+    final draft = await db.getDraft(key);
+    final restored = postTaskStateFromDraft(draft);
+    if (!mounted || restored == null) return;
+
+    context.read<PostTaskCubit>().restore(restored);
+    _title.text = restored.title;
+    _description.text = restored.description;
+    _city.text = restored.city ?? '';
+    _budget.text = restored.budget?.toString() ?? '';
+    final deadline = restored.deadline;
+    _deadline.text = deadline == null
+        ? ''
+        : AppFormat.of(context).date(deadline);
+
+    AppSnackBar.show(
+      context,
+      AppLocalizations.of(context).postTaskDraftRestored,
+    );
+  }
+
+  /// Writes the current form to sqflite after a short pause, so typing does
+  /// not trigger one write per character.
+  void _scheduleDraftSave() {
+    final db = _db;
+    final key = _draftKey;
+    if (db == null || key == null || _done) return;
+    _draftTimer?.cancel();
+    _draftTimer = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted || _done) return;
+      final state = context.read<PostTaskCubit>().state;
+      db.putDraft(key, postTaskDraftMap(state));
+    });
+  }
+
+  Future<void> _deleteDraft() async {
+    final db = _db;
+    final key = _draftKey;
+    if (db == null || key == null) return;
+    await db.deleteDraft(key);
   }
 
   Future<void> _pickCity() async {
@@ -97,7 +170,39 @@ class _PostTaskViewState extends State<_PostTaskView> {
     if (city == null) return;
     _city.text = city;
     cubit.cityChanged(city);
+    _scheduleDraftSave();
   }
+
+  Future<void> _useLocation() async {
+    final l10n = AppLocalizations.of(context);
+    final cubit = context.read<PostTaskCubit>();
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        if (mounted) _locationMessage(l10n.postTaskLocationUnavailable);
+        return;
+      }
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        if (mounted) _locationMessage(l10n.postTaskLocationDenied);
+        return;
+      }
+      final position = await Geolocator.getCurrentPosition();
+      if (!mounted) return;
+      final city = nearestLaunchCity(position.latitude, position.longitude);
+      _city.text = city;
+      cubit.cityChanged(city);
+      _scheduleDraftSave();
+    } on Exception {
+      if (mounted) _locationMessage(l10n.postTaskLocationUnavailable);
+    }
+  }
+
+  void _locationMessage(String message) =>
+      AppSnackBar.show(context, message, isError: true);
 
   Future<void> _pickDeadline() async {
     final cubit = context.read<PostTaskCubit>();
@@ -113,11 +218,13 @@ class _PostTaskViewState extends State<_PostTaskView> {
     if (picked == null) return;
     _deadline.text = fmt.date(picked);
     cubit.deadlineChanged(picked);
+    _scheduleDraftSave();
   }
 
   void _setBudget(int amount) {
     _budget.text = amount.toString();
     context.read<PostTaskCubit>().budgetChanged(_budget.text);
+    _scheduleDraftSave();
   }
 
   /// Back button: previous step, or confirm before losing the draft.
@@ -126,6 +233,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
     final navigator = Navigator.of(context);
     if (cubit.state.step > 0) {
       cubit.goTo(cubit.state.step - 1);
+      _scheduleDraftSave();
       return;
     }
     final l10n = AppLocalizations.of(context);
@@ -138,7 +246,10 @@ class _PostTaskViewState extends State<_PostTaskView> {
       confirmLabel: l10n.postTaskDiscardConfirm,
       cancelLabel: l10n.postTaskDiscardCancel,
     );
-    if (discard ?? false) navigator.pop();
+    if (discard ?? false) {
+      await _deleteDraft();
+      navigator.pop();
+    }
   }
 
   void _onState(BuildContext context, PostTaskState state) {
@@ -146,6 +257,8 @@ class _PostTaskViewState extends State<_PostTaskView> {
     final cubit = context.read<PostTaskCubit>();
     switch (state.status) {
       case PostTaskStatus.done:
+        _done = true;
+        unawaited(_deleteDraft());
         final saved = state.saved!;
         if (cubit.isEditing) {
           AppSnackBar.show(context, l10n.postTaskSaved);
@@ -217,7 +330,10 @@ class _PostTaskViewState extends State<_PostTaskView> {
                     l10n.postTaskStepBudget,
                   ],
                   currentStep: state.step,
-                  onStepTap: cubit.goTo,
+                  onStepTap: (step) {
+                    cubit.goTo(step);
+                    _scheduleDraftSave();
+                  },
                 ),
               ),
             ),
@@ -236,7 +352,10 @@ class _PostTaskViewState extends State<_PostTaskView> {
                     : finalLabel,
                 onPressed: state.status == PostTaskStatus.saving
                     ? null
-                    : cubit.next,
+                    : () {
+                        cubit.next();
+                        _scheduleDraftSave();
+                      },
               ),
             ),
           ),
@@ -286,7 +405,10 @@ class _PostTaskViewState extends State<_PostTaskView> {
                 label: c.label(l10n),
                 style: AppCategoryTileStyle.picker,
                 selected: state.category == c,
-                onTap: () => cubit.categoryChanged(c),
+                onTap: () {
+                  cubit.categoryChanged(c);
+                  _scheduleDraftSave();
+                },
               ),
           ],
         ),
@@ -304,7 +426,10 @@ class _PostTaskViewState extends State<_PostTaskView> {
           errorText: errors && !state.titleValid
               ? l10n.postTaskTaskTitleRequired
               : null,
-          onChanged: cubit.titleChanged,
+          onChanged: (value) {
+            cubit.titleChanged(value);
+            _scheduleDraftSave();
+          },
         ),
       ],
     );
@@ -333,15 +458,20 @@ class _PostTaskViewState extends State<_PostTaskView> {
           errorText: errors && !state.descriptionValid
               ? l10n.postTaskDescriptionRequired
               : null,
-          onChanged: cubit.descriptionChanged,
+          onChanged: (value) {
+            cubit.descriptionChanged(value);
+            _scheduleDraftSave();
+          },
         ),
         const SizedBox(height: AppDimensions.spacingL),
         _FieldLabel(l10n.postTaskMode),
         AppSegmentedControl(
           segments: [l10n.homeRemote, l10n.homeInPerson],
           selectedIndex: inPerson ? 1 : 0,
-          onChanged: (i) =>
-              cubit.modeChanged(i == 0 ? WorkMode.remote : WorkMode.inPerson),
+          onChanged: (i) {
+            cubit.modeChanged(i == 0 ? WorkMode.remote : WorkMode.inPerson);
+            _scheduleDraftSave();
+          },
         ),
         if (inPerson) ...[
           const SizedBox(height: AppDimensions.spacingL),
@@ -357,6 +487,13 @@ class _PostTaskViewState extends State<_PostTaskView> {
                 ? l10n.postTaskCityRequired
                 : null,
             onTap: _pickCity,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppTextButton(
+              label: l10n.postTaskUseLocation,
+              onPressed: _useLocation,
+            ),
           ),
           const SizedBox(height: AppDimensions.spacingL),
           AppSafetyBanner(
@@ -404,7 +541,10 @@ class _PostTaskViewState extends State<_PostTaskView> {
           errorText: errors && !state.budgetValid
               ? l10n.postTaskBudgetRequired
               : null,
-          onChanged: cubit.budgetChanged,
+          onChanged: (value) {
+            cubit.budgetChanged(value);
+            _scheduleDraftSave();
+          },
         ),
         const SizedBox(height: AppDimensions.spacingM),
         Wrap(
@@ -523,9 +663,7 @@ class _HiredProviderCard extends StatelessWidget {
             children: [
               AppAvatar(
                 initials: user.initials,
-                image: user.avatarAsset == null
-                    ? null
-                    : AssetImage(user.avatarAsset!),
+                image: avatarImage(user.avatarAsset),
                 size: 56,
                 bordered: true,
               ),

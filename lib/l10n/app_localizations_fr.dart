@@ -391,6 +391,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileEditTitle => 'Modifier le profil';
 
   @override
+  String get profileEditChangePhoto => 'Changer la photo';
+
+  @override
   String get profileEditNameLabel => 'Nom complet';
 
   @override
@@ -1246,6 +1249,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez une ville pour une tâche sur place.';
 
   @override
+  String get postTaskUseLocation => 'Utiliser ma position';
+
+  @override
+  String get postTaskLocationDenied => 'Autorisation de localisation refusée.';
+
+  @override
+  String get postTaskLocationUnavailable =>
+      'Position indisponible. Choisissez la ville manuellement.';
+
+  @override
   String get postTaskStep3Title => 'Budget et délai';
 
   @override
@@ -1298,6 +1311,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get postTaskSaved => 'Tâche modifiée.';
+
+  @override
+  String get postTaskDraftRestored => 'Brouillon restauré.';
 
   @override
   String get postTaskDiscardTitle => 'Abandonner le brouillon ?';

@@ -196,6 +196,15 @@ class PostTaskCubit extends Cubit<PostTaskState> {
     emit(state.copyWith(step: step, showErrors: false));
   }
 
+  /// Jumps to any step. Used when a saved draft is restored.
+  void setStep(int step) {
+    if (step < 0 || step > PostTaskState.lastStep) return;
+    emit(state.copyWith(step: step, showErrors: false));
+  }
+
+  /// Replaces the whole form with a draft loaded from sqflite.
+  void restore(PostTaskState draft) => emit(draft);
+
   Future<void> submit() async {
     final s = state;
     final firstInvalid = [
