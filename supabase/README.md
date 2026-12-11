@@ -10,12 +10,23 @@ for push notifications (FCM).
    tables, row-level security rules, the `public_profiles` view and the
    `contact_links()` function.
 3. **SQL Editor:** run `seed.sql` to load the demo data. Running it twice is
-   harmless.
-4. **Authentication → Providers → Phone:** turn on phone sign-in (needed by
-   `SupabaseAuthRepository`).
-5. Copy `supabase.env.example.json` to `supabase.env.json` (git-ignored) and
+   harmless. With `BACKEND=supabase` the repositories still in memory use
+   these seed users, so the seed is needed.
+4. **SQL Editor:** run `migrations/20261212000000_auth_users.sql` (badge
+   protection, `submit_verification()`, `delete_my_account()`,
+   `user_stats()`, `review_is_revealed()`).
+5. **Phone sign-in without paying for SMS** (Authentication → Sign In /
+   Providers → Phone): turn on phone sign-in, then either
+   - add **test phone numbers** with fixed codes, e.g. `213555000111=123456`
+     (country code, no "+"). Supabase asks for an SMS provider first: fill in
+     placeholder values, nothing is sent to test numbers; or
+   - run `migrations/20261212000100_dev_sms_hook.sql`, then Authentication →
+     Hooks → **Send SMS hook** → Postgres function `public.dev_send_sms`. Any
+     number then works: read its code in Table Editor → `dev_sms_codes`. No
+     real SMS is sent, so turn it off before a real launch.
+6. Copy `supabase.env.example.json` to `supabase.env.json` (git-ignored) and
    fill in the project URL and **publishable** key (Project Settings → API).
-6. Start the app with `.\run.ps1`. That passes `BACKEND=supabase` and the two
+7. Start the app with `.\run.ps1`. That passes `BACKEND=supabase` and the two
    values to the app.
 
 Never put the `service_role` key in the app or in git: it bypasses every
@@ -57,17 +68,24 @@ dart run tool/generate_supabase_seed.dart
 Phone numbers are only shared through `contact_links(task_id)`: the other
 participant's phone and Telegram, once the task is assigned.
 
-These rules were tested on Postgres 16 (with small stand-ins for Supabase's
-`auth.uid()` and roles). The migration and seed run cleanly, and forbidden
-reads and writes are refused.
+`users`: a trigger also makes `id`, `phone`, `verifications`, `rejections`
+and `is_deleted` read-only for the app (badges are set by the team in the
+dashboard), and a new row must use the phone number that received the code.
+
+These rules are tested on a throwaway Postgres 16 (Docker), with small
+stand-ins for Supabase's roles, `auth.uid()` and `auth.jwt()`:
+
+```
+bash supabase/tests/run_sql_checks.sh
+```
 
 ## Still to do (owners)
 
-- **Feriel (auth, users):** phone OTP with `auth.signInWithOtp` /
-  `verifyOTP`; create the `users` row with `id = auth.uid()`; read other
-  people from `public_profiles`; use `contact_links()` for M3.
-- **Rym (tasks, reviews):** the 14-day review reveal rule is still checked in
-  the app; move it to a view or function later.
+- **Feriel (auth, users):** done (`SupabaseAuthRepository`,
+  `SupabaseUserRepository`).
+- **Rym (tasks, reviews):** the 14-day review reveal rule exists in SQL as
+  `review_is_revealed(task_id, target_id, created_at)` (used by
+  `user_stats()`); reviews can use it too.
 - **Maissa (applications, messages, notifications, safety):**
   `watchMessages` with Supabase Realtime (the migration adds `messages` to
   the realtime publication); unread counts from `chat_reads`; applicant
