@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
@@ -42,7 +43,7 @@ class PostTaskScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     return BlocProvider(
       create: (_) => PostTaskCubit(
         repos.tasks,
@@ -86,7 +87,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
     final d = cubit.state.deadline;
     if (d != null) _deadline.text = AppFormat.of(context).date(d);
 
-    _db ??= context.read<AppRepositories>().db;
+    _db ??= getIt<AppRepositories>().db;
     _draftKey ??= _keyFor(cubit);
     if (!_draftRestored) {
       _draftRestored = true;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/bloc/connectivity_cubit.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/router/app_router.dart';
 import 'package:tasky/core/theme/app_theme.dart';
 import 'package:tasky/data/data.dart';
@@ -25,8 +26,9 @@ class TaskyApp extends StatelessWidget {
   /// [locale] forces a locale (widget tests); otherwise the language saved in
   /// the settings applies, or the system locale before one is chosen.
   /// [home] replaces [AppStartScreen] as the first screen (widget tests).
-  /// [repositories] replaces the default in-memory data, already signed in
-  /// (pass `AppRepositories.inMemory()` to start at the welcome screen).
+  /// [repositories] replaces the ones registered in `getIt` (widget tests).
+  /// When none were registered (no `init_my_app()`), the in-memory data is
+  /// used, already signed in.
   /// [connectivityChanges] feeds [ConnectivityCubit]; `main.dart` passes
   /// `Connectivity().onConnectivityChanged`. When null the app is always
   /// online (widget tests, no platform plugin needed).
@@ -45,11 +47,18 @@ class TaskyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final app = MultiBlocProvider(
+    final repos = repositories;
+    if (repos != null) {
+      registerRepositories(repos);
+    } else if (!getIt.isRegistered<AppRepositories>()) {
+      registerRepositories(AppRepositories.inMemory(signedIn: true));
+    }
+
+    return MultiBlocProvider(
       providers: [
         BlocProvider<SettingsCubit>(
           create: (context) =>
-              SettingsCubit(context.read<AppRepositories>().settings),
+              SettingsCubit(getIt<AppRepositories>().settings),
         ),
         BlocProvider<ConnectivityCubit>(
           create: (_) => ConnectivityCubit(
@@ -73,14 +82,6 @@ class TaskyApp extends StatelessWidget {
         ),
       ),
     );
-
-    final repos = repositories;
-    return repos == null
-        ? RepositoryProvider<AppRepositories>(
-            create: (_) => AppRepositories.inMemory(signedIn: true),
-            child: app,
-          )
-        : RepositoryProvider<AppRepositories>.value(value: repos, child: app);
   }
 }
 
@@ -91,7 +92,7 @@ class AppStartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     if (repos.auth.currentUser == null) {
       return repos.settings.current.hasChosenLanguage
           ? const PhoneScreen()

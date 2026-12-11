@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_application_repository.dart';
@@ -26,7 +27,7 @@ import 'package:tasky/data/seed/seed_data.dart';
 ///
 /// It is created once in `main.dart` and given to the widget tree with
 /// `Provider`. Any screen or state class then reads it with
-/// `context.read<AppRepositories>().tasks`.
+/// `getIt<AppRepositories>().tasks`.
 ///
 /// This is the ONLY place that knows which implementation is used:
 /// [AppRepositories.inMemory] (the default) or [AppRepositories.supabase]

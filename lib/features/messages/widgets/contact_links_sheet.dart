@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -44,7 +44,7 @@ class _ContactLinksBodyState extends State<_ContactLinksBody> {
   }
 
   Future<void> _load() async {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     final viewerId = repos.auth.currentUser?.id;
     if (viewerId == null) {
       setState(() => _failed = true);

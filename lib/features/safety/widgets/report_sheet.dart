@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
@@ -70,7 +71,7 @@ class _ReportFormState extends State<_ReportForm> {
       return;
     }
     final l10n = AppLocalizations.of(context);
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     final me = repos.auth.currentUser;
     if (me == null) return;
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
@@ -40,7 +41,7 @@ class PublicProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     return BlocProvider(
       create: (_) =>
           ProfileCubit(repos.users, repos.reviews, userId: userId)..load(),

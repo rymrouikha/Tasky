@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
@@ -70,7 +70,7 @@ class _TaskFilterFormState extends State<_TaskFilterForm> {
   );
 
   Future<void> _updateCount() async {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     final me = repos.auth.currentUser;
     if (me == null) return;
     final request = ++_countRequest;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -24,7 +25,7 @@ class CodeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          CodeCubit(context.read<AppRepositories>().auth, phone: phone),
+          CodeCubit(getIt<AppRepositories>().auth, phone: phone),
       child: const _CodeView(),
     );
   }
