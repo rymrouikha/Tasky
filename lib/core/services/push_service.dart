@@ -33,6 +33,10 @@ class PushService {
   SupabaseClient? _client;
   bool _localReady = false;
 
+  /// Every device joins this topic, so a message can be sent to all users
+  /// at once (Firebase console -> Messaging -> topic) without their tokens.
+  static const String topicAll = 'tasky_all';
+
   /// This device's FCM token (null until known).
   final ValueNotifier<String?> token = ValueNotifier<String?>(null);
 
@@ -59,6 +63,8 @@ class PushService {
       // App was closed and the notification started it.
       final first = await _messaging.getInitialMessage();
       if (first != null) _open(first);
+
+      await _subscribeToTopics();
     } on Exception catch (e) {
       // No Google Play services (some emulators): the app must still run.
       debugPrint('FCM unavailable: $e');
@@ -98,6 +104,16 @@ class PushService {
       await client.rpc('register_device_token', params: {'p_token': value});
     } on Exception catch (e) {
       debugPrint('FCM register failed: $e');
+    }
+  }
+
+  /// Joins the topics of this app. Kept apart so that a failure (offline at
+  /// start-up) never stops the message listeners from working.
+  Future<void> _subscribeToTopics() async {
+    try {
+      await _messaging.subscribeToTopic(topicAll);
+    } on Exception catch (e) {
+      debugPrint('FCM topic subscription failed: $e');
     }
   }
 
