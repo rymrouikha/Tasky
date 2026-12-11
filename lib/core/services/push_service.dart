@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/firebase_options.dart';
 
@@ -19,17 +20,17 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
 
-/// Push notifications (FCM), step 1: the device can receive them.
-/// Step 2 (saving the token per user) comes next. 
-/// It depends on Feriel's login, so it can wait.
+/// Push notifications (FCM): receive them, and register this device's token
+/// for the signed-in user so the backend can send to it.
 class PushService {
   PushService._();
 
   static final PushService instance = PushService._();
 
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  SupabaseClient? _client;
 
-  /// This device's FCM token (null until known). Step 2 will save it per user.
+  /// This device's FCM token (null until known).
   final ValueNotifier<String?> token = ValueNotifier<String?>(null);
 
   Future<void> init() async {
@@ -54,6 +55,42 @@ class PushService {
     } on Exception catch (e) {
       // No Google Play services (some emulators): the app must still run.
       debugPrint('FCM unavailable: $e');
+    }
+  }
+
+  /// Saves the token for the signed-in Supabase user: now, whenever the
+  /// token changes, and whenever somebody signs in.
+  void attachSupabase(SupabaseClient client) {
+    _client = client;
+    token.addListener(_register);
+    client.auth.onAuthStateChange.listen((state) {
+      if (state.event == AuthChangeEvent.signedIn) _register();
+    });
+    _register();
+  }
+
+  /// Call BEFORE `auth.signOut()`: after it the request is no longer
+  /// authenticated and the token could not be removed.
+  Future<void> unregister() async {
+    final client = _client;
+    final value = token.value;
+    if (client == null || value == null) return;
+    try {
+      await client.rpc('unregister_device_token', params: {'p_token': value});
+    } on Exception catch (e) {
+      debugPrint('FCM unregister failed: $e');
+    }
+  }
+
+  Future<void> _register() async {
+    final client = _client;
+    final value = token.value;
+    if (client == null || value == null) return;
+    if (client.auth.currentSession == null) return; // Not signed in yet.
+    try {
+      await client.rpc('register_device_token', params: {'p_token': value});
+    } on Exception catch (e) {
+      debugPrint('FCM register failed: $e');
     }
   }
 

@@ -138,6 +138,49 @@ create table public.blocks (
   check (blocker_id <> blocked_id)
 );
 
+-- Push notifications (FCM): one row per device token.
+create table public.device_tokens (
+  token      text primary key,
+  user_id    text not null references public.users (id) on delete cascade,
+  updated_at bigint not null
+);
+create index device_tokens_user_idx on public.device_tokens (user_id);
+
+-- No policies on purpose: the app only goes through the two functions below,
+-- and the send-push Edge Function reads the table with the service role.
+alter table public.device_tokens enable row level security;
+
+-- Attaches this device's token to the signed-in user (moves it if another
+-- account used the same phone before).
+create or replace function public.register_device_token(p_token text)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  insert into public.device_tokens (token, user_id, updated_at)
+  values (p_token, public.current_user_id(),
+          (extract(epoch from now()) * 1000)::bigint)
+  on conflict (token) do update
+    set user_id = excluded.user_id, updated_at = excluded.updated_at;
+$$;
+
+-- Called on sign-out so the phone stops receiving this user's pushes.
+create or replace function public.unregister_device_token(p_token text)
+returns void
+language sql
+security definer
+set search_path = public
+as $$
+  delete from public.device_tokens
+  where token = p_token and user_id = public.current_user_id();
+$$;
+
+revoke execute on function public.register_device_token(text) from public, anon;
+grant execute on function public.register_device_token(text) to authenticated;
+revoke execute on function public.unregister_device_token(text) from public, anon;
+grant execute on function public.unregister_device_token(text) to authenticated;
+
 -- ---------------------------------------------------------------------------
 -- Privacy: other people's profiles without phone / telegram
 -- ---------------------------------------------------------------------------
