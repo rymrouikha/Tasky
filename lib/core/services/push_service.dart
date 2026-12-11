@@ -5,12 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/firebase_options.dart';
+import 'package:tasky/core/router/app_router.dart';
 
-/// Lets the push code show a snackbar and open screens without a
-/// BuildContext. Both are given to the MaterialApp in app.dart.
-final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
-final GlobalKey<ScaffoldMessengerState> rootMessengerKey =
-    GlobalKey<ScaffoldMessengerState>();
 
 /// Runs in its own isolate when a message arrives while the app is closed.
 /// Must be a top-level function. The system tray already shows messages that

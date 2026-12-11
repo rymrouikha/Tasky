@@ -1,4 +1,4 @@
-import 'package:tasky/data/local/app_database.dart';
+import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/repositories/repository_exception.dart';
 
 /// A value plus where it came from. [fromCache] is true when the server could
