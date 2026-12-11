@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -42,7 +43,7 @@ class ClientHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     return BlocProvider(
       create: (_) =>
           ClientHomeCubit(repos, userId: repos.auth.currentUser!.id)..load(),
@@ -100,7 +101,7 @@ class _ClientHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final me = context.read<AppRepositories>().auth.currentUser;
+    final me = getIt<AppRepositories>().auth.currentUser;
 
     return BlocBuilder<ClientHomeCubit, ClientHomeState>(
       builder: (context, state) {

@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -24,8 +25,8 @@ class DetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => DetailsCubit(
-        context.read<AppRepositories>().auth,
-        users: context.read<AppRepositories>().users,
+        getIt<AppRepositories>().auth,
+        users: getIt<AppRepositories>().users,
         phone: phone,
       ),
       child: const _DetailsView(),

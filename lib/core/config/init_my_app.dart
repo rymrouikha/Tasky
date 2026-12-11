@@ -2,19 +2,15 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/core/config/env.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/core/services/push_service.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
 import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
 import 'package:tasky/firebase_options.dart';
-
-/// The app's service locator: ask it for a repository with
-/// `getIt<TaskRepository>()` or for all of them with `getIt<AppRepositories>()`.
-final GetIt getIt = GetIt.instance;
 
 /// Starts everything the app needs before the first screen, then registers
 /// the repositories in [getIt]. Called once, first thing in `main()`:
@@ -26,9 +22,6 @@ final GetIt getIt = GetIt.instance;
 // ignore: non_constant_identifier_names
 Future<void> init_my_app() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // A second call (tests, restarts) starts from a clean locator.
-  if (getIt.isRegistered<AppRepositories>()) await getIt.reset();
 
   final local = await _loadLocal();
 
@@ -80,27 +73,13 @@ Future<void> init_my_app() async {
     );
   }
 
-  _registerRepositories(repositories);
+  registerRepositories(repositories);
 }
 
 /// True when push notifications can run: Android, with the Supabase backend
 /// (the device token is saved in Supabase). `main()` starts [PushService]
 /// after the first frame when this is true.
 bool get pushEnabled => _firebaseConfigured && Env.backend == 'supabase';
-
-void _registerRepositories(AppRepositories repos) {
-  getIt
-    ..registerSingleton<AppRepositories>(repos)
-    ..registerSingleton<AuthRepository>(repos.auth)
-    ..registerSingleton<UserRepository>(repos.users)
-    ..registerSingleton<TaskRepository>(repos.tasks)
-    ..registerSingleton<ApplicationRepository>(repos.applications)
-    ..registerSingleton<ReviewRepository>(repos.reviews)
-    ..registerSingleton<MessageRepository>(repos.messages)
-    ..registerSingleton<NotificationRepository>(repos.notifications)
-    ..registerSingleton<SafetyRepository>(repos.safety)
-    ..registerSingleton<SettingsRepository>(repos.settings);
-}
 
 /// True where `flutterfire configure` created options: Android only for now.
 /// Add iOS here after running it for iOS.

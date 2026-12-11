@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/config/init_my_app.dart';
 import 'package:tasky/core/services/push_service.dart';
-import 'package:tasky/data/data.dart';
 
 /// Application entry point.
 ///
@@ -24,7 +23,6 @@ Future<void> main() async {
   runApp(
     TaskyApp(
       connectivityChanges: Connectivity().onConnectivityChanged,
-      repositories: getIt<AppRepositories>(),
     ),
   );
 

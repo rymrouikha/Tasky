@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
+import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -70,7 +71,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _signOut() async {
     final l10n = AppLocalizations.of(context);
-    final auth = context.read<AppRepositories>().auth;
+    final auth = getIt<AppRepositories>().auth;
     final ok = await AppConfirmDialog.show(
       context,
       title: l10n.settingsSignOutTitle,
@@ -84,7 +85,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _deleteAccount() async {
     final l10n = AppLocalizations.of(context);
-    final auth = context.read<AppRepositories>().auth;
+    final auth = getIt<AppRepositories>().auth;
     final me = auth.currentUser;
     if (me == null) return;
     final ok = await AppConfirmDialog.show(
@@ -119,7 +120,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final settings = context.watch<SettingsCubit>().state;
-    final me = context.read<AppRepositories>().auth.currentUser;
+    final me = getIt<AppRepositories>().auth.currentUser;
     const gap = SizedBox(height: AppDimensions.spacingS);
 
     return Scaffold(
