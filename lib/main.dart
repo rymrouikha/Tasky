@@ -9,10 +9,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/services/push_service.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/data/local/app_database.dart';
+import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
 import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
 import 'package:tasky/firebase_options.dart';
+import 'package:tasky/core/config/env.dart';
 
 /// Which data backend to use: `memory` (default) or `supabase`.
 ///
@@ -20,14 +21,6 @@ import 'package:tasky/firebase_options.dart';
 /// flutter run              # in-memory demo data
 /// .\run.ps1                # Supabase, values from supabase.env.json
 /// ```
-const _backend = String.fromEnvironment('BACKEND', defaultValue: 'memory');
-
-/// Supabase project, given with `--dart-define` (see run.ps1 and
-/// supabase.env.example.json). Never put a service-role key here.
-const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-const _supabasePublishableKey = String.fromEnvironment(
-  'SUPABASE_PUBLISHABLE_KEY',
-);
 
 /// Application entry point.
 ///
@@ -50,8 +43,8 @@ Future<void> main() async {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   }
 
-  if (_backend == 'supabase') {
-    if (_supabaseUrl.isEmpty || _supabasePublishableKey.isEmpty) {
+  if (Env.backend == 'supabase') {
+    if (Env.supabaseUrl.isEmpty || Env.supabasePublishableKey.isEmpty) {
       throw StateError(
         'BACKEND=supabase needs SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. '
         'Copy supabase.env.example.json to supabase.env.json, fill it in and '
@@ -59,8 +52,8 @@ Future<void> main() async {
       );
     }
     await Supabase.initialize(
-      url: _supabaseUrl,
-      publishableKey: _supabasePublishableKey,
+      url: Env.supabaseUrl,
+      publishableKey: Env.supabasePublishableKey,
     );
     final client = Supabase.instance.client;
     if (_firebaseConfigured) PushService.instance.attachSupabase(client);

@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/data/local/app_database.dart';
-import 'package:tasky/data/local/cached.dart';
+import 'package:tasky/core/database/app_database.dart';
+import 'package:tasky/core/database/cached.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
 
 import 'test_support.dart';

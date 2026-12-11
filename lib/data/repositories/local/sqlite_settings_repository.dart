@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:developer' as developer;
 
-import 'package:tasky/data/local/app_database.dart';
+import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/repositories.dart';
 
