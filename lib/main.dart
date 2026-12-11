@@ -31,7 +31,7 @@ import 'package:tasky/core/config/env.dart';
 /// the saved session (or shows the sign-in screens).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final settings = await _loadSettings();
+  final local = await _loadLocal();
 
   // Firebase is only used for push notifications (FCM), and is only
   // configured for Android (firebase_options.dart). On Windows, web... the
@@ -72,7 +72,8 @@ Future<void> main() async {
         repositories: AppRepositories.supabase(
           client: client,
           auth: auth,
-          settings: settings,
+          settings: local.settings,
+          db: local.db,
         ),
       ),
     );
@@ -85,7 +86,8 @@ Future<void> main() async {
       connectivityChanges: Connectivity().onConnectivityChanged,
       repositories: AppRepositories.inMemory(
         signedIn: true,
-        settings: settings,
+        settings: local.settings,
+        db: local.db,
       ),
     ),
   );
@@ -96,21 +98,23 @@ Future<void> main() async {
 bool get _firebaseConfigured =>
     !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-/// Device settings saved with sqflite, or null (in-memory settings) where
-/// sqflite has no native plugin: web, Windows and Linux. Desktop support
-/// would need `sqflite_common_ffi`, which is only a dev dependency.
-Future<SettingsRepository?> _loadSettings() async {
+/// Device settings and local cache saved with sqflite, or nulls (in-memory
+/// settings, no cache) where sqflite has no native plugin: web, Windows and
+/// Linux. Desktop support would need `sqflite_common_ffi`, which is only a
+/// dev dependency.
+Future<({AppDatabase? db, SettingsRepository? settings})> _loadLocal() async {
   final supported =
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.macOS);
-  if (!supported) return null;
+  if (!supported) return (db: null, settings: null);
 
   final db = await AppDatabase.open();
   // Same default as the signed-in in-memory start: French already chosen.
-  return SqliteSettingsRepository.load(
+  final settings = await SqliteSettingsRepository.load(
     db,
     fallback: const AppSettings(languageCode: 'fr'),
   );
+  return (db: db, settings: settings);
 }

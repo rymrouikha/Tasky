@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_application_repository.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_auth_repository.dart';
@@ -36,30 +37,37 @@ class AppRepositories {
   /// tests). [clock] replaces "now", so tests can freeze time.
   /// [settings] replaces the in-memory device settings (the app passes the
   /// sqflite-backed `SqliteSettingsRepository`; tests leave it null).
+  /// [db] is the local sqflite database used for drafts and offline caches;
+  /// it is null on platforms without sqflite (web, Linux, Windows).
   factory AppRepositories.inMemory({
     bool signedIn = false,
     Duration latency = const Duration(milliseconds: 350),
     DateTime Function()? clock,
     SettingsRepository? settings,
+    AppDatabase? db,
   }) {
-    final db = InMemoryDatabase(latency: latency, clock: clock ?? DateTime.now);
-    SeedData.populate(db);
-    if (signedIn) db.currentUserId = SeedData.meId;
+    final memory = InMemoryDatabase(
+      latency: latency,
+      clock: clock ?? DateTime.now,
+    );
+    SeedData.populate(memory);
+    if (signedIn) memory.currentUserId = SeedData.meId;
 
     return AppRepositories(
-      auth: InMemoryAuthRepository(db),
-      users: InMemoryUserRepository(db),
-      tasks: InMemoryTaskRepository(db),
-      applications: InMemoryApplicationRepository(db),
-      reviews: InMemoryReviewRepository(db),
-      messages: InMemoryMessageRepository(db),
-      notifications: InMemoryNotificationRepository(db),
-      safety: InMemorySafetyRepository(db),
+      auth: InMemoryAuthRepository(memory),
+      users: InMemoryUserRepository(memory),
+      tasks: InMemoryTaskRepository(memory),
+      applications: InMemoryApplicationRepository(memory),
+      reviews: InMemoryReviewRepository(memory),
+      messages: InMemoryMessageRepository(memory),
+      notifications: InMemoryNotificationRepository(memory),
+      safety: InMemorySafetyRepository(memory),
       settings:
           settings ??
           InMemorySettingsRepository(
             initial: AppSettings(languageCode: signedIn ? 'fr' : null),
           ),
+      db: db,
     );
   }
 
@@ -80,15 +88,16 @@ class AppRepositories {
     required SupabaseClient client,
     required SupabaseAuthRepository auth,
     SettingsRepository? settings,
+    AppDatabase? db,
   }) {
-    final db = InMemoryDatabase(
+    final memory = InMemoryDatabase(
       latency: const Duration(milliseconds: 350),
       clock: DateTime.now,
     );
-    SeedData.populate(db);
+    SeedData.populate(memory);
     void mirror(AppUser? user) {
-      if (user != null) db.saveUser(user);
-      db.currentUserId = user?.id;
+      if (user != null) memory.saveUser(user);
+      memory.currentUserId = user?.id;
     }
 
     mirror(auth.currentUser);
@@ -98,17 +107,17 @@ class AppRepositories {
       auth: auth,
       users: SupabaseUserRepository(client, onOwnProfileSaved: auth.remember),
       // tasks: SupabaseTaskRepository(client),
-      tasks: InMemoryTaskRepository(db),
+      tasks: InMemoryTaskRepository(memory),
       // applications: SupabaseApplicationRepository(client),
-      applications: InMemoryApplicationRepository(db),
+      applications: InMemoryApplicationRepository(memory),
       // reviews: SupabaseReviewRepository(client),
-      reviews: InMemoryReviewRepository(db),
+      reviews: InMemoryReviewRepository(memory),
       // messages: SupabaseMessageRepository(client),
-      messages: InMemoryMessageRepository(db),
+      messages: InMemoryMessageRepository(memory),
       // notifications: SupabaseNotificationRepository(client),
-      notifications: InMemoryNotificationRepository(db),
+      notifications: InMemoryNotificationRepository(memory),
       // safety: SupabaseSafetyRepository(client),
-      safety: InMemorySafetyRepository(db),
+      safety: InMemorySafetyRepository(memory),
       // Device settings stay local: they are not account data. Someone
       // already signed in has chosen a language, as in the in-memory start.
       settings:
@@ -118,6 +127,7 @@ class AppRepositories {
               languageCode: auth.currentUser != null ? 'fr' : null,
             ),
           ),
+      db: db,
     );
   }
 
@@ -131,6 +141,7 @@ class AppRepositories {
     required this.notifications,
     required this.safety,
     required this.settings,
+    this.db,
   });
 
   final AuthRepository auth;
@@ -142,4 +153,8 @@ class AppRepositories {
   final NotificationRepository notifications;
   final SafetyRepository safety;
   final SettingsRepository settings;
+
+  /// Local sqflite database for drafts and offline caches. Null on platforms
+  /// without sqflite (web, Linux, Windows) and in tests that do not need it.
+  final AppDatabase? db;
 }
