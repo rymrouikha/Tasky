@@ -1,4 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tasky/core/database/app_database.dart';
+import 'package:tasky/core/database/cached.dart';
 import 'package:tasky/data/models/models.dart';
 import 'package:tasky/data/repositories/repositories.dart';
 import 'package:tasky/data/repositories/supabase/supabase_guard.dart';
@@ -10,13 +12,35 @@ import 'package:tasky/data/repositories/supabase/supabase_rows.dart';
 /// by row-level security: only the task owner and the assigned provider can
 /// read or write them. `watchMessages` uses Supabase Realtime (the migration
 /// adds the messages table to the publication).
+///
+/// When [cache] is given, the thread list is network-first: the last good copy
+/// is saved in sqflite and shown when the network fails (M1 offline).
 class SupabaseMessageRepository implements MessageRepository {
-  SupabaseMessageRepository(this.client);
+  SupabaseMessageRepository(this.client, {this.cache});
 
   final SupabaseClient client;
 
+  /// Local sqflite database; null on platforms without sqflite.
+  final AppDatabase? cache;
+
+  static String _cacheKey(String userId) => 'threads/$userId';
+
   @override
   Future<List<ChatThread>> threads(String userId) => guardSupabase(() async {
+    final local = cache;
+    if (local == null) return _fetchThreads(userId);
+
+    final result = await cached<List<ChatThread>>(
+      db: local,
+      key: _cacheKey(userId),
+      fetch: () => guardSupabase(() => _fetchThreads(userId)),
+      encode: _encode,
+      decode: _decode,
+    );
+    return result.data;
+  });
+
+  Future<List<ChatThread>> _fetchThreads(String userId) async {
     // The user can be the owner of a task or its assigned provider. Fetch
     // both sides, then keep one copy of each task.
     final owned = await client
@@ -112,7 +136,7 @@ class SupabaseMessageRepository implements MessageRepository {
         thread.lastMessage?.sentAt ?? thread.task.createdAt;
     threads.sort((a, b) => activityOf(b).compareTo(activityOf(a)));
     return threads;
-  });
+  }
 
   @override
   Stream<List<Message>> watchMessages(String taskId) async* {
@@ -186,6 +210,47 @@ class SupabaseMessageRepository implements MessageRepository {
       column('lastReadAt'): DateTime.now().millisecondsSinceEpoch,
     });
   });
+
+  // ---- Cache helpers ------------------------------------------------------
+
+  List<Map<String, Object?>> _encode(List<ChatThread> threads) => [
+    for (final thread in threads)
+      {
+        'task': {'id': thread.task.id, ...thread.task.toMap()},
+        'otherUser': {'id': thread.otherUser.id, ...thread.otherUser.toMap()},
+        'lastMessage': thread.lastMessage == null
+            ? null
+            : {'id': thread.lastMessage!.id, ...thread.lastMessage!.toMap()},
+        'unreadCount': thread.unreadCount,
+      },
+  ];
+
+  List<ChatThread> _decode(Object? json) => [
+    for (final raw in (json! as List).cast<Map<String, Object?>>())
+      ChatThread(
+        task: _taskFromMap(raw['task']),
+        otherUser: _userFromMap(raw['otherUser']),
+        lastMessage: raw['lastMessage'] == null
+            ? null
+            : _messageFromMap(raw['lastMessage']),
+        unreadCount: (raw['unreadCount'] as num?)?.toInt() ?? 0,
+      ),
+  ];
+
+  Task _taskFromMap(Object? value) {
+    final map = (value! as Map).cast<String, Object?>();
+    return Task.fromMap(map['id']! as String, map);
+  }
+
+  AppUser _userFromMap(Object? value) {
+    final map = (value! as Map).cast<String, Object?>();
+    return AppUser.fromMap(map['id']! as String, map);
+  }
+
+  Message _messageFromMap(Object? value) {
+    final map = (value! as Map).cast<String, Object?>();
+    return Message.fromMap(map['id']! as String, map);
+  }
 
   // ---- Helpers ------------------------------------------------------------
 
