@@ -53,6 +53,22 @@ class _EditProfileViewState extends State<_EditProfileView> {
     super.dispose();
   }
 
+  Future<void> _pickAvatar() async {
+    final cubit = context.read<EditProfileCubit>();
+    try {
+      final path = await pickAvatar(cubit.user.id);
+      if (!mounted || path == null) return;
+      cubit.avatarChanged(path);
+    } on Exception {
+      if (!mounted) return;
+      AppSnackBar.show(
+        context,
+        AppLocalizations.of(context).commonErrorMessage,
+        isError: true,
+      );
+    }
+  }
+
   Future<void> _pickCity() async {
     final l10n = AppLocalizations.of(context);
     final cubit = context.read<EditProfileCubit>();
@@ -143,9 +159,38 @@ class _EditProfileViewState extends State<_EditProfileView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Center(
-                    child: AppAvatar(
-                      initials: _initialsOf(state.name),
-                      size: 88,
+                    child: Semantics(
+                      button: true,
+                      label: l10n.profileEditChangePhoto,
+                      child: InkWell(
+                        onTap: _pickAvatar,
+                        borderRadius: BorderRadius.circular(44),
+                        child: Stack(
+                          children: [
+                            AppAvatar(
+                              initials: _initialsOf(state.name),
+                              image: avatarImage(state.avatarAsset),
+                              size: 88,
+                            ),
+                            Positioned(
+                              right: 0,
+                              bottom: 0,
+                              child: Container(
+                                padding: const EdgeInsets.all(6),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.primary,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.photo_camera_rounded,
+                                  size: 16,
+                                  color: AppColors.surface,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppDimensions.spacingXL),

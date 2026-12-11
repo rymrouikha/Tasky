@@ -346,7 +346,7 @@ class _ProviderCarousel extends StatelessWidget {
       name: user.name,
       avatar: AppAvatar(
         initials: user.initials,
-        image: user.avatarAsset == null ? null : AssetImage(user.avatarAsset!),
+        image: avatarImage(user.avatarAsset),
         bordered: true,
       ),
       subtitle: skills.take(2).join(' · '),

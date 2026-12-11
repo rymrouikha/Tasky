@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
+import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/auth/bloc/details_cubit.dart';
@@ -22,8 +23,11 @@ class DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          DetailsCubit(context.read<AppRepositories>().auth, phone: phone),
+      create: (context) => DetailsCubit(
+        context.read<AppRepositories>().auth,
+        users: context.read<AppRepositories>().users,
+        phone: phone,
+      ),
       child: const _DetailsView(),
     );
   }
@@ -51,9 +55,25 @@ class _DetailsViewState extends State<_DetailsView> {
     super.dispose();
   }
 
-  /// Photo upload and the legal pages are not built yet.
+  /// The legal pages are not built yet.
   void _comingSoon() =>
       AppSnackBar.show(context, AppLocalizations.of(context).authComingSoon);
+
+  Future<void> _pickAvatar() async {
+    final cubit = context.read<DetailsCubit>();
+    try {
+      final path = await pickAvatar('new-user');
+      if (!mounted || path == null) return;
+      cubit.avatarChanged(path);
+    } on Exception {
+      if (!mounted) return;
+      AppSnackBar.show(
+        context,
+        AppLocalizations.of(context).commonErrorMessage,
+        isError: true,
+      );
+    }
+  }
 
   Future<void> _pickCity(BuildContext context, String? current) async {
     final l10n = AppLocalizations.of(context);
@@ -126,7 +146,8 @@ class _DetailsViewState extends State<_DetailsView> {
                         _AddPhoto(
                           title: l10n.authDetailsPhotoTitle,
                           subtitle: l10n.authDetailsPhotoSubtitle,
-                          onTap: _comingSoon,
+                          image: avatarImage(state.avatarAsset),
+                          onTap: _pickAvatar,
                         ),
                         const SizedBox(height: AppDimensions.spacingXL),
                         AppTextField(
@@ -212,10 +233,12 @@ class _AddPhoto extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.image,
   });
 
   final String title;
   final String subtitle;
+  final ImageProvider? image;
   final VoidCallback onTap;
 
   @override
@@ -235,10 +258,14 @@ class _AddPhoto extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppDimensions.radiusM),
                 border: Border.all(color: AppColors.line),
               ),
-              child: const Icon(
-                Icons.photo_camera_rounded,
-                color: AppColors.ink,
-              ),
+              child: image == null
+                  ? const Icon(Icons.photo_camera_rounded, color: AppColors.ink)
+                  : ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        AppDimensions.radiusM,
+                      ),
+                      child: Image(image: image!, fit: BoxFit.cover),
+                    ),
             ),
             const SizedBox(width: AppDimensions.spacingL),
             Expanded(

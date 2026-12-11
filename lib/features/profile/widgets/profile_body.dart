@@ -183,9 +183,7 @@ class _Header extends StatelessWidget {
             children: [
               AppAvatar(
                 initials: user.initials,
-                image: user.avatarAsset == null
-                    ? null
-                    : AssetImage(user.avatarAsset!),
+                image: avatarImage(user.avatarAsset),
                 size: 56,
                 bordered: true,
               ),

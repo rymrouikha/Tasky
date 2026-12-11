@@ -306,7 +306,7 @@ class _ProviderResult extends StatelessWidget {
       name: user.name,
       avatar: AppAvatar(
         initials: user.initials,
-        image: user.avatarAsset == null ? null : AssetImage(user.avatarAsset!),
+        image: avatarImage(user.avatarAsset),
         size: 56,
       ),
       subtitle: user.city,

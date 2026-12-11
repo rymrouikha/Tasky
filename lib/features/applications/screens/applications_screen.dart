@@ -269,9 +269,7 @@ class _ApplicantCard extends StatelessWidget {
       name: applicant.name,
       avatar: AppAvatar(
         initials: applicant.initials,
-        image: applicant.avatarAsset == null
-            ? null
-            : AssetImage(applicant.avatarAsset!),
+        image: avatarImage(applicant.avatarAsset),
         size: 56,
       ),
       subtitle: l10n.providerSearchTasksDone(stats.tasksCompletedAsProvider),

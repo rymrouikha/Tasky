@@ -27,6 +27,7 @@ class EditProfileState {
     required this.skills,
     required this.customTags,
     required this.portfolio,
+    this.avatarAsset,
     this.status = EditProfileStatus.editing,
     this.showErrors = false,
   });
@@ -39,6 +40,7 @@ class EditProfileState {
     skills: user.skills,
     customTags: user.customTags,
     portfolio: user.portfolio,
+    avatarAsset: user.avatarAsset,
   );
 
   final String name;
@@ -50,6 +52,9 @@ class EditProfileState {
   final Set<TaskCategory> skills;
   final List<String> customTags;
   final List<PortfolioItem> portfolio;
+
+  /// A bundled asset path or a photo copied into the app documents folder.
+  final String? avatarAsset;
   final EditProfileStatus status;
 
   /// True after a first "Save" tap, so errors don't show while typing.
@@ -75,6 +80,7 @@ class EditProfileState {
       name.trim() != original.name.trim() ||
       city != original.city ||
       bio.trim() != original.bio.trim() ||
+      avatarAsset != original.avatarAsset ||
       telegramHandle != original.telegramHandle ||
       !setEquals(skills, original.skills) ||
       !listEquals(customTags, original.customTags) ||
@@ -91,6 +97,7 @@ class EditProfileState {
     Set<TaskCategory>? skills,
     List<String>? customTags,
     List<PortfolioItem>? portfolio,
+    String? avatarAsset,
     EditProfileStatus? status,
     bool? showErrors,
   }) {
@@ -102,6 +109,7 @@ class EditProfileState {
       skills: skills ?? this.skills,
       customTags: customTags ?? this.customTags,
       portfolio: portfolio ?? this.portfolio,
+      avatarAsset: avatarAsset ?? this.avatarAsset,
       status: status ?? EditProfileStatus.editing,
       showErrors: showErrors ?? this.showErrors,
     );
@@ -120,7 +128,11 @@ class EditProfileCubit extends Cubit<EditProfileState> {
   /// The values when the screen opened.
   final EditProfileState original;
 
+  AppUser get user => _user;
+
   bool get hasChanges => state.differsFrom(original);
+
+  void avatarChanged(String path) => emit(state.copyWith(avatarAsset: path));
 
   void nameChanged(String value) => emit(state.copyWith(name: value));
   void cityChanged(String value) => emit(state.copyWith(city: value));
@@ -176,6 +188,7 @@ class EditProfileCubit extends Cubit<EditProfileState> {
           name: state.name.trim(),
           city: state.city,
           bio: state.bio.trim(),
+          avatarAsset: state.avatarAsset,
           telegram: handle.isEmpty ? null : handle,
           clearTelegram: handle.isEmpty,
           skills: state.skills,

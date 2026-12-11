@@ -124,9 +124,7 @@ class _ThreadTile extends StatelessWidget {
         children: [
           AppAvatar(
             initials: thread.otherUser.initials,
-            image: thread.otherUser.avatarAsset == null
-                ? null
-                : AssetImage(thread.otherUser.avatarAsset!),
+            image: avatarImage(thread.otherUser.avatarAsset),
             size: 48,
           ),
           const SizedBox(width: AppDimensions.spacingM),

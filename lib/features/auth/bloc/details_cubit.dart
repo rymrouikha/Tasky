@@ -7,6 +7,7 @@ class DetailsState {
   const DetailsState({
     this.name = '',
     this.city,
+    this.avatarAsset,
     this.acceptedTerms = false,
     this.status = DetailsStatus.editing,
     this.showErrors = false,
@@ -14,6 +15,7 @@ class DetailsState {
 
   final String name;
   final String? city;
+  final String? avatarAsset;
   final bool acceptedTerms;
   final DetailsStatus status;
 
@@ -41,6 +43,7 @@ class DetailsState {
   DetailsState copyWith({
     String? name,
     String? city,
+    String? avatarAsset,
     bool? acceptedTerms,
     DetailsStatus? status,
     bool? showErrors,
@@ -48,6 +51,7 @@ class DetailsState {
     return DetailsState(
       name: name ?? this.name,
       city: city ?? this.city,
+      avatarAsset: avatarAsset ?? this.avatarAsset,
       acceptedTerms: acceptedTerms ?? this.acceptedTerms,
       status: status ?? this.status,
       showErrors: showErrors ?? this.showErrors,
@@ -57,9 +61,13 @@ class DetailsState {
 
 /// A4 "Your details": name, city and terms, then creates the account.
 class DetailsCubit extends Cubit<DetailsState> {
-  DetailsCubit(this._auth, {required this.phone}) : super(const DetailsState());
+  DetailsCubit(this._auth, {required this.phone, this.users})
+    : super(const DetailsState());
 
   final AuthRepository _auth;
+
+  /// Used once, after registration, to attach the optional avatar.
+  final UserRepository? users;
   final String phone;
 
   void nameChanged(String name) =>
@@ -67,6 +75,9 @@ class DetailsCubit extends Cubit<DetailsState> {
 
   void cityChanged(String city) =>
       emit(state.copyWith(city: city, status: DetailsStatus.editing));
+
+  void avatarChanged(String path) =>
+      emit(state.copyWith(avatarAsset: path, status: DetailsStatus.editing));
 
   void termsChanged(bool accepted) => emit(
     state.copyWith(acceptedTerms: accepted, status: DetailsStatus.editing),
@@ -79,11 +90,20 @@ class DetailsCubit extends Cubit<DetailsState> {
     }
     emit(state.copyWith(status: DetailsStatus.submitting, showErrors: true));
     try {
-      await _auth.completeRegistration(
+      final user = await _auth.completeRegistration(
         phone: phone,
         name: state.name.trim(),
         city: state.city!,
       );
+      final avatar = state.avatarAsset;
+      final users = this.users;
+      if (avatar != null && users != null) {
+        try {
+          await users.updateProfile(user.copyWith(avatarAsset: avatar));
+        } on RepositoryException {
+          // The account exists; a missing avatar is not worth blocking A5.
+        }
+      }
       emit(state.copyWith(status: DetailsStatus.done));
     } on RepositoryException {
       emit(state.copyWith(status: DetailsStatus.failed));

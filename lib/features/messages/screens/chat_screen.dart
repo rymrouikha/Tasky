@@ -153,9 +153,7 @@ class _ChatViewState extends State<_ChatView> {
                 ? null
                 : AppAvatar(
                     initials: user.initials,
-                    image: user.avatarAsset == null
-                        ? null
-                        : AssetImage(user.avatarAsset!),
+                    image: avatarImage(user.avatarAsset),
                     size: 32,
                   ),
             titleTrailing: user != null && user.badges.isNotEmpty
