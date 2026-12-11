@@ -1,16 +1,18 @@
 import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/app.dart';
+import 'package:tasky/core/services/push_service.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/data/local/app_database.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
+import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
 import 'package:tasky/firebase_options.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:tasky/core/services/push_service.dart';
 
 /// Which data backend to use: `memory` (default) or `supabase`.
 ///
@@ -31,15 +33,22 @@ const _supabasePublishableKey = String.fromEnvironment(
 ///
 /// Kept intentionally minimal: opens the local database for the device
 /// settings, picks the backend, and delegates theme, routing, state
-/// providers and localization configuration to [TaskyApp]. Both backends
-/// start signed in as the seed user (auth is still in memory).
+/// providers and localization configuration to [TaskyApp]. The in-memory
+/// backend starts signed in as the seed user; the Supabase backend restores
+/// the saved session (or shows the sign-in screens).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await _loadSettings();
 
-  // Firebase is only used for push notifications (FCM).
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  // Firebase is only used for push notifications (FCM), and is only
+  // configured for Android (firebase_options.dart). On Windows, web... the
+  // app runs without it, and so without push.
+  if (_firebaseConfigured) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  }
 
   if (_backend == 'supabase') {
     if (_supabaseUrl.isEmpty || _supabasePublishableKey.isEmpty) {
@@ -53,18 +62,28 @@ Future<void> main() async {
       url: _supabaseUrl,
       publishableKey: _supabasePublishableKey,
     );
-    PushService.instance.attachSupabase(Supabase.instance.client);
+    final client = Supabase.instance.client;
+    if (_firebaseConfigured) PushService.instance.attachSupabase(client);
+    // Restores the saved session and reads the signed-in user's row, so
+    // auth.currentUser is known before the first screen.
+    final auth = await SupabaseAuthRepository.load(
+      client,
+      // Must run while the session is still valid.
+      beforeSignOut: _firebaseConfigured
+          ? PushService.instance.unregister
+          : null,
+    );
     runApp(
       TaskyApp(
         connectivityChanges: Connectivity().onConnectivityChanged,
         repositories: AppRepositories.supabase(
-          client: Supabase.instance.client,
-          signedIn: true,
+          client: client,
+          auth: auth,
           settings: settings,
         ),
       ),
     );
-    unawaited(PushService.instance.init());
+    if (_firebaseConfigured) unawaited(PushService.instance.init());
     return;
   }
 
@@ -78,6 +97,11 @@ Future<void> main() async {
     ),
   );
 }
+
+/// True where `flutterfire configure` created options: Android only for now.
+/// Add iOS here after running it for iOS.
+bool get _firebaseConfigured =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
 /// Device settings saved with sqflite, or null (in-memory settings) where
 /// sqflite has no native plugin: web, Windows and Linux. Desktop support
