@@ -100,23 +100,49 @@ class FakeSupabase {
     final rows = tables.putIfAbsent(name, () => []);
     final single =
         request.headers['Accept']?.contains('vnd.pgrst.object') ?? false;
+    if (request.method == 'HEAD') {
+      final count = rows.where((r) => _matches(r, request.url)).length;
+      return http.Response('', 200, headers: {'content-range': '0-0/$count'});
+    }
     List<Map<String, dynamic>> result;
     switch (request.method) {
       case 'GET':
         result = rows.where((r) => _matches(r, request.url)).toList();
       case 'POST':
         final body = jsonDecode(request.body);
-        result = [
+        final incoming = [
           for (final row in body is List ? body : [body])
             Map<String, dynamic>.from(row as Map),
         ];
-        rows.addAll(result);
+        final ignoreDuplicates =
+            request.headers['Prefer']?.contains(
+              'resolution=ignore-duplicates',
+            ) ??
+            false;
+        result = [];
+        for (final row in incoming) {
+          final duplicate =
+              ignoreDuplicates &&
+              rows.any(
+                (existing) =>
+                    row.entries.every((e) => existing[e.key] == e.value),
+              );
+          if (duplicate) continue;
+          rows.add(row);
+          result.add(row);
+        }
       case 'PATCH':
         final changes = jsonDecode(request.body) as Map<String, dynamic>;
         result = [
           for (final row in rows)
             if (_matches(row, request.url)) row..addAll(changes),
         ];
+      case 'DELETE':
+        result = [
+          for (final row in rows)
+            if (_matches(row, request.url)) row,
+        ];
+        rows.removeWhere((row) => _matches(row, request.url));
       default:
         return _json({'message': 'unsupported'}, status: 405);
     }
@@ -126,7 +152,7 @@ class FakeSupabase {
       return _json({
         'code': 'PGRST116',
         'message': 'JSON object requested, multiple (or no) rows returned',
-        'details': 'The result contains ${result.length} rows',
+        'details': 'Results contain ${result.length} rows',
         'hint': null,
       }, status: 406);
     }
@@ -172,6 +198,30 @@ class FakeSupabase {
     for (final entry in url.queryParameters.entries) {
       final key = entry.key;
       if (key == 'select' || key == 'limit' || key == 'order') continue;
+      if (key == 'or') {
+        // PostgREST `or=(a.eq."x",b.eq."y")`: at least one condition holds.
+        final body = entry.value
+            .replaceFirst('(', '')
+            .replaceFirst(RegExp(r'\)$'), '');
+        final ok = body.split(',').any((part) {
+          final first = part.indexOf('.');
+          if (first < 0) return false;
+          final column = part.substring(0, first);
+          final rest = part.substring(first + 1);
+          final second = rest.indexOf('.');
+          if (second < 0) return false;
+          final op = rest.substring(0, second);
+          final value = rest.substring(second + 1).replaceAll('"', '');
+          final cell = row[column];
+          return switch (op) {
+            'eq' => '$cell' == value,
+            'neq' => '$cell' != value,
+            _ => false,
+          };
+        });
+        if (!ok) return false;
+        continue;
+      }
       final dot = entry.value.indexOf('.');
       final op = entry.value.substring(0, dot);
       final value = entry.value.substring(dot + 1);
