@@ -86,9 +86,14 @@ bash supabase/tests/run_sql_checks.sh
 - **Rym (tasks, reviews):** the 14-day review reveal rule exists in SQL as
   `review_is_revealed(task_id, target_id, created_at)` (used by
   `user_stats()`); reviews can use it too.
-- **Maissa (applications, messages, notifications, safety):**
-  `watchMessages` with Supabase Realtime (the migration adds `messages` to
-  the realtime publication); unread counts from `chat_reads`; applicant
-  counts for other people's tasks need a function, because row-level
-  security hides those applications.
+- **Maissa (applications, messages, notifications, safety):** done
+  (`SupabaseApplicationRepository`, `SupabaseMessageRepository`,
+  `SupabaseNotificationRepository`, `SupabaseSafetyRepository`).
+  `watchMessages` uses Supabase Realtime (the migration adds `messages` to
+  the realtime publication); unread counts come from `chat_reads`;
+  `application_counts(text[])` (migration `20261212000200`) returns the
+  counts for a page of tasks, because row-level security hides other
+  people's applications. They are not wired in `AppRepositories.supabase`
+  yet: the task and review repositories are still in memory, so their ids
+  do not exist in the Supabase tables.
 - Later: create notifications with database triggers instead of from the app.
