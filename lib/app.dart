@@ -9,6 +9,7 @@ import 'package:tasky/features/auth/screens/phone_screen.dart';
 import 'package:tasky/features/auth/screens/welcome_screen.dart';
 import 'package:tasky/features/home/screens/home_shell.dart';
 import 'package:tasky/l10n/app_localizations.dart';
+import 'package:tasky/core/services/push_service.dart';
 
 /// Root widget of the Tasky application.
 ///
@@ -61,6 +62,8 @@ class TaskyApp extends StatelessWidget {
             previous.languageCode != current.languageCode,
         builder: (context, _) => MaterialApp(
           debugShowCheckedModeBanner: false,
+          navigatorKey: rootNavigatorKey,
+          scaffoldMessengerKey: rootMessengerKey,
           locale: locale ?? context.read<SettingsCubit>().locale,
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           localizationsDelegates: AppLocalizations.localizationsDelegates,

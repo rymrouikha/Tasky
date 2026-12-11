@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -8,6 +9,8 @@ import 'package:tasky/data/data.dart';
 import 'package:tasky/data/local/app_database.dart';
 import 'package:tasky/data/repositories/local/sqlite_settings_repository.dart';
 import 'package:tasky/firebase_options.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:tasky/core/services/push_service.dart';
 
 /// Which data backend to use: `memory` (default) or `supabase`.
 ///
@@ -34,6 +37,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await _loadSettings();
 
+  // Firebase is only used for push notifications (FCM).
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
   if (_backend == 'supabase') {
     if (_supabaseUrl.isEmpty || _supabasePublishableKey.isEmpty) {
       throw StateError(
@@ -42,10 +49,6 @@ Future<void> main() async {
         'start with .\\run.ps1.',
       );
     }
-    // Firebase is only used for push notifications (FCM).
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
     await Supabase.initialize(
       url: _supabaseUrl,
       publishableKey: _supabasePublishableKey,
@@ -60,6 +63,7 @@ Future<void> main() async {
         ),
       ),
     );
+    unawaited(PushService.instance.init());
     return;
   }
 
