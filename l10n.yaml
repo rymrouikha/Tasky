@@ -1,5 +1,6 @@
 # Localization (gen-l10n) configuration for Tasky.
-# Tasky supports French (fr, LTR, template) and Arabic (ar, RTL).
+# Tasky supports French (fr, LTR, template), English (en, LTR) and Arabic
+# (ar, RTL).
 # Regenerate Dart bindings with `flutter gen-l10n` (also runs automatically on build/test).
 
 arb-dir: lib/l10n
@@ -9,5 +10,6 @@ output-class: AppLocalizations
 preferred-supported-locales:
   - fr
   - ar
+  - en
 nullable-getter: false
 

@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
 import 'app_localizations_fr.dart';
 
 // ignore_for_file: type=lint
@@ -96,6 +97,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('fr'),
     Locale('ar'),
+    Locale('en'),
   ];
 
   /// Application display name shown in the OS switcher and root MaterialApp.
@@ -283,6 +285,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Français'**
   String get authLanguageFrench;
+
+  /// Language name in its own script; same in every locale.
+  ///
+  /// In fr, this message translates to:
+  /// **'English'**
+  String get authLanguageEnglish;
 
   /// No description provided for @authPhoneTitle.
   ///
@@ -3410,7 +3418,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'fr'].contains(locale.languageCode);
+      <String>['ar', 'en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3421,6 +3429,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
     case 'fr':
       return AppLocalizationsFr();
   }

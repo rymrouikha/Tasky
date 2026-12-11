@@ -31,6 +31,7 @@
   "authWelcomeChooseLanguage": "اختر لغتك",
   "authLanguageArabic": "العربية",
   "authLanguageFrench": "Français",
+  "authLanguageEnglish": "English",
   "authPhoneTitle": "مرحبًا بك في Tasky",
   "authPhoneSubtitle": "سجّل الدخول أو أنشئ حسابًا برقم هاتفك.",
   "authPhoneLabel": "رقم الهاتف",

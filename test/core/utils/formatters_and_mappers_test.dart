@@ -72,6 +72,27 @@ void main() {
     });
   });
 
+  group('AppFormat (en)', () {
+    final fmt = AppFormat(lookupAppLocalizations(const Locale('en')), 'en');
+
+    test('amounts, dates and relative times', () {
+      expect(fmt.dzd(45000), matches(RegExp(r'^45,000 DZD$')));
+      expect(fmt.rating(4.876), '4.88');
+      expect(fmt.longDate(DateTime(2024, 10, 12)), 'October 12, 2024');
+      expect(fmt.date(DateTime(2026, 11, 20)), '20/11/2026');
+      expect(fmt.daysLeft(1), 'tomorrow');
+      expect(fmt.daysLeft(4), 'in 4 days');
+      expect(
+        fmt.timeAgo(now.subtract(const Duration(days: 1)), now: now),
+        'yesterday',
+      );
+      expect(
+        fmt.timeAgo(now.subtract(const Duration(days: 3)), now: now),
+        '3 days ago',
+      );
+    });
+  });
+
   group('mappers', () {
     final l10n = lookupAppLocalizations(const Locale('fr'));
 

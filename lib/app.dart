@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/bloc/connectivity_cubit.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
+import 'package:tasky/core/router/app_router.dart';
 import 'package:tasky/core/theme/app_theme.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/auth/screens/phone_screen.dart';
 import 'package:tasky/features/auth/screens/welcome_screen.dart';
 import 'package:tasky/features/home/screens/home_shell.dart';
 import 'package:tasky/l10n/app_localizations.dart';
-import 'package:tasky/core/router/app_router.dart';
 
 /// Root widget of the Tasky application.
 ///
@@ -17,7 +17,7 @@ import 'package:tasky/core/router/app_router.dart';
 /// - Theme tokens from `core/theme/`
 /// - The [AppRepositories] container, the global [SettingsCubit] and the
 ///   [ConnectivityCubit] behind the offline banner
-/// - French (`fr`, LTR) and Arabic (`ar`, RTL) localization from `l10n/`;
+/// - French, English (LTR) and Arabic (RTL) localization from `l10n/`;
 ///   the locale follows the language saved in the settings.
 class TaskyApp extends StatelessWidget {
   /// Creates the root [TaskyApp] widget.

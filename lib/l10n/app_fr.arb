@@ -89,6 +89,10 @@
     "description": "Language name in its own script; same in every locale."
   },
   "authLanguageFrench": "Français",
+  "authLanguageEnglish": "English",
+  "@authLanguageEnglish": {
+    "description": "Language name in its own script; same in every locale."
+  },
   "authPhoneTitle": "Bienvenue sur Tasky",
   "authPhoneSubtitle": "Connectez-vous ou créez un compte avec votre numéro de téléphone.",
   "authPhoneLabel": "Numéro de téléphone",

@@ -37,7 +37,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final current = Localizations.localeOf(context).languageCode;
+    AppButtonVariant variantFor(String code) =>
+        current == code ? AppButtonVariant.primary : AppButtonVariant.secondary;
 
     return Scaffold(
       body: SafeArea(
@@ -61,21 +63,23 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 style: AppTextStyles.label,
               ),
               const SizedBox(height: AppDimensions.spacingL),
-              // The device language comes first and is highlighted.
+              // The device language is highlighted.
               AppButton(
                 label: l10n.authLanguageArabic,
-                variant: isArabic
-                    ? AppButtonVariant.primary
-                    : AppButtonVariant.secondary,
+                variant: variantFor('ar'),
                 onPressed: _busy ? null : () => _choose('ar'),
               ),
               const SizedBox(height: AppDimensions.spacingM),
               AppButton(
                 label: l10n.authLanguageFrench,
-                variant: isArabic
-                    ? AppButtonVariant.secondary
-                    : AppButtonVariant.primary,
+                variant: variantFor('fr'),
                 onPressed: _busy ? null : () => _choose('fr'),
+              ),
+              const SizedBox(height: AppDimensions.spacingM),
+              AppButton(
+                label: l10n.authLanguageEnglish,
+                variant: variantFor('en'),
+                onPressed: _busy ? null : () => _choose('en'),
               ),
               const SizedBox(height: AppDimensions.spacingL),
             ],

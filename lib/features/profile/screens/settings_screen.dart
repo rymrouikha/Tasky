@@ -34,10 +34,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// Sign out or delete account is running.
   bool _busy = false;
 
-  static const _languages = ['fr', 'ar'];
+  static const _languages = ['fr', 'ar', 'en'];
 
-  String _languageName(AppLocalizations l10n, String? code) =>
-      code == 'ar' ? l10n.authLanguageArabic : l10n.authLanguageFrench;
+  String _languageName(AppLocalizations l10n, String? code) => switch (code) {
+    'ar' => l10n.authLanguageArabic,
+    'en' => l10n.authLanguageEnglish,
+    _ => l10n.authLanguageFrench,
+  };
 
   Future<void> _pickLanguage(String? current) async {
     final l10n = AppLocalizations.of(context);

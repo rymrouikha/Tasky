@@ -130,6 +130,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authLanguageFrench => 'Français';
 
   @override
+  String get authLanguageEnglish => 'English';
+
+  @override
   String get authPhoneTitle => 'مرحبًا بك في Tasky';
 
   @override

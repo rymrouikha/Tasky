@@ -7,7 +7,7 @@ import 'package:tasky/data/models/map_reader.dart';
 ///
 /// It stores the event TYPE plus a few snapshot strings, not the final text:
 /// the UI builds the sentence from the translation files, so the same
-/// notification reads correctly in French and Arabic.
+/// notification reads correctly in French, English and Arabic.
 class AppNotification {
   const AppNotification({
     required this.id,

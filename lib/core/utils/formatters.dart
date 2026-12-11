@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// Locale-aware formatting for amounts, ratings, dates and relative times.
-/// Works in French and Arabic.
+/// Works in French, English and Arabic.
 ///
 /// ```dart
 /// final fmt = AppFormat.of(context);
@@ -28,8 +28,11 @@ class AppFormat {
   final String _locale;
 
   /// Algeria writes Arabic with Western digits, which is what `ar_DZ` gives.
-  static String _intlLocale(String localeName) =>
-      localeName.startsWith('ar') ? 'ar_DZ' : 'fr';
+  static String _intlLocale(String localeName) {
+    if (localeName.startsWith('ar')) return 'ar_DZ';
+    if (localeName.startsWith('en')) return 'en';
+    return 'fr';
+  }
 
   /// Whole dinars with grouping: "45 000 DZD".
   String dzd(int amount) =>
