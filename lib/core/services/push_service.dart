@@ -129,22 +129,26 @@ class PushService {
     if (text.isEmpty) return;
 
     if (_localReady) {
-      await _local.show(
-        id: DateTime.now().millisecondsSinceEpoch.remainder(1 << 31),
-        title: title,
-        body: body.isEmpty ? text : body,
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            'tasky_messages',
-            'Tasky',
-            channelDescription: 'Tasky task and message notifications',
-            importance: Importance.high,
-            priority: Priority.high,
+      try {
+        await _local.show(
+          id: DateTime.now().millisecondsSinceEpoch.remainder(1 << 31),
+          title: title,
+          body: body.isEmpty ? text : body,
+          notificationDetails: const NotificationDetails(
+            android: AndroidNotificationDetails(
+              'tasky_messages',
+              'Tasky',
+              channelDescription: 'Tasky task and message notifications',
+              importance: Importance.high,
+              priority: Priority.high,
+            ),
           ),
-        ),
-        payload: message.data['taskId'] as String?,
-      );
-      return;
+          payload: message.data['taskId'] as String?,
+        );
+        return;
+      } on Exception catch (e) {
+        debugPrint('Local notification failed: $e');
+      }
     }
 
     // Fallback for a platform where the local plugin is unavailable.
