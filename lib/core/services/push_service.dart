@@ -1,12 +1,13 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tasky/core/router/app_router.dart';
+import 'package:tasky/features/applications/screens/applications_screen.dart';
+import 'package:tasky/features/messages/screens/chat_screen.dart';
+import 'package:tasky/features/tasks/screens/rate_screen.dart';
 import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
 import 'package:tasky/firebase_options.dart';
-import 'package:tasky/core/router/app_router.dart';
-
 
 /// Runs in its own isolate when a message arrives while the app is closed.
 /// Must be a top-level function. The system tray already shows messages that
@@ -100,13 +101,22 @@ class PushService {
     rootMessengerKey.currentState?.showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// A message with a `taskId` in its data opens that task.
+  /// Opens the screen the notification is about, like a row of H5:
+  /// applications (T4), the chat (M2), the rating screen (T7) or the task
+  /// itself (T1) for every other event.
   void _open(RemoteMessage message) {
     final taskId = message.data['taskId'];
     final navigator = rootNavigatorKey.currentState;
     if (taskId is! String || taskId.isEmpty || navigator == null) return;
-    navigator.push(
-      MaterialPageRoute<void>(builder: (_) => buildTaskDetailsScreen(taskId)),
-    );
+
+    final screen = switch (message.data['type']) {
+      'newApplication' ||
+      'unansweredApplications' => ApplicationsScreen(taskId: taskId),
+      'applicationAccepted' ||
+      'directRequestAccepted' => ChatScreen(taskId: taskId),
+      'reviewReminder' => RateScreen(taskId: taskId),
+      _ => buildTaskDetailsScreen(taskId),
+    };
+    navigator.push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 }
