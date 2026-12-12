@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/applications/screens/applications_screen.dart';
-import 'package:tasky/features/home/screens/find_provider_screen.dart';
-import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
+import 'package:tasky/features/applications/presentation/screens/applications_screen.dart';
+import 'package:tasky/features/home/presentation/screens/find_provider_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';
 
 /// T2 and T4 on the seed data, signed in as Yacine Benali.
 void main() {

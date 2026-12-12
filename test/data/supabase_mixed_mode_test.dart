@@ -7,8 +7,8 @@ import 'package:tasky/data/repositories/in_memory/in_memory_database.dart';
 import 'package:tasky/data/repositories/in_memory/in_memory_settings_repository.dart';
 import 'package:tasky/data/repositories/supabase/supabase_auth_repository.dart';
 import 'package:tasky/data/repositories/supabase/supabase_rows.dart';
-import 'package:tasky/features/auth/screens/phone_screen.dart';
-import 'package:tasky/features/home/screens/home_shell.dart';
+import 'package:tasky/features/auth/presentation/screens/phone_screen.dart';
+import 'package:tasky/features/home/presentation/screens/home_shell.dart';
 
 import 'supabase_fake.dart';
 

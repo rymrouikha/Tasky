@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/home/screens/home_shell.dart';
-import 'package:tasky/features/messages/screens/chat_screen.dart';
-import 'package:tasky/features/tasks/screens/rate_screen.dart';
+import 'package:tasky/features/home/presentation/screens/home_shell.dart';
+import 'package:tasky/features/messages/presentation/screens/chat_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/rate_screen.dart';
 
 /// One complete mission through the real app shell:
 /// H1 -> T1 -> T4 accept -> M3 contact -> M2 chat -> provider marks done

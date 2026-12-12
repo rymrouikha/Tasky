@@ -5,8 +5,8 @@ import 'package:tasky/app.dart';
 import 'package:tasky/core/bloc/settings_cubit.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/screens/browse_tasks_screen.dart';
-import 'package:tasky/features/tasks/screens/my_tasks_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/browse_tasks_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/my_tasks_screen.dart';
 
 /// H3 and T6 on the seed data, signed in as Yacine Benali.
 void main() {

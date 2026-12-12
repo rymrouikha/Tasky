@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
-import 'package:tasky/features/home/screens/home_shell.dart';
+import 'package:tasky/features/home/presentation/screens/home_shell.dart';
 
 /// Root smoke tests for [TaskyApp]: signed in by default, it opens the home
 /// shell, in French or English (LTR) and Arabic (RTL).

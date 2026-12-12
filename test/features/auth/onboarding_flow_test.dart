@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/auth/screens/code_screen.dart';
-import 'package:tasky/features/auth/screens/details_screen.dart';
-import 'package:tasky/features/auth/screens/mode_screen.dart';
-import 'package:tasky/features/auth/screens/phone_screen.dart';
-import 'package:tasky/features/auth/screens/skills_screen.dart';
-import 'package:tasky/features/auth/screens/welcome_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/code_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/details_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/mode_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/phone_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/skills_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/welcome_screen.dart';
 
 /// A1 -> A6 end to end on the in-memory data, signed out at start.
 void main() {

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/auth/screens/phone_screen.dart';
-import 'package:tasky/features/home/screens/home_shell.dart';
-import 'package:tasky/features/profile/screens/settings_screen.dart';
-import 'package:tasky/features/safety/screens/blocked_users_screen.dart';
+import 'package:tasky/features/auth/presentation/screens/phone_screen.dart';
+import 'package:tasky/features/home/presentation/screens/home_shell.dart';
+import 'package:tasky/features/profile/presentation/screens/settings_screen.dart';
+import 'package:tasky/features/safety/presentation/screens/blocked_users_screen.dart';
 
 /// P5 on the seed data, signed in as Yacine Benali. No forced locale: the
 /// language comes from the settings (French), so the switch to Arabic shows.

@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:tasky/core/database/app_database.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/bloc/post_task_cubit.dart';
-import 'package:tasky/features/tasks/bloc/post_task_draft.dart';
+import 'package:tasky/features/tasks/logic/post_task_cubit.dart';
+import 'package:tasky/features/tasks/logic/post_task_draft.dart';
 
 /// T3 keeps its form in sqflite: the map stored in the drafts table must
 /// round-trip into the cubit state (Sprint 1 local database requirement).

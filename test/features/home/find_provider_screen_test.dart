@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/home/screens/find_provider_screen.dart';
-import 'package:tasky/features/profile/screens/public_profile_screen.dart';
+import 'package:tasky/features/home/presentation/screens/find_provider_screen.dart';
+import 'package:tasky/features/profile/presentation/screens/public_profile_screen.dart';
 
 /// H4 on the seed data, signed in as Yacine Benali. Seven other people
 /// offer skills: Amina, Yacine M., Lina, Amine, Karim, Sarah (Alger) and

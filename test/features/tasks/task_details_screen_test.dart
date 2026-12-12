@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/screens/task_details_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/task_details_screen.dart';
 
 /// T1 on the seed data, viewed by Yacine Benali (SeedData.meId).
 void main() {
