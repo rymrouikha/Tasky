@@ -43,4 +43,10 @@ abstract interface class ApplicationRepository {
     required String applicationId,
     required String clientId,
   });
+
+  /// The applicant takes back a pending application of an open task.
+  Future<void> withdraw({
+    required String taskId,
+    required String applicantId,
+  });
 }

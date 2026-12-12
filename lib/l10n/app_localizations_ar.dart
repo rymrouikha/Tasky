@@ -1081,6 +1081,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get taskDetailsDecline => 'رفض';
 
   @override
+  String get taskDetailsWithdraw => 'Withdraw my application';
+
+  @override
+  String get taskDetailsWithdrawTitle => 'Withdraw your application?';
+
+  @override
+  String get taskDetailsWithdrawMessage =>
+      'The client will no longer see it. You can apply again while the task is open.';
+
+  @override
+  String get taskDetailsWithdrawn => 'Application withdrawn.';
+
+  @override
   String get taskDetailsMarkDone => 'تحديد كمنجزة';
 
   @override

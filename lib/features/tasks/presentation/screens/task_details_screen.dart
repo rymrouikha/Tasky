@@ -179,6 +179,19 @@ class _TaskDetailsView extends StatelessWidget {
     await cubit.respondToDirectRequest(accept: accept);
   }
 
+  Future<void> _withdraw(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final cubit = context.read<TaskDetailsCubit>();
+    if (await _confirm(
+      context,
+      title: l10n.taskDetailsWithdrawTitle,
+      message: l10n.taskDetailsWithdrawMessage,
+      confirmLabel: l10n.taskDetailsWithdraw,
+    )) {
+      await cubit.withdrawApplication();
+    }
+  }
+
   String _actionMessage(AppLocalizations l10n, TaskAction action) =>
       switch (action) {
         TaskAction.markedDone => l10n.taskDetailsMarkedDone,
@@ -187,6 +200,7 @@ class _TaskDetailsView extends StatelessWidget {
         TaskAction.closed => l10n.taskDetailsClosed,
         TaskAction.directAccepted => l10n.taskDetailsAccepted,
         TaskAction.directDeclined => l10n.taskDetailsDeclined,
+        TaskAction.withdrawn => l10n.taskDetailsWithdrawn,
       };
 
   @override
@@ -391,7 +405,7 @@ class _TaskDetailsView extends StatelessWidget {
       ),
       TaskViewerState.providerApplied => (
         primary(l10n.taskDetailsApplied, null),
-        null,
+        link(l10n.taskDetailsWithdraw, () => _withdraw(context)),
       ),
       TaskViewerState.providerDirectRequest => (
         Row(

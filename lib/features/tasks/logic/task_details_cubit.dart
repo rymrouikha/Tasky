@@ -43,6 +43,7 @@ enum TaskAction {
   closed,
   directAccepted,
   directDeclined,
+  withdrawn,
 }
 
 class TaskDetailsState {
@@ -160,6 +161,12 @@ class TaskDetailsCubit extends Cubit<TaskDetailsState> {
       providerId: viewerId,
       accept: accept,
     ),
+  );
+
+  /// Provider: take back my pending application.
+  Future<ReturnResult> withdrawApplication() => _run(
+    TaskAction.withdrawn,
+    () => _repos.applications.withdraw(taskId: taskId, applicantId: viewerId),
   );
 
   Future<ReturnResult> _run(

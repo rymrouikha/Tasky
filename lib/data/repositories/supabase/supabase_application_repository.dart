@@ -166,6 +166,35 @@ class SupabaseApplicationRepository implements ApplicationRepository {
     return saved;
   });
 
+    @override
+  Future<void> withdraw({
+    required String taskId,
+    required String applicantId,
+  }) => guardSupabase(() async {
+    final mine = await _myApplication(taskId: taskId, applicantId: applicantId);
+    if (mine == null) throw RepositoryException.notFound('Application');
+    final task = await _task(taskId);
+    if (mine.status != ApplicationStatus.pending ||
+        task.status != TaskStatus.open) {
+      throw RepositoryException.invalidState(
+        'This application can no longer be withdrawn.',
+      );
+    }
+    // Only deletes while it is still pending. No row deleted means somebody
+    // handled it in the meantime (or row security refused).
+    final deleted = await client
+        .from(SupabaseTables.applications)
+        .delete()
+        .eq('id', mine.id)
+        .eq(column('status'), ApplicationStatus.pending.name)
+        .select('id');
+    if (deleted.isEmpty) {
+      throw RepositoryException.invalidState(
+        'This application can no longer be withdrawn.',
+      );
+    }
+  });
+
   @override
   Future<Task> accept({
     required String applicationId,
