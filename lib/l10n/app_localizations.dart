@@ -1852,6 +1852,30 @@ abstract class AppLocalizations {
   /// **'Refuser'**
   String get taskDetailsDecline;
 
+  /// No description provided for @taskDetailsWithdraw.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ma candidature'**
+  String get taskDetailsWithdraw;
+
+  /// No description provided for @taskDetailsWithdrawTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer votre candidature ?'**
+  String get taskDetailsWithdrawTitle;
+
+  /// No description provided for @taskDetailsWithdrawMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client ne la verra plus. Vous pourrez postuler de nouveau tant que la mission est ouverte.'**
+  String get taskDetailsWithdrawMessage;
+
+  /// No description provided for @taskDetailsWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Candidature retirée.'**
+  String get taskDetailsWithdrawn;
+
   /// No description provided for @taskDetailsMarkDone.
   ///
   /// In fr, this message translates to:

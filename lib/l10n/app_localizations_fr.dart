@@ -1083,6 +1083,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get taskDetailsDecline => 'Refuser';
 
   @override
+  String get taskDetailsWithdraw => 'Retirer ma candidature';
+
+  @override
+  String get taskDetailsWithdrawTitle => 'Retirer votre candidature ?';
+
+  @override
+  String get taskDetailsWithdrawMessage =>
+      'Le client ne la verra plus. Vous pourrez postuler de nouveau tant que la mission est ouverte.';
+
+  @override
+  String get taskDetailsWithdrawn => 'Candidature retirée.';
+
+  @override
   String get taskDetailsMarkDone => 'Marquer comme terminée';
 
   @override

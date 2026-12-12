@@ -191,4 +191,22 @@ class InMemoryApplicationRepository implements ApplicationRepository {
     }
     return assigned;
   }
+    @override
+  Future<void> withdraw({
+    required String taskId,
+    required String applicantId,
+  }) async {
+    await _db.simulateLatency();
+    final mine = _db.applications
+        .where((a) => a.taskId == taskId && a.applicantId == applicantId)
+        .firstOrNull;
+    if (mine == null) throw RepositoryException.notFound('Application');
+    if (mine.status != ApplicationStatus.pending ||
+        _db.taskById(taskId).status != TaskStatus.open) {
+      throw RepositoryException.invalidState(
+        'This application can no longer be withdrawn.',
+      );
+    }
+    _db.applications.removeWhere((a) => a.id == mine.id);
+  }
 }
