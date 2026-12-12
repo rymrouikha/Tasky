@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/notifications/screens/notifications_screen.dart';
-import 'package:tasky/features/notifications/widgets/notification_tile.dart';
-import 'package:tasky/features/safety/screens/blocked_users_screen.dart';
-import 'package:tasky/features/safety/widgets/block_dialog.dart';
-import 'package:tasky/features/safety/widgets/report_sheet.dart';
+import 'package:tasky/features/notifications/presentation/screens/notifications_screen.dart';
+import 'package:tasky/features/notifications/presentation/widgets/notification_tile.dart';
+import 'package:tasky/features/safety/presentation/screens/blocked_users_screen.dart';
+import 'package:tasky/features/safety/presentation/widgets/block_dialog.dart';
+import 'package:tasky/features/safety/presentation/widgets/report_sheet.dart';
 
 /// H5, S1, S2 and P6 on the seed data, signed in as Yacine Benali.
 void main() {

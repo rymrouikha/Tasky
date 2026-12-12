@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tasky/core/router/app_router.dart';
-import 'package:tasky/features/applications/screens/applications_screen.dart';
-import 'package:tasky/features/messages/screens/chat_screen.dart';
-import 'package:tasky/features/tasks/screens/rate_screen.dart';
-import 'package:tasky/features/tasks/screens/task_details_launcher.dart';
+import 'package:tasky/features/applications/presentation/screens/applications_screen.dart';
+import 'package:tasky/features/messages/presentation/screens/chat_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/rate_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';
 import 'package:tasky/firebase_options.dart';
 
 /// Runs in its own isolate when a message arrives while the app is closed.

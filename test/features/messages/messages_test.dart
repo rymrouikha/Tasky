@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/messages/screens/chat_screen.dart';
-import 'package:tasky/features/messages/screens/messages_screen.dart';
+import 'package:tasky/features/messages/presentation/screens/chat_screen.dart';
+import 'package:tasky/features/messages/presentation/screens/messages_screen.dart';
 
 /// M1 and M2 on the seed data, signed in as Yacine Benali.
 void main() {

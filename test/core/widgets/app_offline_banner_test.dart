@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/bloc/connectivity_cubit.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
-import 'package:tasky/features/home/screens/home_shell.dart';
+import 'package:tasky/features/home/presentation/screens/home_shell.dart';
 
 import '../../data/test_support.dart';
 

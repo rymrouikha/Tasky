@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/profile/screens/edit_profile_screen.dart';
-import 'package:tasky/features/profile/screens/my_profile_screen.dart';
-import 'package:tasky/features/profile/screens/public_profile_screen.dart';
-import 'package:tasky/features/profile/screens/verification_screen.dart';
-import 'package:tasky/features/tasks/screens/post_task_screen.dart';
+import 'package:tasky/features/profile/presentation/screens/edit_profile_screen.dart';
+import 'package:tasky/features/profile/presentation/screens/my_profile_screen.dart';
+import 'package:tasky/features/profile/presentation/screens/public_profile_screen.dart';
+import 'package:tasky/features/profile/presentation/screens/verification_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/post_task_screen.dart';
 
 /// P1 to P4 on the seed data, signed in as "Yacine Benali" (SeedData.meId):
 /// student badge verified, ID badge rejected (unreadable photo), two reviews

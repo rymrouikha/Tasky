@@ -3,16 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/applications/screens/applications_screen.dart';
-import 'package:tasky/features/home/screens/client_home_screen.dart';
-import 'package:tasky/features/home/screens/home_shell.dart';
-import 'package:tasky/features/home/screens/provider_home_screen.dart';
-import 'package:tasky/features/messages/screens/messages_screen.dart';
-import 'package:tasky/features/notifications/screens/notifications_screen.dart';
-import 'package:tasky/features/profile/screens/my_profile_screen.dart';
-import 'package:tasky/features/tasks/screens/browse_tasks_screen.dart';
-import 'package:tasky/features/tasks/screens/my_tasks_screen.dart';
-import 'package:tasky/features/tasks/screens/post_task_screen.dart';
+import 'package:tasky/features/applications/presentation/screens/applications_screen.dart';
+import 'package:tasky/features/home/presentation/screens/client_home_screen.dart';
+import 'package:tasky/features/home/presentation/screens/home_shell.dart';
+import 'package:tasky/features/home/presentation/screens/provider_home_screen.dart';
+import 'package:tasky/features/messages/presentation/screens/messages_screen.dart';
+import 'package:tasky/features/notifications/presentation/screens/notifications_screen.dart';
+import 'package:tasky/features/profile/presentation/screens/my_profile_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/browse_tasks_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/my_tasks_screen.dart';
+import 'package:tasky/features/tasks/presentation/screens/post_task_screen.dart';
 
 /// Shell, H1 and H2 on the seed data, signed in as Yacine Benali.
 /// As a client he has 3 open and 2 assigned tasks; as a provider he has one
