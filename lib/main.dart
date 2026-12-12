@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:tasky/app.dart';
 import 'package:tasky/core/config/init_my_app.dart';
 import 'package:tasky/core/services/push_service.dart';
+import 'package:tasky/core/config/env.dart';
 
 /// Application entry point.
 ///
@@ -23,5 +24,6 @@ Future<void> main() async {
   runApp(TaskyApp(connectivityChanges: Connectivity().onConnectivityChanged));
 
   // Asks for the notification permission once the first screen is showing.
+  debugPrint('push: enabled=$pushEnabled backend=${Env.backend}');
   if (pushEnabled) unawaited(PushService.instance.init());
 }

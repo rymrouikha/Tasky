@@ -12,6 +12,7 @@ import 'package:tasky/features/profile/presentation/screens/verification_screen.
 import 'package:tasky/features/tasks/presentation/screens/browse_tasks_screen.dart';
 import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
+import 'package:tasky/core/config/service_locator.dart';
 
 /// H2 "Accueil, prestataire": tasks matching my skills, direct requests,
 /// my work in progress and what my profile still misses.
@@ -41,7 +42,7 @@ class ProviderHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     return BlocProvider(
       create: (_) =>
           ProviderHomeCubit(repos, userId: repos.auth.currentUser!.id)..load(),
@@ -137,7 +138,7 @@ class _ProviderHomeView extends StatelessWidget {
         return Column(
           children: [
             HomeHeader(
-              me: data?.me ?? context.read<AppRepositories>().auth.currentUser,
+              me: data?.me ?? getIt<AppRepositories>().auth.currentUser,
               unreadNotifications: data?.unreadNotifications ?? 0,
               onNotifications:
                   screen.onOpenNotifications ?? () => showComingSoon(context),

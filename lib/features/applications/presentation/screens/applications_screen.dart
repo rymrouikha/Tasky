@@ -13,6 +13,7 @@ import 'package:tasky/features/profile/presentation/screens/public_profile_scree
 import 'package:tasky/features/safety/presentation/widgets/block_dialog.dart';
 import 'package:tasky/features/safety/presentation/widgets/report_sheet.dart';
 import 'package:tasky/l10n/app_localizations.dart';
+import 'package:tasky/core/config/service_locator.dart';
 
 /// T4 "Candidatures": the people who applied to one of my tasks.
 class ApplicationsScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class ApplicationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     return BlocProvider(
       create: (_) => ApplicationsCubit(
         repos,
