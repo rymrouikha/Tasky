@@ -44,6 +44,8 @@ class AppTextField extends StatefulWidget {
     this.trailingIcon,
     this.focusNode,
     this.textDirection,
+    this.validator,
+    this.autovalidateMode,
   });
 
   final String? label;
@@ -86,6 +88,13 @@ class AppTextField extends StatefulWidget {
   /// their order in Arabic.
   final TextDirection? textDirection;
 
+  /// Run by `Form.validate()` (and while typing, see [autovalidateMode]).
+  /// Returns the error message, or null when the text is valid. A message
+  /// given with [errorText] wins over it.
+  final String? Function(String? value)? validator;
+
+  final AutovalidateMode? autovalidateMode;
+
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
@@ -125,8 +134,21 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    return FormField<String>(
+      initialValue: _controller.text,
+      enabled: widget.enabled,
+      autovalidateMode: widget.autovalidateMode,
+      validator: widget.validator == null
+          ? null
+          : (_) => widget.validator!(_controller.text),
+      builder: (formField) => _buildField(context, formField),
+    );
+  }
+
+  Widget _buildField(BuildContext context, FormFieldState<String> formField) {
     final multiline = widget.maxLines > 1;
-    final hasError = widget.errorText != null;
+    final error = widget.errorText ?? formField.errorText;
+    final hasError = error != null;
 
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
@@ -176,7 +198,10 @@ class _AppTextFieldState extends State<AppTextField> {
     final field = TextField(
       controller: _controller,
       focusNode: widget.focusNode,
-      onChanged: widget.onChanged,
+      onChanged: (value) {
+        formField.didChange(value);
+        widget.onChanged?.call(value);
+      },
       onSubmitted: widget.onSubmitted,
       onTap: widget.onTap,
       readOnly: widget.readOnly,
@@ -223,7 +248,7 @@ class _AppTextFieldState extends State<AppTextField> {
       ),
     );
 
-    final helper = widget.errorText ?? widget.helperText;
+    final helper = error ?? widget.helperText;
     final showFooter =
         helper != null || (widget.showCounter && widget.maxLength != null);
 

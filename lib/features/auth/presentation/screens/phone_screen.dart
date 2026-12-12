@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
+import 'package:tasky/core/utils/validators.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/auth/logic/phone_cubit.dart';
@@ -34,6 +35,7 @@ class _PhoneView extends StatefulWidget {
 }
 
 class _PhoneViewState extends State<_PhoneView> {
+  final _formKey = GlobalKey<FormState>();
   final _controller = TextEditingController();
   final _focusNode = FocusNode();
 
@@ -48,7 +50,10 @@ class _PhoneViewState extends State<_PhoneView> {
   bool get _looksComplete =>
       _controller.text.replaceAll(RegExp(r'\D'), '').length == 9;
 
-  void _submit() => context.read<PhoneCubit>().submit(_controller.text);
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    context.read<PhoneCubit>().submit(_controller.text);
+  }
 
   Future<void> _onState(BuildContext context, PhoneState state) async {
     final l10n = AppLocalizations.of(context);
@@ -95,23 +100,27 @@ class _PhoneViewState extends State<_PhoneView> {
                         ),
                         const SizedBox(height: 72),
                         AuthFieldLabel(l10n.authPhoneLabel),
-                        AppTextField(
-                          hint: l10n.authPhoneHint,
-                          helperText: l10n.authPhoneHelper,
-                          controller: _controller,
-                          focusNode: _focusNode,
-                          prefixText: '+213',
-                          keyboardType: TextInputType.phone,
-                          textInputAction: TextInputAction.done,
-                          inputFormatters: const [PhoneNumberFormatter()],
-                          errorText: state.status == PhoneStatus.invalidNumber
-                              ? l10n.authPhoneInvalid
-                              : null,
-                          onChanged: (_) {
-                            context.read<PhoneCubit>().edited();
-                            setState(() {});
-                          },
-                          onSubmitted: (_) => _submit(),
+                        Form(
+                          key: _formKey,
+                          child: AppTextField(
+                            hint: l10n.authPhoneHint,
+                            helperText: l10n.authPhoneHelper,
+                            controller: _controller,
+                            focusNode: _focusNode,
+                            prefixText: '+213',
+                            keyboardType: TextInputType.phone,
+                            textInputAction: TextInputAction.done,
+                            inputFormatters: const [PhoneNumberFormatter()],
+                            validator: Validators.phone(l10n.authPhoneInvalid),
+                            errorText: state.status == PhoneStatus.invalidNumber
+                                ? l10n.authPhoneInvalid
+                                : null,
+                            onChanged: (_) {
+                              context.read<PhoneCubit>().edited();
+                              setState(() {});
+                            },
+                            onSubmitted: (_) => _submit(),
+                          ),
                         ),
                         const SizedBox(height: AppDimensions.spacingXL),
                         AppSafetyBanner(
