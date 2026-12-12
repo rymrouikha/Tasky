@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum ApplicationsStatus { loading, loaded, failed }
@@ -118,9 +119,11 @@ class ApplicationsCubit extends Cubit<ApplicationsState> {
 
   void setSort(ApplicationsSort sort) => emit(state.copyWith(sort: sort));
 
-  /// Returns true when the task was assigned to this applicant.
-  Future<bool> accept(String applicationId) async {
-    if (state.acceptingId != null) return false;
+  /// Succeeds when the task was assigned to this applicant.
+  Future<ReturnResult> accept(String applicationId) async {
+    if (state.acceptingId != null) {
+      return const ReturnResult.failure('Already accepting.');
+    }
     emit(state.copyWith(acceptingId: applicationId));
     try {
       await _repos.applications.accept(
@@ -133,15 +136,15 @@ class ApplicationsCubit extends Cubit<ApplicationsState> {
           clearAccepting: true,
         ),
       );
-      return true;
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(
         state.copyWith(
           failureCount: state.failureCount + 1,
           clearAccepting: true,
         ),
       );
-      return false;
+      return ReturnResult.failure(e.message);
     }
   }
 }

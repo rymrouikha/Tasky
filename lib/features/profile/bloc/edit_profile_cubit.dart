@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum EditProfileStatus { editing, saving, failed, saved }
@@ -175,10 +176,10 @@ class EditProfileCubit extends Cubit<EditProfileState> {
     ),
   );
 
-  Future<void> save() async {
+  Future<ReturnResult> save() async {
     if (!state.isValid) {
       emit(state.copyWith(showErrors: true));
-      return;
+      return const ReturnResult.failure('Invalid form.');
     }
     emit(state.copyWith(status: EditProfileStatus.saving, showErrors: true));
     final handle = state.telegramHandle;
@@ -197,8 +198,10 @@ class EditProfileCubit extends Cubit<EditProfileState> {
         ),
       );
       emit(state.copyWith(status: EditProfileStatus.saved));
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(status: EditProfileStatus.failed));
+      return ReturnResult.failure(e.message);
     }
   }
 }

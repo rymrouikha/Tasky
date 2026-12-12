@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
@@ -42,7 +41,7 @@ class ProviderHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = getIt<AppRepositories>();
+    final repos = context.read<AppRepositories>();
     return BlocProvider(
       create: (_) =>
           ProviderHomeCubit(repos, userId: repos.auth.currentUser!.id)..load(),
@@ -118,7 +117,7 @@ class _ProviderHomeView extends StatelessWidget {
       cancelLabel: l10n.homeDirectDeclineCancel,
     );
     if (!(confirmed ?? false)) return;
-    final done = await cubit.declineDirectRequest(task);
+    final done = (await cubit.declineDirectRequest(task)).state;
     if (!context.mounted) return;
     AppSnackBar.show(
       context,
@@ -138,7 +137,7 @@ class _ProviderHomeView extends StatelessWidget {
         return Column(
           children: [
             HomeHeader(
-              me: data?.me ?? getIt<AppRepositories>().auth.currentUser,
+              me: data?.me ?? context.read<AppRepositories>().auth.currentUser,
               unreadNotifications: data?.unreadNotifications ?? 0,
               onNotifications:
                   screen.onOpenNotifications ?? () => showComingSoon(context),

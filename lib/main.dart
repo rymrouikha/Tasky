@@ -20,11 +20,7 @@ import 'package:tasky/core/services/push_service.dart';
 Future<void> main() async {
   await init_my_app();
 
-  runApp(
-    TaskyApp(
-      connectivityChanges: Connectivity().onConnectivityChanged,
-    ),
-  );
+  runApp(TaskyApp(connectivityChanges: Connectivity().onConnectivityChanged));
 
   // Asks for the notification permission once the first screen is showing.
   if (pushEnabled) unawaited(PushService.instance.init());

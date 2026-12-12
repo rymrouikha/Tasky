@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum NotificationsStatus { loading, loaded, failed }
@@ -58,8 +59,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
-  Future<void> markAllRead() async {
-    if (state.unreadCount == 0) return;
+  Future<ReturnResult> markAllRead() async {
+    if (state.unreadCount == 0) return const ReturnResult.success();
     try {
       await _notifications.markAllRead(userId);
       emit(
@@ -71,13 +72,15 @@ class NotificationsCubit extends Cubit<NotificationsState> {
           unreadCount: 0,
         ),
       );
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(failureCount: state.failureCount + 1));
+      return ReturnResult.failure(e.message);
     }
   }
 
-  Future<void> markRead(AppNotification notification) async {
-    if (notification.isRead) return;
+  Future<ReturnResult> markRead(AppNotification notification) async {
+    if (notification.isRead) return const ReturnResult.success();
     try {
       await _notifications.markRead(notification.id);
       emit(
@@ -89,8 +92,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
           unreadCount: state.unreadCount > 0 ? state.unreadCount - 1 : 0,
         ),
       );
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(failureCount: state.failureCount + 1));
+      return ReturnResult.failure(e.message);
     }
   }
 }

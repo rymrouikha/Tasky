@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum SkillsStatus { editing, saving, failed, done }
@@ -30,15 +31,19 @@ class SkillsCubit extends Cubit<SkillsState> {
     emit(SkillsState(selected: next));
   }
 
-  Future<void> save() async {
+  Future<ReturnResult> save() async {
     final me = _auth.currentUser;
-    if (!state.canSave || me == null) return;
+    if (!state.canSave || me == null) {
+      return const ReturnResult.failure('Nothing to save.');
+    }
     emit(SkillsState(selected: state.selected, status: SkillsStatus.saving));
     try {
       await _users.updateProfile(me.copyWith(skills: state.selected));
       emit(SkillsState(selected: state.selected, status: SkillsStatus.done));
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(SkillsState(selected: state.selected, status: SkillsStatus.failed));
+      return ReturnResult.failure(e.message);
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum PhoneStatus { editing, sending, invalidNumber, failed, codeSent }
@@ -24,19 +25,20 @@ class PhoneCubit extends Cubit<PhoneState> {
     if (state.status != PhoneStatus.editing) emit(const PhoneState());
   }
 
-  Future<void> submit(String raw) async {
-    if (state.isSending) return;
+  Future<ReturnResult> submit(String raw) async {
+    if (state.isSending) return const ReturnResult.failure('Already sending.');
     final String phone;
     try {
       phone = normalizePhone(raw);
-    } on RepositoryException {
+    } on RepositoryException catch (e) {
       emit(const PhoneState(status: PhoneStatus.invalidNumber));
-      return;
+      return ReturnResult.failure(e.message);
     }
     emit(const PhoneState(status: PhoneStatus.sending));
     try {
       await _auth.requestCode(phone);
       emit(PhoneState(status: PhoneStatus.codeSent, phone: phone));
+      return const ReturnResult.success();
     } on RepositoryException catch (e) {
       emit(
         PhoneState(
@@ -45,6 +47,7 @@ class PhoneCubit extends Cubit<PhoneState> {
               : PhoneStatus.failed,
         ),
       );
+      return ReturnResult.failure(e.message);
     }
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum VerificationLoad { loading, loaded, failed }
@@ -72,16 +73,18 @@ class VerificationCubit extends Cubit<VerificationState> {
     if (state.invalidEmail) emit(state.copyWith(invalidEmail: false));
   }
 
-  Future<void> submit(
+  Future<ReturnResult> submit(
     BadgeType type,
     VerificationMethod method, {
     String? universityEmail,
   }) async {
-    if (state.submitting != null) return;
+    if (state.submitting != null) {
+      return const ReturnResult.failure('Already submitting.');
+    }
     if (method == VerificationMethod.universityEmail &&
         !_email.hasMatch(universityEmail?.trim() ?? '')) {
       emit(state.copyWith(invalidEmail: true));
-      return;
+      return const ReturnResult.failure('Invalid e-mail.');
     }
     emit(state.copyWith(submitting: type, invalidEmail: false));
     try {
@@ -98,6 +101,7 @@ class VerificationCubit extends Cubit<VerificationState> {
           submitted: state.submitted + 1,
         ),
       );
+      return const ReturnResult.success();
     } on RepositoryException catch (e) {
       emit(
         state.copyWith(
@@ -108,6 +112,7 @@ class VerificationCubit extends Cubit<VerificationState> {
           submitFailed: state.submitFailed + 1,
         ),
       );
+      return ReturnResult.failure(e.message);
     }
   }
 }

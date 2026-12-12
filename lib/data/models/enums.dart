@@ -40,7 +40,12 @@ enum VerificationMethod { universityEmail, studentCard, idPhoto }
 
 /// Why a badge request was rejected (the "Rejected" state of P4). A code, not
 /// text: the UI turns each value into a translated sentence.
-enum VerificationRejection { unreadablePhoto, nameMismatch, expiredDocument, other }
+enum VerificationRejection {
+  unreadablePhoto,
+  nameMismatch,
+  expiredDocument,
+  other,
+}
 
 /// Where a badge request stands. A badge is only shown when `verified`.
 enum VerificationStatus { notVerified, inReview, verified, rejected }
