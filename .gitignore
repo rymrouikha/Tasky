@@ -69,3 +69,4 @@ app.*.map.json
 
 # Supabase local credentials
 supabase.env.json
+android/.kotlin/
