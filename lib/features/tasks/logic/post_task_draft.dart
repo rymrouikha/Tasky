@@ -1,5 +1,5 @@
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/bloc/post_task_cubit.dart';
+import 'package:tasky/features/tasks/logic/post_task_cubit.dart';
 
 /// The T3 form as a plain map for the sqflite `drafts` table.
 Map<String, Object?> postTaskDraftMap(PostTaskState state) => {

@@ -7,7 +7,7 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/home/bloc/client_home_cubit.dart';
+import 'package:tasky/features/home/logic/client_home_cubit.dart';
 import 'package:tasky/features/home/presentation/screens/find_provider_screen.dart';
 import 'package:tasky/features/home/presentation/widgets/home_widgets.dart';
 import 'package:tasky/features/profile/presentation/screens/public_profile_screen.dart';

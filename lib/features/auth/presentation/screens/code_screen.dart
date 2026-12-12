@@ -7,7 +7,7 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/auth/bloc/code_cubit.dart';
+import 'package:tasky/features/auth/logic/code_cubit.dart';
 import 'package:tasky/features/auth/presentation/screens/details_screen.dart';
 import 'package:tasky/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:tasky/features/auth/presentation/widgets/otp_input.dart';

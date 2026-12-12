@@ -8,7 +8,7 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/auth/bloc/details_cubit.dart';
+import 'package:tasky/features/auth/logic/details_cubit.dart';
 import 'package:tasky/features/auth/presentation/screens/mode_screen.dart';
 import 'package:tasky/features/auth/presentation/screens/phone_screen.dart';
 import 'package:tasky/features/auth/presentation/widgets/auth_widgets.dart';

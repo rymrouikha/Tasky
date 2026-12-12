@@ -5,8 +5,8 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/profile/bloc/edit_profile_cubit.dart';
-import 'package:tasky/features/profile/bloc/profile_cubit.dart';
+import 'package:tasky/features/profile/logic/edit_profile_cubit.dart';
+import 'package:tasky/features/profile/logic/profile_cubit.dart';
 import 'package:tasky/features/profile/presentation/widgets/profile_labels.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 

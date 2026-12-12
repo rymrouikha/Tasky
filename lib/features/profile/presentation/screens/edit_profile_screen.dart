@@ -8,7 +8,7 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/profile/bloc/edit_profile_cubit.dart';
+import 'package:tasky/features/profile/logic/edit_profile_cubit.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// P3 "Edit profile". Pops after a successful save; asks before throwing

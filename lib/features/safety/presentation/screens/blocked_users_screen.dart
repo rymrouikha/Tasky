@@ -6,7 +6,7 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/safety/bloc/blocked_users_cubit.dart';
+import 'package:tasky/features/safety/logic/blocked_users_cubit.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// P6 "Utilisateurs bloqués": the people this account blocked, with Unblock.

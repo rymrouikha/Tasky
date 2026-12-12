@@ -8,7 +8,7 @@ import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/applications/presentation/screens/applications_screen.dart';
 import 'package:tasky/features/messages/presentation/screens/chat_screen.dart';
-import 'package:tasky/features/notifications/bloc/notifications_cubit.dart';
+import 'package:tasky/features/notifications/logic/notifications_cubit.dart';
 import 'package:tasky/features/notifications/presentation/widgets/notification_tile.dart';
 import 'package:tasky/features/tasks/presentation/screens/rate_screen.dart';
 import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';

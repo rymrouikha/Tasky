@@ -4,7 +4,7 @@ import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/profile/bloc/profile_cubit.dart';
+import 'package:tasky/features/profile/logic/profile_cubit.dart';
 import 'package:tasky/features/profile/presentation/widgets/profile_body.dart';
 import 'package:tasky/features/safety/presentation/widgets/block_dialog.dart';
 import 'package:tasky/features/safety/presentation/widgets/report_sheet.dart';

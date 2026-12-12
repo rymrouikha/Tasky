@@ -7,7 +7,7 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/messages/bloc/messages_cubit.dart';
+import 'package:tasky/features/messages/logic/messages_cubit.dart';
 import 'package:tasky/features/messages/presentation/screens/chat_screen.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 

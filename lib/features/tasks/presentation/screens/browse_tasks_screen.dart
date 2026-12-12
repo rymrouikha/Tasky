@@ -7,7 +7,7 @@ import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/bloc/browse_tasks_cubit.dart';
+import 'package:tasky/features/tasks/logic/browse_tasks_cubit.dart';
 import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';
 import 'package:tasky/features/tasks/presentation/widgets/task_filter_sheet.dart';
 import 'package:tasky/l10n/app_localizations.dart';

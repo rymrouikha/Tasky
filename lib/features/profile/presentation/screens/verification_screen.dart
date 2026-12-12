@@ -6,7 +6,7 @@ import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/profile/bloc/verification_cubit.dart';
+import 'package:tasky/features/profile/logic/verification_cubit.dart';
 import 'package:tasky/features/profile/presentation/widgets/profile_labels.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 

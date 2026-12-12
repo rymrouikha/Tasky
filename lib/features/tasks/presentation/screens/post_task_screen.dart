@@ -12,8 +12,8 @@ import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/bloc/post_task_cubit.dart';
-import 'package:tasky/features/tasks/bloc/post_task_draft.dart';
+import 'package:tasky/features/tasks/logic/post_task_cubit.dart';
+import 'package:tasky/features/tasks/logic/post_task_draft.dart';
 import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 

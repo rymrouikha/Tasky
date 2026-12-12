@@ -6,7 +6,7 @@ import 'package:tasky/features/applications/presentation/widgets/apply_sheet.dar
 import 'package:tasky/features/messages/presentation/screens/chat_screen.dart';
 import 'package:tasky/features/messages/presentation/widgets/contact_links_sheet.dart';
 import 'package:tasky/features/safety/presentation/widgets/report_sheet.dart';
-import 'package:tasky/features/tasks/bloc/task_details_cubit.dart';
+import 'package:tasky/features/tasks/logic/task_details_cubit.dart';
 import 'package:tasky/features/tasks/presentation/screens/task_details_screen.dart';
 
 /// T1 with every action of Maissa's screens already wired: T2 apply, T4

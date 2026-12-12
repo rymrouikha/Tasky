@@ -6,7 +6,7 @@ import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/tasks/bloc/rate_cubit.dart';
+import 'package:tasky/features/tasks/logic/rate_cubit.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
 /// T7 "Noter et donner un avis" (3 Figma states: no stars yet, stars

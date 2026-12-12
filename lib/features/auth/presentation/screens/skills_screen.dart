@@ -6,7 +6,7 @@ import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/utils/utils.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
-import 'package:tasky/features/auth/bloc/skills_cubit.dart';
+import 'package:tasky/features/auth/logic/skills_cubit.dart';
 import 'package:tasky/features/auth/presentation/widgets/auth_widgets.dart';
 import 'package:tasky/l10n/app_localizations.dart';
 
