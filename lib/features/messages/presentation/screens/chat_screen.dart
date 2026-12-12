@@ -14,6 +14,7 @@ import 'package:tasky/features/safety/presentation/widgets/block_dialog.dart';
 import 'package:tasky/features/safety/presentation/widgets/report_sheet.dart';
 import 'package:tasky/features/tasks/presentation/screens/task_details_launcher.dart';
 import 'package:tasky/l10n/app_localizations.dart';
+import 'package:tasky/core/config/service_locator.dart';
 
 enum _ChatMenu { profile, report, block }
 
@@ -25,7 +26,7 @@ class ChatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = context.read<AppRepositories>();
+    final repos = getIt<AppRepositories>();
     return BlocProvider(
       create: (_) =>
           ChatCubit(repos, taskId: taskId, viewerId: repos.auth.currentUser!.id)
@@ -136,7 +137,7 @@ class _ChatViewState extends State<_ChatView> {
             : details.viewerState.isOwner
             ? details.assignedProvider
             : details.owner;
-        final me = context.read<AppRepositories>().auth.currentUser;
+        final me = getIt<AppRepositories>().auth.currentUser;
 
         if (state.messages.length != _lastMessageCount) {
           _lastMessageCount = state.messages.length;
