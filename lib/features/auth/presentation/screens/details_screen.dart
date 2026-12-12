@@ -6,6 +6,7 @@ import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
+import 'package:tasky/core/utils/validators.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/auth/logic/details_cubit.dart';
@@ -42,6 +43,7 @@ class _DetailsView extends StatefulWidget {
 }
 
 class _DetailsViewState extends State<_DetailsView> {
+  final _formKey = GlobalKey<FormState>();
   final _cityController = TextEditingController();
   late final TapGestureRecognizer _termsTap = TapGestureRecognizer()
     ..onTap = _comingSoon;
@@ -151,30 +153,45 @@ class _DetailsViewState extends State<_DetailsView> {
                           onTap: _pickAvatar,
                         ),
                         const SizedBox(height: AppDimensions.spacingXL),
-                        AppTextField(
-                          label: l10n.authDetailsNameLabel,
-                          required: true,
-                          hint: l10n.authDetailsNameHint,
-                          maxLength: 60,
-                          textInputAction: TextInputAction.next,
-                          errorText: showErrors && !state.nameValid
-                              ? l10n.authDetailsNameTooShort
-                              : null,
-                          onChanged: cubit.nameChanged,
-                        ),
-                        const SizedBox(height: AppDimensions.spacingL),
-                        AppTextField(
-                          label: l10n.authDetailsCityLabel,
-                          required: true,
-                          hint: l10n.authDetailsCityHint,
-                          controller: _cityController,
-                          readOnly: true,
-                          leadingIcon: Icons.location_on_rounded,
-                          trailingIcon: Icons.keyboard_arrow_down_rounded,
-                          errorText: showErrors && !state.cityValid
-                              ? l10n.authDetailsCityRequired
-                              : null,
-                          onTap: () => _pickCity(context, state.city),
+                        Form(
+                          key: _formKey,
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          child: Column(
+                            children: [
+                              AppTextField(
+                                label: l10n.authDetailsNameLabel,
+                                required: true,
+                                hint: l10n.authDetailsNameHint,
+                                maxLength: 60,
+                                textInputAction: TextInputAction.next,
+                                validator: Validators.minLength(
+                                  DetailsState.minNameLength,
+                                  l10n.authDetailsNameTooShort,
+                                ),
+                                errorText: showErrors && !state.nameValid
+                                    ? l10n.authDetailsNameTooShort
+                                    : null,
+                                onChanged: cubit.nameChanged,
+                              ),
+                              const SizedBox(height: AppDimensions.spacingL),
+                              AppTextField(
+                                label: l10n.authDetailsCityLabel,
+                                required: true,
+                                hint: l10n.authDetailsCityHint,
+                                controller: _cityController,
+                                readOnly: true,
+                                leadingIcon: Icons.location_on_rounded,
+                                trailingIcon: Icons.keyboard_arrow_down_rounded,
+                                validator: Validators.required(
+                                  l10n.authDetailsCityRequired,
+                                ),
+                                errorText: showErrors && !state.cityValid
+                                    ? l10n.authDetailsCityRequired
+                                    : null,
+                                onTap: () => _pickCity(context, state.city),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: AppDimensions.spacingL),
                         _TermsRow(
@@ -219,7 +236,12 @@ class _DetailsViewState extends State<_DetailsView> {
               label: l10n.authDetailsCreate,
               onPressed: state.status == DetailsStatus.submitting
                   ? null
-                  : cubit.submit,
+                  : () {
+                      // Field errors come from the Form; the cubit still
+                      // checks everything (terms included) before saving.
+                      _formKey.currentState!.validate();
+                      cubit.submit();
+                    },
             ),
           ),
         );

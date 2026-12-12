@@ -10,6 +10,7 @@ import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
 import 'package:tasky/core/utils/utils.dart';
+import 'package:tasky/core/utils/validators.dart';
 import 'package:tasky/core/widgets/app_widgets.dart';
 import 'package:tasky/data/data.dart';
 import 'package:tasky/features/tasks/logic/post_task_cubit.dart';
@@ -73,6 +74,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
     text: _initial.budget?.toString() ?? '',
   );
   final _deadline = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   Timer? _draftTimer;
   bool _draftRestored = false;
@@ -340,11 +342,17 @@ class _PostTaskViewState extends State<_PostTaskView> {
             ),
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(AppDimensions.screenPadding),
-              child: switch (state.step) {
-                0 => _stepDescription(context, state, hire),
-                1 => _stepDetails(context, state),
-                _ => _stepBudget(context, state),
-              },
+              // Only the fields of the current step are on screen, so
+              // validate() checks just that step.
+              child: Form(
+                key: _formKey,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                child: switch (state.step) {
+                  0 => _stepDescription(context, state, hire),
+                  1 => _stepDetails(context, state),
+                  _ => _stepBudget(context, state),
+                },
+              ),
             ),
             bottomNavigationBar: AppBottomActionBar(
               child: AppButton(
@@ -354,6 +362,9 @@ class _PostTaskViewState extends State<_PostTaskView> {
                 onPressed: state.status == PostTaskStatus.saving
                     ? null
                     : () {
+                        // Text errors come from the Form; the cubit also
+                        // checks the category, city and date, and moves on.
+                        _formKey.currentState!.validate();
                         cubit.next();
                         _scheduleDraftSave();
                       },
@@ -424,6 +435,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
           controller: _title,
           maxLength: TaskLimits.maxTitle,
           showCounter: true,
+          validator: Validators.required(l10n.postTaskTaskTitleRequired),
           errorText: errors && !state.titleValid
               ? l10n.postTaskTaskTitleRequired
               : null,
@@ -456,6 +468,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
           maxLines: 4,
           maxLength: TaskLimits.maxDescription,
           showCounter: true,
+          validator: Validators.required(l10n.postTaskDescriptionRequired),
           errorText: errors && !state.descriptionValid
               ? l10n.postTaskDescriptionRequired
               : null,
@@ -539,6 +552,7 @@ class _PostTaskViewState extends State<_PostTaskView> {
             FilteringTextInputFormatter.digitsOnly,
             LengthLimitingTextInputFormatter(7),
           ],
+          validator: Validators.positiveNumber(l10n.postTaskBudgetRequired),
           errorText: errors && !state.budgetValid
               ? l10n.postTaskBudgetRequired
               : null,
