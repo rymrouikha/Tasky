@@ -14,10 +14,9 @@ class SupabaseTaskRepository implements TaskRepository {
 
   final SupabaseClient client;
 
-
-/// browse: builds one query wih all the public-list rules: open, not mine,
-/// no direct requests, no blocked users, then the filters. Sorts newest
-/// first and pages with range
+  /// browse: builds one query wih all the public-list rules: open, not mine,
+  /// no direct requests, no blocked users, then the filters. Sorts newest
+  /// first and pages with range
   @override
   Future<List<Task>> browse({
     required String viewerId,
@@ -28,11 +27,11 @@ class SupabaseTaskRepository implements TaskRepository {
     if (limit <= 0) return const <Task>[];
 
     var query = client
-      .from(SupabaseTables.tasks)
-      .select()
-      .eq(column('status'), TaskStatus.open.name)
-      .neq(column('ownerId'), viewerId)
-      .isFilter(column('directRequestToId'), null);
+        .from(SupabaseTables.tasks)
+        .select()
+        .eq(column('status'), TaskStatus.open.name)
+        .neq(column('ownerId'), viewerId)
+        .isFilter(column('directRequestToId'), null);
 
     final blocked = await _blockedWith(viewerId);
     if (blocked.isNotEmpty) {
@@ -81,7 +80,6 @@ class SupabaseTaskRepository implements TaskRepository {
         .order(column('createdAt'), ascending: false)
         .range(offset, offset + limit - 1);
     return [for (final row in rows) _task(row)];
-
   });
 
   // one row by id, or notFound
@@ -172,9 +170,8 @@ class SupabaseTaskRepository implements TaskRepository {
         return [for (final row in rows) _task(row)];
       });
 
-
   /// validates, checks the direct-request target (not yourself, hireable,
-  /// not blocked), then inserts. The id is left out so the database 
+  /// not blocked), then inserts. The id is left out so the database
   /// creates it. It notifies the provider on a direct request
   @override
   Future<Task> createTask({
@@ -242,7 +239,7 @@ class SupabaseTaskRepository implements TaskRepository {
     return saved;
   });
 
-  /// only the owner can edit, and only while the task is open. It 
+  /// only the owner can edit, and only while the task is open. It
   /// re-validates and saves
   @override
   Future<Task> updateTask({
@@ -442,8 +439,7 @@ class SupabaseTaskRepository implements TaskRepository {
     return saved;
   });
 
-  
-  // helpers 
+  // helpers
   Task _task(Map<String, dynamic> row) {
     final (id, map) = fromRow(row);
     return Task.fromMap(id, map);

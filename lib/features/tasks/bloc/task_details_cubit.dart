@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum TaskDetailsStatus { loading, loaded, failed }
@@ -127,19 +128,19 @@ class TaskDetailsCubit extends Cubit<TaskDetailsState> {
   }
 
   /// Provider: "Marquer comme terminée".
-  Future<void> markCompleted() => _run(
+  Future<ReturnResult> markCompleted() => _run(
     TaskAction.markedDone,
     () => _repos.tasks.markCompleted(taskId: taskId, providerId: viewerId),
   );
 
   /// Client: "Confirmer la fin".
-  Future<void> confirmCompletion() => _run(
+  Future<ReturnResult> confirmCompletion() => _run(
     TaskAction.confirmed,
     () => _repos.tasks.confirmCompletion(taskId: taskId, clientId: viewerId),
   );
 
   /// Cancels an assigned task ([reason] required) or closes an open one.
-  Future<void> cancel({String? reason}) {
+  Future<ReturnResult> cancel({String? reason}) {
     final open = state.data?.task.status == TaskStatus.open;
     return _run(
       open ? TaskAction.closed : TaskAction.cancelled,
@@ -152,7 +153,7 @@ class TaskDetailsCubit extends Cubit<TaskDetailsState> {
   }
 
   /// Provider: answer a direct request.
-  Future<void> respondToDirectRequest({required bool accept}) => _run(
+  Future<ReturnResult> respondToDirectRequest({required bool accept}) => _run(
     accept ? TaskAction.directAccepted : TaskAction.directDeclined,
     () => _repos.tasks.respondToDirectRequest(
       taskId: taskId,
@@ -161,8 +162,11 @@ class TaskDetailsCubit extends Cubit<TaskDetailsState> {
     ),
   );
 
-  Future<void> _run(TaskAction action, Future<void> Function() call) async {
-    if (state.busy) return;
+  Future<ReturnResult> _run(
+    TaskAction action,
+    Future<void> Function() call,
+  ) async {
+    if (state.busy) return const ReturnResult.failure('Already busy.');
     emit(state.copyWith(busy: true));
     try {
       await call();
@@ -174,8 +178,10 @@ class TaskDetailsCubit extends Cubit<TaskDetailsState> {
         ),
       );
       await load();
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(busy: false, failureCount: state.failureCount + 1));
+      return ReturnResult.failure(e.message);
     }
   }
 }

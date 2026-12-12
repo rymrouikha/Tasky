@@ -57,8 +57,7 @@ class TaskyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<SettingsCubit>(
-          create: (context) =>
-              SettingsCubit(getIt<AppRepositories>().settings),
+          create: (context) => SettingsCubit(getIt<AppRepositories>().settings),
         ),
         BlocProvider<ConnectivityCubit>(
           create: (_) => ConnectivityCubit(

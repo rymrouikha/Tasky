@@ -218,7 +218,9 @@ class InMemoryUserRepository implements UserRepository {
       throw RepositoryException.invalidState('Badge already verified.');
     }
     if (status == VerificationStatus.inReview) {
-      throw RepositoryException.invalidState('This badge is already in review.');
+      throw RepositoryException.invalidState(
+        'This badge is already in review.',
+      );
     }
 
     // A rejected badge can be submitted again: the old reason is dropped.

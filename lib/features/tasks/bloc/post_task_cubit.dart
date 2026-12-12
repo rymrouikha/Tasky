@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum PostTaskStatus { editing, saving, failed, done }
@@ -205,7 +206,7 @@ class PostTaskCubit extends Cubit<PostTaskState> {
   /// Replaces the whole form with a draft loaded from sqflite.
   void restore(PostTaskState draft) => emit(draft);
 
-  Future<void> submit() async {
+  Future<ReturnResult> submit() async {
     final s = state;
     final firstInvalid = [
       for (var i = 0; i <= PostTaskState.lastStep; i++)
@@ -213,7 +214,7 @@ class PostTaskCubit extends Cubit<PostTaskState> {
     ];
     if (firstInvalid.isNotEmpty) {
       emit(s.copyWith(step: firstInvalid.first, showErrors: true));
-      return;
+      return const ReturnResult.failure('Invalid form.');
     }
     emit(s.copyWith(status: PostTaskStatus.saving));
     final city = s.mode == WorkMode.inPerson ? s.city : null;
@@ -245,8 +246,10 @@ class PostTaskCubit extends Cubit<PostTaskState> {
         );
       }
       emit(state.copyWith(status: PostTaskStatus.done, saved: saved));
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(status: PostTaskStatus.failed));
+      return ReturnResult.failure(e.message);
     }
   }
 }

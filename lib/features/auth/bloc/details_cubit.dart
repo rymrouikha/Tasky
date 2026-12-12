@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum DetailsStatus { editing, submitting, failed, done }
@@ -83,10 +84,10 @@ class DetailsCubit extends Cubit<DetailsState> {
     state.copyWith(acceptedTerms: accepted, status: DetailsStatus.editing),
   );
 
-  Future<void> submit() async {
+  Future<ReturnResult> submit() async {
     if (!state.canSubmit) {
       emit(state.copyWith(showErrors: true));
-      return;
+      return const ReturnResult.failure('Invalid form.');
     }
     emit(state.copyWith(status: DetailsStatus.submitting, showErrors: true));
     try {
@@ -105,8 +106,10 @@ class DetailsCubit extends Cubit<DetailsState> {
         }
       }
       emit(state.copyWith(status: DetailsStatus.done));
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(status: DetailsStatus.failed));
+      return ReturnResult.failure(e.message);
     }
   }
 }

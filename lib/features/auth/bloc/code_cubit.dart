@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum CodeStatus {
@@ -62,8 +63,9 @@ class CodeCubit extends Cubit<CodeState> {
     }
   }
 
-  Future<void> verify(String code) async {
-    if (state.isVerifying) return;
+  Future<ReturnResult> verify(String code) async {
+    if (state.isVerifying)
+      return const ReturnResult.failure('Already verifying.');
     emit(state.copyWith(status: CodeStatus.verifying));
     try {
       final user = await _auth.verifyCode(phone: phone, code: code);
@@ -72,6 +74,7 @@ class CodeCubit extends Cubit<CodeState> {
           status: user == null ? CodeStatus.newUser : CodeStatus.signedIn,
         ),
       );
+      return const ReturnResult.success();
     } on RepositoryException catch (e) {
       emit(
         state.copyWith(
@@ -80,11 +83,13 @@ class CodeCubit extends Cubit<CodeState> {
               : CodeStatus.failed,
         ),
       );
+      return ReturnResult.failure(e.message);
     }
   }
 
-  Future<void> resend() async {
-    if (!state.canResend) return;
+  Future<ReturnResult> resend() async {
+    if (!state.canResend)
+      return const ReturnResult.failure('Cannot resend yet.');
     try {
       await _auth.requestCode(phone);
       emit(
@@ -94,8 +99,10 @@ class CodeCubit extends Cubit<CodeState> {
         ),
       );
       _startCooldown();
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(status: CodeStatus.failed));
+      return ReturnResult.failure(e.message);
     }
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum RateStatus { loading, ready, sending, sent, failed, loadFailed }
@@ -66,9 +67,9 @@ class RateCubit extends Cubit<RateState> {
   final String viewerId;
 
   /// T7 "Plus tard": keeps a reminder in H5 instead of rating now.
-  Future<void> leaveForLater() async {
+  Future<ReturnResult> leaveForLater() async {
     final task = state.task;
-    if (task == null) return;
+    if (task == null) return const ReturnResult.failure('No task.');
     try {
       await _repos.notifications.addReviewReminder(
         userId: viewerId,
@@ -76,8 +77,10 @@ class RateCubit extends Cubit<RateState> {
         taskTitle: task.title,
         actorName: state.other?.name,
       );
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       // The screen still closes: a missing reminder is not blocking.
+      return ReturnResult.failure(e.message);
     }
   }
 
@@ -110,8 +113,8 @@ class RateCubit extends Cubit<RateState> {
   void commentChanged(String text) =>
       emit(state.copyWith(comment: text, status: RateStatus.ready));
 
-  Future<void> send() async {
-    if (!state.canSend) return;
+  Future<ReturnResult> send() async {
+    if (!state.canSend) return const ReturnResult.failure('Cannot send yet.');
     emit(state.copyWith(status: RateStatus.sending));
     try {
       await _repos.reviews.submit(
@@ -130,8 +133,10 @@ class RateCubit extends Cubit<RateState> {
       emit(
         state.copyWith(status: RateStatus.sent, otherHasReviewed: otherDone),
       );
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(state.copyWith(status: RateStatus.failed));
+      return ReturnResult.failure(e.message);
     }
   }
 }

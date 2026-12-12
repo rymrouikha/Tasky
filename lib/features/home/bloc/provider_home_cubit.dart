@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum ProviderHomeStatus { loading, loaded, failed }
@@ -182,7 +183,7 @@ class ProviderHomeCubit extends Cubit<ProviderHomeState> {
   );
 
   /// "Ignorer" on a direct request. Returns false when it failed.
-  Future<bool> declineDirectRequest(Task task) async {
+  Future<ReturnResult> declineDirectRequest(Task task) async {
     try {
       await _repos.tasks.respondToDirectRequest(
         taskId: task.id,
@@ -190,9 +191,9 @@ class ProviderHomeCubit extends Cubit<ProviderHomeState> {
         accept: false,
       );
       await load();
-      return true;
-    } on RepositoryException {
-      return false;
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
+      return ReturnResult.failure(e.message);
     }
   }
 

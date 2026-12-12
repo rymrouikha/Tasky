@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum BlockedUsersStatus { loading, loaded, failed }
@@ -70,8 +71,10 @@ class BlockedUsersCubit extends Cubit<BlockedUsersState> {
     }
   }
 
-  Future<void> unblock(AppUser user) async {
-    if (state.unblockingId != null) return;
+  Future<ReturnResult> unblock(AppUser user) async {
+    if (state.unblockingId != null) {
+      return const ReturnResult.failure('Already unblocking.');
+    }
     emit(state.copyWith(unblockingId: user.id));
     try {
       await _safety.unblockUser(actorId: actorId, targetId: user.id);
@@ -83,13 +86,15 @@ class BlockedUsersCubit extends Cubit<BlockedUsersState> {
           clearUnblocking: true,
         ),
       );
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(
         state.copyWith(
           failureCount: state.failureCount + 1,
           clearUnblocking: true,
         ),
       );
+      return ReturnResult.failure(e.message);
     }
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -26,7 +25,7 @@ class ChatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = getIt<AppRepositories>();
+    final repos = context.read<AppRepositories>();
     return BlocProvider(
       create: (_) =>
           ChatCubit(repos, taskId: taskId, viewerId: repos.auth.currentUser!.id)
@@ -64,7 +63,7 @@ class _ChatViewState extends State<_ChatView> {
   Future<void> _send() async {
     final text = _input.text;
     if (text.trim().isEmpty) return;
-    final sent = await context.read<ChatCubit>().send(text);
+    final sent = (await context.read<ChatCubit>().send(text)).state;
     if (!mounted || !sent) return;
     _input.clear();
     setState(() => _canSendText = false);
@@ -137,7 +136,7 @@ class _ChatViewState extends State<_ChatView> {
             : details.viewerState.isOwner
             ? details.assignedProvider
             : details.owner;
-        final me = getIt<AppRepositories>().auth.currentUser;
+        final me = context.read<AppRepositories>().auth.currentUser;
 
         if (state.messages.length != _lastMessageCount) {
           _lastMessageCount = state.messages.length;

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tasky/core/config/service_locator.dart';
 import 'package:tasky/core/theme/app_colors.dart';
 import 'package:tasky/core/theme/app_dimensions.dart';
 import 'package:tasky/core/theme/app_text_styles.dart';
@@ -23,7 +22,7 @@ class ApplicationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repos = getIt<AppRepositories>();
+    final repos = context.read<AppRepositories>();
     return BlocProvider(
       create: (_) => ApplicationsCubit(
         repos,
@@ -56,7 +55,7 @@ class _ApplicationsView extends StatelessWidget {
     );
     if (!confirmed || !context.mounted) return;
 
-    final accepted = await cubit.accept(application.id);
+    final accepted = (await cubit.accept(application.id)).state;
     if (!context.mounted) return;
     if (accepted) {
       AppSnackBar.show(context, l10n.applicationsAccepted);

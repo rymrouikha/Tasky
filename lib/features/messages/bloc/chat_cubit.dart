@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tasky/core/utils/return_result.dart';
 import 'package:tasky/data/data.dart';
 
 enum ChatStatus { loading, ready, failed }
@@ -86,10 +87,12 @@ class ChatCubit extends Cubit<ChatState> {
     }
   }
 
-  Future<bool> send(String text) async {
-    if (state.sending || !state.canSend) return false;
+  Future<ReturnResult> send(String text) async {
+    if (state.sending || !state.canSend) {
+      return const ReturnResult.failure('Cannot send now.');
+    }
     final clean = text.trim();
-    if (clean.isEmpty) return false;
+    if (clean.isEmpty) return const ReturnResult.failure('Empty message.');
 
     emit(state.copyWith(sending: true));
     try {
@@ -99,12 +102,12 @@ class ChatCubit extends Cubit<ChatState> {
         text: clean,
       );
       emit(state.copyWith(sending: false, sentCount: state.sentCount + 1));
-      return true;
-    } on RepositoryException {
+      return const ReturnResult.success();
+    } on RepositoryException catch (e) {
       emit(
         state.copyWith(sending: false, failureCount: state.failureCount + 1),
       );
-      return false;
+      return ReturnResult.failure(e.message);
     }
   }
 

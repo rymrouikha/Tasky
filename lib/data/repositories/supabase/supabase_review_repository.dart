@@ -18,7 +18,7 @@ class SupabaseReviewRepository implements ReviewRepository {
   final SupabaseClient client;
 
   /// checks the rating, the 200-character limit, that the task is completed,
-  /// that the author took part, and that they haven't reviewed yet. 
+  /// that the author took part, and that they haven't reviewed yet.
   /// It works out the target person and role from the task and inserts
   @override
   Future<Review> submit({
@@ -90,8 +90,7 @@ class SupabaseReviewRepository implements ReviewRepository {
   Future<List<Review>> forUser({
     required String userId,
     required ReviewRole role,
-  })  => guardSupabase(() => _visibleReviews(userId, role));
-
+  }) => guardSupabase(() => _visibleReviews(userId, role));
 
   /// average and count over the visible reviews only
   @override
@@ -110,12 +109,13 @@ class SupabaseReviewRepository implements ReviewRepository {
 
   // true if this author already has a review on the task
   @override
-  Future<bool> hasReviewed({required String taskId, required String authorId}) 
-  => guardSupabase(() => _hasReviewed(taskId, authorId));
-
+  Future<bool> hasReviewed({
+    required String taskId,
+    required String authorId,
+  }) => guardSupabase(() => _hasReviewed(taskId, authorId));
 
   // helpers
-    Review _review(Map<String, dynamic> row) {
+  Review _review(Map<String, dynamic> row) {
     final (id, map) = fromRow(row);
     return Review.fromMap(id, map);
   }
